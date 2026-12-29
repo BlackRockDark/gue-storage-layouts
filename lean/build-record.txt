@@ -1,0 +1,24 @@
+Build record, 29 December 2026. Lean 4.38.0-rc2, Mathlib v4.38.0-rc2 as pinned in lake-manifest.json.
+The build was made in a copy of this folder with no build products of its own; Mathlib was taken from its build cache.
+
+$ lake build
+Gue.lean:245:0: 'Gue.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:246:0: 'Gue.far_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:247:0: 'Gue.far_side'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:248:0: 'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:249:0: 'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:250:0: (14, 14, 39, 12, 12)
+(Style warnings are left out; there were no errors.)
+
+$ sh check-axioms.sh
+'Gue.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gue.far_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gue.far_side'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK: standard axioms only
+
+Second check: the proof terms with everything they depend on are exported and checked again from the start.
+$ lake env leanexport Gue -- Gue.layout_exists Gue.far_side "Gue.far_side'" Gue.beaten Gue.not_optimal > export.txt
+$ lake env leanchecker --from-export export.txt
+Lean default kernel accepts the solution

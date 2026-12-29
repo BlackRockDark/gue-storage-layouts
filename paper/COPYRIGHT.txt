@@ -1,0 +1,5 @@
+Storage layouts that beat Fill-and-Rotate (storage-layouts.pdf, storage-layouts.tex)
+Copyright 2026 Piyush Kumar. All rights reserved.
+
+The Apache License 2.0 in the file LICENSE covers the Lean files and the programs of this
+repository. It does not cover the files in this folder.

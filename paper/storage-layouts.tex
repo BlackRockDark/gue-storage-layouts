@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\FR}{\textup{\textsc{Fill-and-Rotate}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\ }
+
+\title[Storage layouts that beat Fill-and-Rotate]{Storage layouts that beat Fill-and-Rotate}
+\author{Piyush Kumar}
+\address{Independent}
+\dedicatory{Preprint, version 1, 29 December 2026. Not peer reviewed.}
+\subjclass[2020]{90B05 (primary); 05C69, 90B80, 68V20 (secondary)}
+\keywords{high density storage, storage layout, connected distance domination, grid graph, formal proof}
+
+\begin{document}
+
+\begin{abstract}
+A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that the algorithm, as it is described in Gue's manuscript of 2005, is not optimal for any $k\ge2$. For floors with sides $2k+2$ and $H$, where $2k+2\le H\le4k+2$, we determine the least number of aisle cells: it is $H+\lceil H/2\rceil+1$. \FR{} needs more for all $H$ from $2k+4$ to $4k$, in both orientations, and for $H=3k+2$ it gives away exactly $\lfloor k/2\rfloor$ storage places. The smallest floor on which this happens has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. For $k=1$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi for the connected domination number of grids, which is available as a preprint. The new layouts, and the fact that they beat \FR{} for every $k\ge2$, have also been verified in Lean~4; the proof that they are optimal has not. For general floors and $k\ge2$ the maximum remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+In warehouses, container yards and ships space can be saved if some items are allowed to stand in front of others. Gue~\cite{Gue} studied how densely items can be stored if only a fixed number of them may be in the way. In his model the floor is an $m\times n$ grid of square cells. Every cell is either part of the aisle or holds one item. An item is moved through free cells only. The aisle cells form a connected network with a cell on the edge of the floor, which is the only door. Such a layout is called \emph{$k$-deep} if every item can be fetched by moving at most $k-1$ other items. So in a $1$-deep layout every item stands directly at an aisle, and in a $2$-deep layout at most one item is in the way.
+
+For floors with $m,n>2k+1$ Gue proves that at most the fraction $2k/(2k+1)$ of the floor can be used for storage, and he gives an algorithm, \FR. It fills the floor from the sides with blocks of $k$ or $2k$ rows of items and rows of aisle between them, and rotates the floor in between. The layout that it finds depends on which side of the floor is at the bottom. We always compare with the better one of its two results. By Gue's Theorem~2 the density of the better result differs from the best possible one by at most $1/m+1/n$. For $k=1$ Gue compared \FR{} with optimal values that Fujie had computed (\cite{Fujie} and private correspondence) for $29$ small floors, and in every case one of the two orientations was optimal. Whether this is so in general was left open in the following words (Section 2.3 of~\cite{Gue}):
+\begin{quote}
+``Whether or not \FR{} is optimal we must leave as an open question.''
+\end{quote}
+On a web page of 2012 about these layouts~\cite{GuePage} Gue writes that the algorithm has never been shown to give less than an optimal solution, and that he could not prove it optimal either.
+
+\subsection{Results}
+Let $A_k(m,n)$ be the least number of aisle cells of a $k$-deep layout on an $m\times n$ floor. The largest number of items is then $mn-A_k(m,n)$.
+
+\begin{theorem}\label{thm:layout}
+Let $k\ge1$. Then $A_k(2k+2,H)\ge H+\ce{H/2}+1$ for all $H\ge2k+2$, and
+\[
+ A_k(2k+2,H)=H+\ce{H/2}+1\qquad\text{for }2k+2\le H\le4k+2 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$ and $2k+2\le H\le4k+2$. On the floor with sides $2k+2$ and $H$, \FR{} uses
+\[
+ 2H-k\ \text{ aisle cells if }H\le3k+1,\qquad H+2k+2\ \text{ aisle cells if }H\ge3k+2,
+\]
+whichever side is at the bottom. So on these floors it is optimal only for $H\in\{2k+2,\,2k+3,\,4k+1,\,4k+2\}$. For every $k\ge2$ and every $H$ with $2k+4\le H\le4k$ it is not optimal. On the floor with $H=3k+2$ it uses $5k+4$ aisle cells, while the minimum is $5k+4-\fl{k/2}$. This is the largest difference on these floors.
+\end{theorem}
+
+\begin{corollary}\label{cor:68}
+Among all floors with sides at least $2k+2$, $k\ge2$, on which \FR{} is not optimal, the $6\times8$ floor for $k=2$ has the fewest cells. There $35$ items can be stored two deep and no more, while \FR{} stores $34$.
+\end{corollary}
+
+\begin{proposition}\label{prop:k1}
+Assume the formula of Goto and Kobayashi \cite[Theorem 1.1]{GK} for the connected domination number of grids. Then for $k=1$ and all $m,n\ge4$ one of the two orientations of \FR{} gives an optimal layout.
+\end{proposition}
+
+So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ if the formula in the preprint~\cite{GK} is correct.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.31cm,y=0.31cm]
+\fill[gray!45] (0,13) rectangle +(1,1);
+\fill[gray!45] (1,13) rectangle +(1,1);
+\fill[gray!45] (2,13) rectangle +(1,1);
+\fill[gray!45] (3,13) rectangle +(1,1);
+\fill[gray!45] (5,13) rectangle +(1,1);
+\fill[gray!45] (6,13) rectangle +(1,1);
+\fill[gray!45] (7,13) rectangle +(1,1);
+\fill[gray!45] (8,13) rectangle +(1,1);
+\fill[gray!45] (9,13) rectangle +(1,1);
+\fill[gray!45] (0,12) rectangle +(1,1);
+\fill[gray!45] (1,12) rectangle +(1,1);
+\fill[gray!45] (2,12) rectangle +(1,1);
+\fill[gray!45] (3,12) rectangle +(1,1);
+\fill[gray!45] (5,12) rectangle +(1,1);
+\fill[gray!45] (6,12) rectangle +(1,1);
+\fill[gray!45] (7,12) rectangle +(1,1);
+\fill[gray!45] (8,12) rectangle +(1,1);
+\fill[gray!45] (9,12) rectangle +(1,1);
+\fill[gray!45] (0,11) rectangle +(1,1);
+\fill[gray!45] (1,11) rectangle +(1,1);
+\fill[gray!45] (2,11) rectangle +(1,1);
+\fill[gray!45] (3,11) rectangle +(1,1);
+\fill[gray!45] (5,11) rectangle +(1,1);
+\fill[gray!45] (6,11) rectangle +(1,1);
+\fill[gray!45] (7,11) rectangle +(1,1);
+\fill[gray!45] (8,11) rectangle +(1,1);
+\fill[gray!45] (9,11) rectangle +(1,1);
+\fill[gray!45] (0,10) rectangle +(1,1);
+\fill[gray!45] (1,10) rectangle +(1,1);
+\fill[gray!45] (2,10) rectangle +(1,1);
+\fill[gray!45] (3,10) rectangle +(1,1);
+\fill[gray!45] (5,10) rectangle +(1,1);
+\fill[gray!45] (6,10) rectangle +(1,1);
+\fill[gray!45] (7,10) rectangle +(1,1);
+\fill[gray!45] (8,10) rectangle +(1,1);
+\fill[gray!45] (9,10) rectangle +(1,1);
+\fill[gray!45] (0,9) rectangle +(1,1);
+\fill[gray!45] (1,9) rectangle +(1,1);
+\fill[gray!45] (2,9) rectangle +(1,1);
+\fill[gray!45] (3,9) rectangle +(1,1);
+\fill[gray!45] (0,8) rectangle +(1,1);
+\fill[gray!45] (1,8) rectangle +(1,1);
+\fill[gray!45] (2,8) rectangle +(1,1);
+\fill[gray!45] (3,8) rectangle +(1,1);
+\fill[gray!45] (5,8) rectangle +(1,1);
+\fill[gray!45] (6,8) rectangle +(1,1);
+\fill[gray!45] (7,8) rectangle +(1,1);
+\fill[gray!45] (8,8) rectangle +(1,1);
+\fill[gray!45] (9,8) rectangle +(1,1);
+\fill[gray!45] (0,7) rectangle +(1,1);
+\fill[gray!45] (1,7) rectangle +(1,1);
+\fill[gray!45] (2,7) rectangle +(1,1);
+\fill[gray!45] (3,7) rectangle +(1,1);
+\fill[gray!45] (5,7) rectangle +(1,1);
+\fill[gray!45] (6,7) rectangle +(1,1);
+\fill[gray!45] (7,7) rectangle +(1,1);
+\fill[gray!45] (8,7) rectangle +(1,1);
+\fill[gray!45] (9,7) rectangle +(1,1);
+\fill[gray!45] (0,6) rectangle +(1,1);
+\fill[gray!45] (1,6) rectangle +(1,1);
+\fill[gray!45] (2,6) rectangle +(1,1);
+\fill[gray!45] (3,6) rectangle +(1,1);
+\fill[gray!45] (5,6) rectangle +(1,1);
+\fill[gray!45] (6,6) rectangle +(1,1);
+\fill[gray!45] (7,6) rectangle +(1,1);
+\fill[gray!45] (8,6) rectangle +(1,1);
+\fill[gray!45] (9,6) rectangle +(1,1);
+\fill[gray!45] (0,5) rectangle +(1,1);
+\fill[gray!45] (1,5) rectangle +(1,1);
+\fill[gray!45] (2,5) rectangle +(1,1);
+\fill[gray!45] (3,5) rectangle +(1,1);
+\fill[gray!45] (5,5) rectangle +(1,1);
+\fill[gray!45] (6,5) rectangle +(1,1);
+\fill[gray!45] (7,5) rectangle +(1,1);
+\fill[gray!45] (8,5) rectangle +(1,1);
+\fill[gray!45] (9,5) rectangle +(1,1);
+\fill[gray!45] (0,3) rectangle +(1,1);
+\fill[gray!45] (1,3) rectangle +(1,1);
+\fill[gray!45] (2,3) rectangle +(1,1);
+\fill[gray!45] (3,3) rectangle +(1,1);
+\fill[gray!45] (4,3) rectangle +(1,1);
+\fill[gray!45] (5,3) rectangle +(1,1);
+\fill[gray!45] (6,3) rectangle +(1,1);
+\fill[gray!45] (7,3) rectangle +(1,1);
+\fill[gray!45] (8,3) rectangle +(1,1);
+\fill[gray!45] (9,3) rectangle +(1,1);
+\fill[gray!45] (0,2) rectangle +(1,1);
+\fill[gray!45] (1,2) rectangle +(1,1);
+\fill[gray!45] (2,2) rectangle +(1,1);
+\fill[gray!45] (3,2) rectangle +(1,1);
+\fill[gray!45] (4,2) rectangle +(1,1);
+\fill[gray!45] (5,2) rectangle +(1,1);
+\fill[gray!45] (6,2) rectangle +(1,1);
+\fill[gray!45] (7,2) rectangle +(1,1);
+\fill[gray!45] (8,2) rectangle +(1,1);
+\fill[gray!45] (9,2) rectangle +(1,1);
+\fill[gray!45] (0,1) rectangle +(1,1);
+\fill[gray!45] (1,1) rectangle +(1,1);
+\fill[gray!45] (2,1) rectangle +(1,1);
+\fill[gray!45] (3,1) rectangle +(1,1);
+\fill[gray!45] (4,1) rectangle +(1,1);
+\fill[gray!45] (5,1) rectangle +(1,1);
+\fill[gray!45] (6,1) rectangle +(1,1);
+\fill[gray!45] (7,1) rectangle +(1,1);
+\fill[gray!45] (8,1) rectangle +(1,1);
+\fill[gray!45] (9,1) rectangle +(1,1);
+\fill[gray!45] (0,0) rectangle +(1,1);
+\fill[gray!45] (1,0) rectangle +(1,1);
+\fill[gray!45] (2,0) rectangle +(1,1);
+\fill[gray!45] (3,0) rectangle +(1,1);
+\fill[gray!45] (4,0) rectangle +(1,1);
+\fill[gray!45] (5,0) rectangle +(1,1);
+\fill[gray!45] (6,0) rectangle +(1,1);
+\fill[gray!45] (7,0) rectangle +(1,1);
+\fill[gray!45] (8,0) rectangle +(1,1);
+\fill[gray!45] (9,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (0,0) grid[step=1] +(10,14);
+\draw[line width=0.7pt] (0,0) rectangle +(10,14);
+\node[below,align=center] at (5,-0.15) {\scriptsize \textsc{Fill-and-Rotate}\\[-2pt]\scriptsize 24 aisle cells};
+\fill[gray!45] (12,13) rectangle +(1,1);
+\fill[gray!45] (13,13) rectangle +(1,1);
+\fill[gray!45] (14,13) rectangle +(1,1);
+\fill[gray!45] (15,13) rectangle +(1,1);
+\fill[gray!45] (16,13) rectangle +(1,1);
+\fill[gray!45] (17,13) rectangle +(1,1);
+\fill[gray!45] (18,13) rectangle +(1,1);
+\fill[gray!45] (19,13) rectangle +(1,1);
+\fill[gray!45] (20,13) rectangle +(1,1);
+\fill[gray!45] (21,13) rectangle +(1,1);
+\fill[gray!45] (12,12) rectangle +(1,1);
+\fill[gray!45] (13,12) rectangle +(1,1);
+\fill[gray!45] (14,12) rectangle +(1,1);
+\fill[gray!45] (15,12) rectangle +(1,1);
+\fill[gray!45] (16,12) rectangle +(1,1);
+\fill[gray!45] (17,12) rectangle +(1,1);
+\fill[gray!45] (18,12) rectangle +(1,1);
+\fill[gray!45] (19,12) rectangle +(1,1);
+\fill[gray!45] (20,12) rectangle +(1,1);
+\fill[gray!45] (21,12) rectangle +(1,1);
+\fill[gray!45] (12,11) rectangle +(1,1);
+\fill[gray!45] (13,11) rectangle +(1,1);
+\fill[gray!45] (20,11) rectangle +(1,1);
+\fill[gray!45] (21,11) rectangle +(1,1);
+\fill[gray!45] (12,10) rectangle +(1,1);
+\fill[gray!45] (13,10) rectangle +(1,1);
+\fill[gray!45] (14,10) rectangle +(1,1);
+\fill[gray!45] (15,10) rectangle +(1,1);
+\fill[gray!45] (17,10) rectangle +(1,1);
+\fill[gray!45] (18,10) rectangle +(1,1);
+\fill[gray!45] (19,10) rectangle +(1,1);
+\fill[gray!45] (20,10) rectangle +(1,1);
+\fill[gray!45] (21,10) rectangle +(1,1);
+\fill[gray!45] (12,9) rectangle +(1,1);
+\fill[gray!45] (13,9) rectangle +(1,1);
+\fill[gray!45] (14,9) rectangle +(1,1);
+\fill[gray!45] (15,9) rectangle +(1,1);
+\fill[gray!45] (17,9) rectangle +(1,1);
+\fill[gray!45] (18,9) rectangle +(1,1);
+\fill[gray!45] (19,9) rectangle +(1,1);
+\fill[gray!45] (20,9) rectangle +(1,1);
+\fill[gray!45] (21,9) rectangle +(1,1);
+\fill[gray!45] (12,8) rectangle +(1,1);
+\fill[gray!45] (13,8) rectangle +(1,1);
+\fill[gray!45] (14,8) rectangle +(1,1);
+\fill[gray!45] (15,8) rectangle +(1,1);
+\fill[gray!45] (17,8) rectangle +(1,1);
+\fill[gray!45] (18,8) rectangle +(1,1);
+\fill[gray!45] (19,8) rectangle +(1,1);
+\fill[gray!45] (20,8) rectangle +(1,1);
+\fill[gray!45] (21,8) rectangle +(1,1);
+\fill[gray!45] (12,7) rectangle +(1,1);
+\fill[gray!45] (13,7) rectangle +(1,1);
+\fill[gray!45] (14,7) rectangle +(1,1);
+\fill[gray!45] (15,7) rectangle +(1,1);
+\fill[gray!45] (17,7) rectangle +(1,1);
+\fill[gray!45] (18,7) rectangle +(1,1);
+\fill[gray!45] (19,7) rectangle +(1,1);
+\fill[gray!45] (20,7) rectangle +(1,1);
+\fill[gray!45] (21,7) rectangle +(1,1);
+\fill[gray!45] (12,6) rectangle +(1,1);
+\fill[gray!45] (13,6) rectangle +(1,1);
+\fill[gray!45] (14,6) rectangle +(1,1);
+\fill[gray!45] (15,6) rectangle +(1,1);
+\fill[gray!45] (17,6) rectangle +(1,1);
+\fill[gray!45] (18,6) rectangle +(1,1);
+\fill[gray!45] (19,6) rectangle +(1,1);
+\fill[gray!45] (20,6) rectangle +(1,1);
+\fill[gray!45] (21,6) rectangle +(1,1);
+\fill[gray!45] (12,5) rectangle +(1,1);
+\fill[gray!45] (13,5) rectangle +(1,1);
+\fill[gray!45] (14,5) rectangle +(1,1);
+\fill[gray!45] (15,5) rectangle +(1,1);
+\fill[gray!45] (17,5) rectangle +(1,1);
+\fill[gray!45] (18,5) rectangle +(1,1);
+\fill[gray!45] (19,5) rectangle +(1,1);
+\fill[gray!45] (20,5) rectangle +(1,1);
+\fill[gray!45] (21,5) rectangle +(1,1);
+\fill[gray!45] (12,4) rectangle +(1,1);
+\fill[gray!45] (13,4) rectangle +(1,1);
+\fill[gray!45] (14,4) rectangle +(1,1);
+\fill[gray!45] (15,4) rectangle +(1,1);
+\fill[gray!45] (12,3) rectangle +(1,1);
+\fill[gray!45] (13,3) rectangle +(1,1);
+\fill[gray!45] (14,3) rectangle +(1,1);
+\fill[gray!45] (15,3) rectangle +(1,1);
+\fill[gray!45] (17,3) rectangle +(1,1);
+\fill[gray!45] (18,3) rectangle +(1,1);
+\fill[gray!45] (19,3) rectangle +(1,1);
+\fill[gray!45] (20,3) rectangle +(1,1);
+\fill[gray!45] (21,3) rectangle +(1,1);
+\fill[gray!45] (12,2) rectangle +(1,1);
+\fill[gray!45] (13,2) rectangle +(1,1);
+\fill[gray!45] (14,2) rectangle +(1,1);
+\fill[gray!45] (15,2) rectangle +(1,1);
+\fill[gray!45] (17,2) rectangle +(1,1);
+\fill[gray!45] (18,2) rectangle +(1,1);
+\fill[gray!45] (19,2) rectangle +(1,1);
+\fill[gray!45] (20,2) rectangle +(1,1);
+\fill[gray!45] (21,2) rectangle +(1,1);
+\fill[gray!45] (12,1) rectangle +(1,1);
+\fill[gray!45] (13,1) rectangle +(1,1);
+\fill[gray!45] (14,1) rectangle +(1,1);
+\fill[gray!45] (15,1) rectangle +(1,1);
+\fill[gray!45] (17,1) rectangle +(1,1);
+\fill[gray!45] (18,1) rectangle +(1,1);
+\fill[gray!45] (19,1) rectangle +(1,1);
+\fill[gray!45] (20,1) rectangle +(1,1);
+\fill[gray!45] (21,1) rectangle +(1,1);
+\fill[gray!45] (12,0) rectangle +(1,1);
+\fill[gray!45] (13,0) rectangle +(1,1);
+\fill[gray!45] (14,0) rectangle +(1,1);
+\fill[gray!45] (15,0) rectangle +(1,1);
+\fill[gray!45] (17,0) rectangle +(1,1);
+\fill[gray!45] (18,0) rectangle +(1,1);
+\fill[gray!45] (19,0) rectangle +(1,1);
+\fill[gray!45] (20,0) rectangle +(1,1);
+\fill[gray!45] (21,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (12,0) grid[step=1] +(10,14);
+\draw[line width=0.7pt] (12,0) rectangle +(10,14);
+\node[below,align=center] at (17,-0.15) {\scriptsize new layout\\[-2pt]\scriptsize 22 aisle cells};
+\fill[gray!45] (27,7) rectangle +(1,1);
+\fill[gray!45] (28,7) rectangle +(1,1);
+\fill[gray!45] (30,7) rectangle +(1,1);
+\fill[gray!45] (31,7) rectangle +(1,1);
+\fill[gray!45] (32,7) rectangle +(1,1);
+\fill[gray!45] (27,6) rectangle +(1,1);
+\fill[gray!45] (28,6) rectangle +(1,1);
+\fill[gray!45] (30,6) rectangle +(1,1);
+\fill[gray!45] (31,6) rectangle +(1,1);
+\fill[gray!45] (32,6) rectangle +(1,1);
+\fill[gray!45] (27,5) rectangle +(1,1);
+\fill[gray!45] (28,5) rectangle +(1,1);
+\fill[gray!45] (27,4) rectangle +(1,1);
+\fill[gray!45] (28,4) rectangle +(1,1);
+\fill[gray!45] (30,4) rectangle +(1,1);
+\fill[gray!45] (31,4) rectangle +(1,1);
+\fill[gray!45] (32,4) rectangle +(1,1);
+\fill[gray!45] (27,3) rectangle +(1,1);
+\fill[gray!45] (28,3) rectangle +(1,1);
+\fill[gray!45] (30,3) rectangle +(1,1);
+\fill[gray!45] (31,3) rectangle +(1,1);
+\fill[gray!45] (32,3) rectangle +(1,1);
+\fill[gray!45] (27,1) rectangle +(1,1);
+\fill[gray!45] (28,1) rectangle +(1,1);
+\fill[gray!45] (29,1) rectangle +(1,1);
+\fill[gray!45] (30,1) rectangle +(1,1);
+\fill[gray!45] (31,1) rectangle +(1,1);
+\fill[gray!45] (32,1) rectangle +(1,1);
+\fill[gray!45] (27,0) rectangle +(1,1);
+\fill[gray!45] (28,0) rectangle +(1,1);
+\fill[gray!45] (29,0) rectangle +(1,1);
+\fill[gray!45] (30,0) rectangle +(1,1);
+\fill[gray!45] (31,0) rectangle +(1,1);
+\fill[gray!45] (32,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (27,0) grid[step=1] +(6,8);
+\draw[line width=0.7pt] (27,0) rectangle +(6,8);
+\node[below,align=center] at (30,-0.15) {\scriptsize \textsc{Fill-and-Rotate}\\[-2pt]\scriptsize 14 aisle cells};
+\fill[gray!45] (35.5,7) rectangle +(1,1);
+\fill[gray!45] (36.5,7) rectangle +(1,1);
+\fill[gray!45] (37.5,7) rectangle +(1,1);
+\fill[gray!45] (38.5,7) rectangle +(1,1);
+\fill[gray!45] (39.5,7) rectangle +(1,1);
+\fill[gray!45] (40.5,7) rectangle +(1,1);
+\fill[gray!45] (35.5,6) rectangle +(1,1);
+\fill[gray!45] (40.5,6) rectangle +(1,1);
+\fill[gray!45] (35.5,5) rectangle +(1,1);
+\fill[gray!45] (36.5,5) rectangle +(1,1);
+\fill[gray!45] (38.5,5) rectangle +(1,1);
+\fill[gray!45] (39.5,5) rectangle +(1,1);
+\fill[gray!45] (40.5,5) rectangle +(1,1);
+\fill[gray!45] (35.5,4) rectangle +(1,1);
+\fill[gray!45] (36.5,4) rectangle +(1,1);
+\fill[gray!45] (38.5,4) rectangle +(1,1);
+\fill[gray!45] (39.5,4) rectangle +(1,1);
+\fill[gray!45] (40.5,4) rectangle +(1,1);
+\fill[gray!45] (35.5,3) rectangle +(1,1);
+\fill[gray!45] (36.5,3) rectangle +(1,1);
+\fill[gray!45] (38.5,3) rectangle +(1,1);
+\fill[gray!45] (39.5,3) rectangle +(1,1);
+\fill[gray!45] (40.5,3) rectangle +(1,1);
+\fill[gray!45] (35.5,2) rectangle +(1,1);
+\fill[gray!45] (36.5,2) rectangle +(1,1);
+\fill[gray!45] (35.5,1) rectangle +(1,1);
+\fill[gray!45] (36.5,1) rectangle +(1,1);
+\fill[gray!45] (38.5,1) rectangle +(1,1);
+\fill[gray!45] (39.5,1) rectangle +(1,1);
+\fill[gray!45] (40.5,1) rectangle +(1,1);
+\fill[gray!45] (35.5,0) rectangle +(1,1);
+\fill[gray!45] (36.5,0) rectangle +(1,1);
+\fill[gray!45] (38.5,0) rectangle +(1,1);
+\fill[gray!45] (39.5,0) rectangle +(1,1);
+\fill[gray!45] (40.5,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (35.5,0) grid[step=1] +(6,8);
+\draw[line width=0.7pt] (35.5,0) rectangle +(6,8);
+\node[below,align=center] at (38.5,-0.15) {\scriptsize new layout\\[-2pt]\scriptsize 13 aisle cells};
+\node at (11,15) {\small $k=4$, sides $10$ and $14$};\node at (34.25,9) {\small $k=2$, sides $6$ and $8$};
+\end{tikzpicture}
+\caption{\FR{} (short side at the bottom) and the layouts of Theorem~\ref{thm:layout} on the floor with sides $2k+2$ and $3k+2$. Gray cells hold items, white cells are aisle. Any aisle cell on the edge can be the door.}\label{fig:layouts}
+\end{figure}
+
+The number of storage places that \FR{} gives away is not bounded as $k$ grows. This is a statement about single places and not about the density in the limit. By Gue's estimate the density of \FR{} tends to the best possible one when both sides grow, and on the floors with $H=3k+2$ the density grows only by about $1/(12k)$. The number of aisle cells, on the other hand, is reduced by about one tenth there: the quotient of the two numbers tends to $9/10$ as $k\to\infty$.
+
+The new layouts are shown in Figure~\ref{fig:layouts}. Both kinds of layouts have a long aisle in column $k+1$, which covers all columns except the last one in the rows that it reaches. For the last column \FR{} uses two arms of full length $k+1$. In the new layout only the lower arm has full length. The upper one is replaced by a short bar across the end of the long aisle. The bar allows the long aisle to be shorter, covers the rows above it, and covers a part of the last column.
+
+\subsection{Related work}\label{sec:related}
+For $k=1$ the problem is that of a smallest connected dominating set, or of a spanning tree with the largest number of leaves, in a grid graph; this was noted by Gue. The minimum was determined by Goto and Kobayashi~\cite{GK} for all $m,n\ge4$. Their paper is a preprint, and we did not check its proof. For square grids there is also a proof in Lean~4 by de Vallibus~\cite{Vallibus}, which we did not run. For $k\ge2$ the question is that of a smallest connected distance-$k$ dominating set in a grid that contains a cell on the edge (Lemma~\ref{lem:dist}). Connected distance domination has been studied for general graphs; we found no exact values for rectangular grids and $k\ge2$.
+
+Bogdanov~\cite{Bogdanov} describes \FR{} and its use, with an example. Geft, Bekris and Yu~\cite{Geft} use Gue's bound $2k/(2k+1)$ for floors that are open along a whole side. Guo and Yu~\cite{GuoYu} study a related form of the case $k=1$ on general graphs.
+
+On 29 December 2026 we searched the web, arXiv, OpenAlex, GitHub, Zenodo and Hexagon, and looked through the titles of the papers that OpenAlex lists as citing~\cite{Gue}. For $k\ge2$ we found no earlier answer to Gue's question and no earlier formula for the floors of Theorem~\ref{thm:layout}. This is a report on a search and not a claim that nothing exists.
+
+\subsection{The version of the algorithm}\label{sec:version}
+We could not read the journal version of~\cite{Gue}, and we found no free copy of it. Everything said here about \FR{} is taken from the author's manuscript of 14 March 2005, which is on his web page: the description in six steps in its Section 2.1 and the formal statement in its Appendix~A. The two differ slightly in their stopping rules and at the end, see Remark~\ref{rem:gap}; for the floors with $H=3k+2$ they give the same number of aisle cells. If the algorithm was changed before it was printed, our statements about \FR{} have to be compared with the printed text again. Theorem~\ref{thm:layout} does not depend on this.
+
+\section{The model}\label{sec:model}
+
+The floor has rows $1,\dots,H$ from top to bottom and columns $1,\dots,W$ from left to right. The distance of two cells $(r,c)$ and $(r',c')$ is $|r-r'|+|c-c'|$. Cells at distance $1$ are neighbours, and \emph{connected} always refers to this. A layout is a nonempty connected set $S$ of cells, the \emph{aisle}, that contains a cell on the edge of the floor. All other cells hold an item. An item is fetched along a path of neighbouring cells from its own cell to the aisle, and the items on this path have to be moved; for the count it does not matter where they are put meanwhile. We say that a cell $a$ \emph{covers} the cells at distance at most $k$ from it, and that $S$ covers what its cells cover.
+
+\begin{lemma}\label{lem:dist}
+A layout is $k$-deep if and only if every cell of the floor is at distance at most $k$ from $S$.
+\end{lemma}
+
+\begin{proof}
+To fetch an item one has to clear a path from its cell $x$ to the aisle. Let $d\ge1$ be the distance of $x$ from $S$. Every path from $x$ to $S$ has, before its first aisle cell, at least $d-1$ cells other than $x$, and all of them hold items. So at least $d-1$ items have to be moved. A shortest path has exactly $d-1$ such cells. So $d-1$ moved items are enough, and the condition is $d-1\le k-1$.
+\end{proof}
+
+This is also how Gue uses the definition in the proof of his Theorem~1. In practice the items that are moved have to stand somewhere in the meantime. Gue notes that his layouts leave enough room for them on the floor itself. The same is true for the new layouts, see Remark~\ref{rem:parking}. The lower bound in Theorem~\ref{thm:layout} holds with or without such a condition.
+
+\section{The new layouts}\label{sec:layout}
+
+\begin{proposition}\label{prop:upper}
+Let $k\ge1$ and $2k+2\le H\le4k+2$. Then the floor with sides $2k+2$ and $H$ has a $k$-deep layout with $H+\ce{H/2}+1$ aisle cells.
+\end{proposition}
+
+\begin{proof}
+Put $W=2k+2$, $h=\ce{H/2}$, $t=h-k$ and $b=2h-k$. From $2k+2\le H\le4k+2$ we get $k+1\le h\le2k+1$, so $1\le t\le k+1$. Moreover $b-t=h$ and $b\le H+1-k\le H$. Let $S$ consist of
+\begin{itemize}
+\item the \emph{bar}: row $t$, columns $k+2-t,\dots,k+1+t$ ($2t$ cells);
+\item the \emph{stem}: column $k+1$, rows $t+1,\dots,H$ ($H-t$ cells);
+\item the \emph{stub}: row $b$, columns $k+2,\dots,2k+2$ ($k+1$ cells).
+\end{itemize}
+The columns of the bar lie between $1$ and $2k+2$ because $1\le t\le k+1$. The bar contains the cell $(t,k+1)$, which is a neighbour of the upper end of the stem, and since $t<b\le H$ the stub begins next to the stem cell $(b,k+1)$. So $S$ is connected. The three parts are disjoint, and $S$ contains the edge cell $(H,k+1)$. The number of cells is
+\[
+ 2t+(H-t)+(k+1)=H+t+k+1=H+h+1 .
+\]
+We show that every cell $(r,c)$ is at distance at most $k$ from $S$.
+
+\step{Rows $r<t$.} If $k+2-t\le c\le k+1+t$, the distance to the bar is $t-r\le t-1\le k$. If $c<k+2-t$, the distance to the left end of the bar is $(t-r)+(k+2-t-c)=k+2-r-c\le k$. If $c>k+1+t$, the distance to the right end is $(t-r)+(c-k-1-t)=c-k-1-r\le(2k+2)-k-1-1=k$.
+
+\step{Rows $r\ge t$, columns $c\le2k+1$.} The cell $(r,k+1)$ belongs to $S$ and $|c-(k+1)|\le k$.
+
+\step{Rows $r\ge t$, column $2k+2$.} The distance to the right end $(t,k+1+t)$ of the bar is $(r-t)+(k+1-t)$, and this is at most $k$ if $r\le2t-1$. The right end of the stub is $(b,2k+2)$. It covers the rows from $b-k=2h-2k=2t$ to $b+k=2h\ge H$ of this column. So all rows $r\ge t$ are covered.
+\end{proof}
+
+\begin{remark}[Where the moved items go]\label{rem:parking}
+Let the door be the lower end $(H,k+1)$ of the stem. Let an item be fetched through the aisle cell $a$ next to its path. At most $k-1$ items have to wait elsewhere. If $a$ is not in the stub, they can wait in the stub, which has $k+1$ cells and is not on the way from $a$ to the door; one fills it from its far end. If $a$ is in the stub, they can wait in the stem between bar and stub. These are the $b-t-1=h-1\ge k$ cells above row $b$, filled from the top, and the way from $a$ to the door does not use them. So no item has to leave the floor except the one that is wanted.
+\end{remark}
+
+\section{Fill-and-Rotate on the same floors}\label{sec:FR}
+
+Let the floor have $m$ rows and $n$ columns, so that the side of length $n$ is at the bottom, and let $m,n\ge2k+2$. In Appendix~A of~\cite{Gue} the algorithm is the following; the marks (i) to (v) are ours, and for the last sentence of (v) see Remark~\ref{rem:gap}.
+\begin{enumerate}
+\item[(i)] Fill $k$ rows at the bottom with items and make the next row an aisle, of $n$ cells. Rotate the floor by a quarter turn. The region that is left has $m-k-1$ rows and $n$ columns, and from now on whole columns of it are used, each of $m-k-1$ cells.
+\item[(ii)] Fill $k$ columns and make the next one an aisle. Put $\ell_1=n-(k+1)$. As long as $\ell_1\ge2k+1$, fill $2k$ columns, make the next one an aisle and reduce $\ell_1$ by $2k+1$.
+\item[(iii)] If $\ell_1\le k$, fill the remaining $\ell_1$ columns with items and stop.
+\item[(iv)] If $k<\ell_1\le2k$, rotate again. The region that is left has $m-k-1$ rows of $\ell_1$ cells. Fill $k$ of these rows, starting on the side opposite to the aisle of~(i), and put $\ell_2=m-2k-1$. As long as $\ell_2>2k+1$, make a row an aisle, of $\ell_1$ cells, fill $2k$ rows and reduce $\ell_2$ by $2k+1$.
+\item[(v)] If then $\ell_2>k$, make a row an aisle, again of $\ell_1$ cells, fill the last $\ell_2-1$ rows and stop. If $\ell_2\le k$, rotate back, fill $k$ columns of $\ell_2$ cells and make the next column, also of $\ell_2$ cells, an aisle. A rectangle of $\ell_1-k-1$ columns of $\ell_2$ cells is left. If it is not empty, rotate once more, fill all rows but the last one, and make the last row, of $\ell_1-k-1$ cells, an aisle.
+\end{enumerate}
+
+\begin{remark}\label{rem:gap}
+In Appendix~A the last sentence of (v) is carried out only for $\ell_2>1$ (line 19). For $\ell_2=1$ and $\ell_1>k+1$ some cells then get no mark at all, for instance one cell for $k=2$, $m=6$, $n=7$. The description in Section 2.1 of~\cite{Gue} has no such condition and goes on until all cells are marked. We follow the description. In both orientations of the floors with sides $2k+2$ and $H$, $3k+2\le H\le4k+2$, and for $k=1$ in the cases of Section~\ref{sec:k1}, the question does not arise. In (iv) the description would go on also for $\ell_2=2k+1$; the marks are then the same as those that (v) makes.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\step{Side $H$ at the bottom: $n=H$, $m=2k+2$.} Step (i) makes an aisle of $H$ cells and leaves $k+1$ rows. In step (ii) the first aisle has $k+1$ cells and $\ell_1=H-k-1$.
+
+If $H\ge3k+2$, then $2k+1\le\ell_1\le3k+1$. So one more aisle of $k+1$ cells follows, after which $\ell_1\le k$, and by (iii) the algorithm stops. There are $H+2(k+1)$ aisle cells.
+
+If $H\le3k+1$, then $k<\ell_1\le2k$. So step (iv) follows with $\ell_2=(2k+2)-2k-1=1$, and no aisle is made there. Since $\ell_2\le k$, step (v) makes an aisle of one cell and, if $H>2k+2$, one of $\ell_1-k-1=H-2k-2$ further cells. Together there are $H+(k+1)+1+(H-2k-2)=2H-k$ aisle cells.
+
+\step{Side $2k+2$ at the bottom: $n=2k+2$, $m=H$.} Step (i) makes an aisle of $2k+2$ cells and leaves $H-k-1$ rows. In step (ii) the first aisle has $H-k-1$ cells and $\ell_1=k+1$. Since $k<k+1\le2k$, step (iv) follows with $\ell_2=H-2k-1$. As $\ell_2\le2k+1$, no aisle is made there. If $H\ge3k+2$, then $\ell_2>k$, and by (v) there is one more aisle of $\ell_1=k+1$ cells. Together there are $(2k+2)+(H-k-1)+(k+1)=H+2k+2$ aisle cells. If $H\le3k+1$, then $\ell_2\le k$, and by (v) there is one more aisle of $\ell_2$ cells and nothing is left, since $\ell_1-k-1=0$. Together there are $(2k+2)+(H-k-1)+(H-2k-1)=2H-k$ aisle cells.
+
+\step{Comparison.} By Theorem~\ref{thm:layout} the difference to the minimum is
+\[
+ (2H-k)-\bigl(H+\ce{H/2}+1\bigr)=\fl{H/2}-k-1\quad\text{if }H\le3k+1,\qquad 2k+1-\ce{H/2}\quad\text{if }H\ge3k+2 .
+\]
+The first number is $0$ for $H=2k+2$ and $H=2k+3$, and it is positive for $H\ge2k+4$. The second is $0$ for $H=4k+1$ and $H=4k+2$, and positive for $H\le4k$. The first number is at most $\fl{(3k+1)/2}-k-1=\fl{(k-1)/2}$. The second is largest for $H=3k+2$, where it is $2k+1-(k+1)-\ce{k/2}=\fl{k/2}$, and there $H+2k+2=5k+4$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:68}]
+For $k=2$ and $H=8$ the minimum is $8+4+1=13$ aisle cells by Theorem~\ref{thm:layout}, and \FR{} uses $5k+4=14$. Now let $k\ge2$, let the sides be at least $2k+2$, and let the floor have fewer than $48$ cells. Since $8\cdot8>48$, we have $k=2$, and the floor has $6\times6$ or $6\times7$ cells. These are the cases $H=2k+2$ and $H=2k+3$ of Theorem~\ref{thm:main}, in which \FR{} is optimal.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+In this section we prove that at least $H+\ce{H/2}+1$ aisle cells are needed on a floor with sides $2k+2$ and $H\ge2k+2$. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper.
+
+\begin{proposition}\label{prop:lower}
+Let $k\ge1$ and $H\ge2k+2$, and let $S$ be a connected set of cells on the floor with $H$ rows and $2k+2$ columns that covers all cells on the edge of the floor. Then $|S|\ge\frac32H+1$.
+\end{proposition}
+
+Since $|S|$ is an integer, this gives $|S|\ge H+\ce{H/2}+1$. Together with Lemma~\ref{lem:dist} and Proposition~\ref{prop:upper} this proves Theorem~\ref{thm:layout}. Note that the interior of the floor need not be covered and that $S$ need not have a cell on the edge.
+
+\subsection{Notation}
+We cut the floor by the \emph{middle line} into a left and a right half of $k+1$ columns each. For a cell let $u\in\{0,\dots,k\}$ be the distance of its column from the middle line, so that $u=0$ in the two columns next to this line and $u=k$ in the two \emph{outer columns}. We write a cell of a given half as $(r,u)$, where $r$ is its row. Its distance from the outer cell of its half in row $r'$ is $|r-r'|+k-u$. So
+\begin{equation}\label{eq:cover}
+ \text{the cell $(r,u)$ covers the outer cells of its own half in the rows $r'$ with }|r-r'|\le u ,
+\end{equation}
+and it covers no outer cell of the other half, because these are at distance at least $u+1+k$. So the outer columns have to be covered from their own halves, and $S$ meets both halves. Let the \emph{components} be the connected components of the parts of $S$ in the two halves. Since $S$ is connected and meets both halves, every component contains a cell with $u=0$ that has its neighbour across the middle line in $S$. The outer rows covered by a component form an interval, because this is true for one cell, and the intervals of two neighbouring cells overlap or are adjacent.
+
+For a finite nonempty set $M$ of real numbers let $\operatorname{span}M=\max M-\min M$.
+
+\begin{lemma}\label{lem:comp}
+Let $C$ be a component with $s$ cells that covers the outer rows $l,\dots,b$ of its half, and let $v=b-l+1$. Let $X$ be the set of rows of its cells with $u=0$. If $s<v$, then
+\begin{equation}\label{eq:comp}
+ 2s-v\ge1+2\operatorname{span}\Bigl(X\cup\Bigl\{\frac{l+b}2\Bigr\}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $e=s-1$ and $Z=b-l=v-1$. Then $2s-v=1+2(e-Z/2)$, so we have to show that $e-Z/2$ is at least the span. If $\frac{l+b}2$ is not strictly between the smallest and the largest element of $X$, the span is $|x-\frac{l+b}2|$ for some $x\in X$. Otherwise it is $\operatorname{span}X$. So it suffices to show
+\[
+ \text{(a) } e\ge\frac Z2+\Bigl|x-\frac{l+b}2\Bigr|\ \text{ for all }x\in X,\qquad\qquad\text{(b) } e\ge\frac Z2+\operatorname{span}X .
+\]
+Let $(r_1,u_1)$ and $(r_2,u_2)$ be cells of $C$ that cover the rows $l$ and $b$. By~\eqref{eq:cover}, $r_1-u_1\le l$ and $r_2+u_2\ge b$, so
+\begin{equation}\label{eq:Z}
+ Z\le(r_2-r_1)+u_1+u_2 .
+\end{equation}
+Let $T$ be a spanning tree of $C$. It has $e$ edges. We call an edge horizontal or vertical like the step between its two cells.
+
+(a) The path in $T$ from $(x,0)$ to $(r_1,u_1)$ has at least $x-r_1+u_1\ge x-l$ edges, and the path to $(r_2,u_2)$ has at least $r_2-x+u_2\ge b-x$ edges. So $e\ge\max(x-l,b-x)=\frac Z2+|x-\frac{l+b}2|$.
+
+(b) Let $P$ be the path in $T$ from $(r_1,u_1)$ to $(r_2,u_2)$. For $x\in X$ let $\pi(x)$ be the first cell of $P$ on the path in $T$ from $(x,0)$ to $P$.
+
+Suppose that $\pi(x)\ne\pi(y)$ for some $x,y\in X$, and that $\pi(x)$ comes first on the way from $(r_1,u_1)$ to $(r_2,u_2)$. Then the path in $T$ from $(r_1,u_1)$ over $\pi(x)$ to $(x,0)$ and the path from $(r_2,u_2)$ over $\pi(y)$ to $(y,0)$ have no edge in common. The first has at least $u_1$ horizontal edges and the second at least $u_2$. Moreover $P$ has at least $|r_2-r_1|$ vertical edges. So $e\ge u_1+u_2+|r_2-r_1|\ge Z$ by~\eqref{eq:Z}, that is, $s\ge v$. This was excluded.
+
+So all $\pi(x)$ are the same cell. Then the paths in $T$ between the cells $(x,0)$, $x\in X$, have no edge in common with $P$, and together they contain at least $\operatorname{span}X$ vertical edges. The path $P$ has at least $|r_2-r_1|$ further vertical edges. The tree has at least $\max(u_1,u_2)$ horizontal edges, because it joins a cell with $u=0$ to $(r_1,u_1)$ and to $(r_2,u_2)$. With~\eqref{eq:Z},
+\[
+ e\ge\operatorname{span}X+|r_2-r_1|+\max(u_1,u_2)\ge\operatorname{span}X+\frac{(r_2-r_1)+u_1+u_2}2\ge\operatorname{span}X+\frac Z2 .\qedhere
+\]
+\end{proof}
+
+We also need a simple bound. Let a component meet $w$ rows, and let $f$ be the largest value of $u$ on it. A spanning tree has at least $w-1$ vertical and at least $f$ horizontal edges, so $s\ge w+f$. By~\eqref{eq:cover}, $v\le w+2f$. Hence
+\begin{equation}\label{eq:simple}
+ s\ge v-f\ge v-k .
+\end{equation}
+
+\subsection{Case 1: in at least one half no single component covers the whole outer column}\label{sec:case1}
+In each half we choose a set of components that together cover the outer column and from which none can be left out. We call these components \emph{selected} and all others \emph{omitted}. We replace row $r$ by the interval $[r-1,r]$ of the real line, so that the $H$ rows become $[0,H]$. A selected component that covers the rows $l,\dots,b$ gets the interval $J=[l-1,b]$ of length $v$. The rows $X$ are represented by the midpoints $x-\frac12$; the midpoint of $J$ is $\frac{l+b}2-\frac12$. In each half the intervals $J$ of the selected components cover $[0,H]$, and since none can be left out, no one of them contains another. Let
+\[
+ O=\sum_{\text{selected}}v-2H\ge0 .
+\]
+This is the total overlap: in each half we integrate over $[0,H]$ the number of selected intervals of this half that contain a point, minus one, and $O$ is the sum of the two integrals. We have
+\begin{equation}\label{eq:sum}
+ 2|S|-2H=O+\sum_{\text{selected}}(2s-v)+\sum_{\text{omitted}}2s ,
+\end{equation}
+and we have to show that the right-hand side is at least $H+2$.
+
+To every component we assign a closed interval $I$, and we bound its term in~\eqref{eq:sum} by the length $|I|$.
+\begin{itemize}
+\item \emph{Type A:} selected and $s\ge v$. Let $I=J$. The term is $2s-v\ge v=|I|$.
+\item \emph{Type B:} selected and $s<v$. Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$, and the midpoint of $J$. By Lemma~\ref{lem:comp} the term is at least $1+2|I|$.
+\item \emph{Omitted.} Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$. The component has at least $1+\operatorname{span}X$ cells, so the term is at least $2+2|I|$.
+\end{itemize}
+Every $I$ contains the points $x-\frac12$, $x\in X$, also for type~A, because a cell in row $x$ covers row $x$. If two components contain neighbouring cells on the two sides of the middle line, their intervals $I$ have a point in common. Since $S$ is connected, it follows that the union of all $I$ is an interval.
+
+\step{No component has type A.} Take a half in which at least two components are selected. Let the first and the last of their intervals $J$, with ends $0$ and $H$, have lengths $v_1$ and $v_2$. Then $v_1+v_2\le H+O$. The union of all $I$ contains the midpoints $v_1/2$ and $H-v_2/2$. So the sum of all $2|I|$ is at least $2H-v_1-v_2\ge H-O$. There are at least three selected components, two in this half and one in the other. So the right-hand side of~\eqref{eq:sum} is at least $O+(H-O)+3$.
+
+\step{Some component has type A: the lengths.} Let $[a,a']$ be the smallest interval that contains the $I$ of all components of type~A. We show that $O$ and the lengths, taken twice for the components that are not of type~A, add up to at least $H$. The union of all $I$ contains $[a,a']$, so the parts of the $I$ in $[a,a']$ contribute at least $a'-a$. To the left of $a$ and to the right of $a'$ there are only intervals $I$ whose length counts twice.
+
+Let $a>0$. We take a half with a component of type~A whose interval $J_1$ begins at $a$. The selected component of this half whose interval begins at $0$ has type~B. Let $J_0=[0,v_0]$ be its interval. It does not contain $J_1$, so it ends before $J_1$ ends, and the overlap $J_0\cap J_1$ has length $\max(v_0-a,0)$. On the other hand the union of all $I$ contains $v_0/2$ and $a$. So the lengths to the left of $a$, taken twice, contribute at least $\max(2a-v_0,0)$. The sum of these two numbers is at least $a$: it is $2a-v_0\ge a$ for $v_0\le a$, it is $a$ for $a\le v_0\le2a$, and it is $v_0-a\ge a$ for $v_0\ge2a$.
+
+If $a'<H$, we find in the same way a contribution of at least $H-a'$ from the lengths to the right of $a'$ and an overlap $J_0'\cap J_1'$, where $J_0'$ ends at $H$ and has type~B and $J_1'$ ends at $a'$ and has type~A. If the two overlaps are in different halves, both are parts of $O$. If they are in the same half, then $J_0\ne J_0'$, since otherwise this interval would be $[0,H]$ and $J_1$ could be left out. So at a point of both overlaps there are at least three selected intervals, $J_0$, $J_0'$ and $J_1$, and the point counts at least twice in $O$. So in every case $O$ is at least the sum of the two overlaps. Together we get $(a'-a)+a+(H-a')=H$.
+
+\step{Some component has type A: the constants.} We still need $2$. If a component is omitted, its term has the constant $2$. If two components have type~B, their constants add up to $2$. So let no component be omitted and at most one have type~B. If all have type~A, then $O$ and the terms add up to at least $\sum v\ge2H\ge H+2$. If exactly one has type~B, let $v$ be the length of its $J$. The lengths of the others add up to at least $2H-v$. If $v\le H-1$, we get at least $(2H-v)+1\ge H+2$. If $v=H$, then $s\ge H-k$ by~\eqref{eq:simple}, so the term of this component is $2s-v\ge H-2k\ge2$, and we get at least $H+2$ again.
+
+This proves Proposition~\ref{prop:lower} in Case~1.
+
+\subsection{Case 2: in each half one component covers the whole outer column}\label{sec:case2}
+Let $C_L$ and $C_R$ be these components. For $i\in\{L,R\}$ let $P_i$ be a simple path in $C_i$ from a cell $(r_1,u_1)$ that covers the outer cell in row $1$ to a cell $(r_2,u_2)$ that covers the outer cell in row $H$. Let $h_i$ be the smallest value of $u$ on $P_i$. We define $E_i$ by
+\[
+ |P_i|=H-2h_i+E_i .
+\]
+
+\step{The paths $P_i$.} By~\eqref{eq:cover}, $r_1-1\le u_1$ and $H-r_2\le u_2$. The path $P_i$ has at least $(u_1-h_i)+(u_2-h_i)$ horizontal steps. Let $r$ be the row of a cell of $P_i$. Then the path has at least $r_2-r\ge H-u_2-r$ vertical steps. The total number of steps is $H-1-2h_i+E_i$. So
+\[
+ H-1-2h_i+E_i\ge u_1+u_2-2h_i+H-u_2-r ,\qquad\text{that is,}\qquad r-1\ge u_1-E_i .
+\]
+For $r=r_1$ this gives $E_i\ge u_1-(r_1-1)\ge0$. Since $u_1\ge h_i$, we get $r-1\ge h_i-E_i$ for all cells of $P_i$, and in the same way $H-r\ge h_i-E_i$.
+
+Now consider the top row of the floor. The cell $(r,u)$ of $P_i$ is in the column with number $k-u+1$, counted from the outer column of its own half. If $r-1\le k$, it covers the cells of the top row in the columns at most $k-(r-1)$ away, and otherwise none. So $P_i$ covers cells of the top row only in the first
+\[
+ (k-u+1)+k-(r-1)\le2k+1-2h_i+E_i
+\]
+columns, counted from its own side, and the same is true for the bottom row. The floor has $2k+2$ columns. Put $h=h_L+h_R$ and $E=E_L+E_R$. Then there are at least
+\begin{equation}\label{eq:missed}
+ 2k+2-(2k+1-2h_L+E_L)-(2k+1-2h_R+E_R)=2h-2k-E
+\end{equation}
+columns whose top cell and whose bottom cell are both covered neither by $P_L$ nor by $P_R$.
+
+\step{The connecting path $Q$.} The paths $P_L$ and $P_R$ are disjoint. Since $S$ is connected, there is a simple path $Q$ in $S$ from a cell of $P_L$ to a cell of $P_R$ that has no other cell in common with them. Let its last cell be $d$ columns to the right of its first cell. Since these cells have $u\ge h_L$ and $u\ge h_R$, we have $d\ge h+1$. Let $Q$ have $B$ steps to the left, so $d+B$ steps to the right, and $V$ vertical steps. It has $d+2B+V-1$ cells outside $P_L$ and $P_R$. Let $N$ be the number of cells of $S$ outside the three paths. Then
+\begin{equation}\label{eq:count}
+ |S|=(2H-2h+E)+(d+2B+V-1)+N\ge2H-h+E+2B+V+N .
+\end{equation}
+
+\step{What $Q$ covers.} We claim that there are at most $2B+2V$ columns whose top cell and whose bottom cell are both covered by $Q$. A cell that covers a cell of the top row is in one of the rows $1,\dots,k+1$, and a cell that covers a cell of the bottom row is in one of the rows $H-k,\dots,H$. Since $H-k\ge k+2$, no cell does both. We cut $Q$ between the rows $k+1$ and $k+2$ into \emph{upper} runs, in the rows up to $k+1$, and \emph{lower} runs, in the rows from $k+2$ on. If $Q$ does not cross this cut, the claim is true. Let $Q$ cross it $j\ge1$ times, so that there are $j+1$ runs, and each of them has a cell in row $k+1$ or in row $k+2$.
+
+Let a run have $g$ horizontal and $V'$ vertical steps. The columns that it visits form an interval with at most $g+1$ columns. If it is an upper run and visits the row $r$, then $k+1-r\le V'$. A cell in row $r$ covers top cells only in the columns at most $k-(r-1)=k+1-r$ away. So the columns whose top cells the run covers are in the interval that arises from the interval of the visited columns when $V'$ columns are added on each side. For a lower run and the bottom cells the same is true: a cell in row $r$ covers bottom cells only in the columns at most $k-(H-r)\le r-(k+2)\le V'$ away.
+
+The sizes of the $j+1$ extended intervals add up to at most $\sum(g+1)+2\sum V'=(d+2B)+(j+1)+2(V-j)$. Together they contain the at least $d+1$ columns that $Q$ visits. A column whose top and bottom cell are both covered by $Q$ is in an extended interval of an upper run and in one of a lower run, so it is counted at least twice. So the number of such columns is at most
+\[
+ (d+2B)+(j+1)+2(V-j)-(d+1)=2B+2V-j\le2B+2V .
+\]
+
+\step{The remaining cells.} We add the $N$ other cells of $S$ one after another, so that each new cell is a neighbour of an earlier one. A new cell beside its neighbour in the same row covers at most one new cell of the top and bottom rows, and a new cell above or below its neighbour at most two. (It cannot cover cells of both rows.) By~\eqref{eq:missed} there are at least $2h-2k-E$ columns whose top cell and whose bottom cell are both not covered by $P_L$ and $P_R$. In each of them either both cells are covered by $Q$, or at least one of them is newly covered by one of the $N$ cells. So
+\[
+ 2h-2k-E\le(2B+2V)+2N .
+\]
+With~\eqref{eq:count} and $B\ge0$, $E\ge0$ it follows that
+\[
+ |S|\ge2H-h+E+2B+V+N\ge2H-h+E+2B+\Bigl(h-k-\frac E2-B\Bigr)=2H-k+\frac E2+B\ge2H-k .
+\]
+Finally $2H-k\ge\frac32H+1$, because $H\ge2k+2$. This completes the proof of Proposition~\ref{prop:lower}.\qed
+
+\section{The case \texorpdfstring{$k=1$}{k = 1}}\label{sec:k1}
+
+\begin{proof}[Proof of Proposition~\ref{prop:k1}]
+For $k=1$ a $1$-deep layout is a connected dominating set of the grid that contains an edge cell. Gue~\cite[Proposition 1]{Gue} notes that a connected dominating set always contains an edge cell, because it covers the corners. So $A_1(m,n)$ is the connected domination number. Write $m=3M+\mu$ and $n=3N+\nu$ with $0\le\mu,\nu\le2$. By~\cite[Theorem 1.1]{GK}, for $m,n\ge4$, and with $m$ and $n$ exchanged if $\mu=0$ and $\nu\ne0$,
+\begin{align*}
+ 3A_1(m,n)&=mn+\min(m,n) &&\text{if }\mu=\nu=0,\\
+ 3A_1(m,n)&=mn+n &&\text{if }\mu\ne0,\ \nu=0,\\
+ 3A_1(m,n)&=mn+m+n-3 &&\text{if }\mu=\nu=1,\\
+ 3A_1(m,n)&=mn+m+n-2 &&\text{if }\mu,\nu\in\{1,2\}\text{ and not both are }1.
+\end{align*}
+This is the formula of~\cite{GK} after it has been simplified in each case. Now let $F(m,n)$ be the number of aisle cells of \FR{} with the side of length $n$ at the bottom, and follow the steps of Section~\ref{sec:FR} with $k=1$. Step~(ii) begins with $\ell_1=n-2$ after its first aisle and makes $\fl{(n-2)/3}$ further ones.
+
+If $\nu=0$, then $\ell_1=1$ at the end, and there are $n/3$ aisles of $m-2$ cells. So $3F(m,n)=3n+(m-2)n=mn+n$.
+
+If $\nu=2$, then $\ell_1=0$ at the end, and there are $(n+1)/3$ aisles of $m-2$ cells. So $3F(m,n)=3n+(m-2)(n+1)=mn+m+n-2$.
+
+If $\mu=\nu=1$, then $\ell_1=2$ at the end, and there are $(n-1)/3$ aisles of $m-2$ cells. Step~(iv) begins with $\ell_2=m-3$ and makes $(m-4)/3$ aisles of $2$ cells until $\ell_2=1$. Step~(v) then makes an aisle of one cell, and the floor is full. So $3F(m,n)=3n+(m-2)(n-1)+2(m-4)+3=mn+m+n-3$.
+
+If one of the sides is a multiple of $3$, we put it at the bottom, and if both are, the shorter one. If none is a multiple of $3$ but one has remainder $2$, we put that one at the bottom. If both have remainder $1$, the orientation does not matter. In every case $F$ equals $A_1$.
+\end{proof}
+
+\section{What is not known}\label{sec:open}
+
+For $k\ge2$ and floors other than those of Theorem~\ref{thm:layout} we have no formula for $A_k(m,n)$. The numbers in this section come from a computation. A dynamic program (Section~\ref{sec:checks}) gave $A_k(m,n)$ for all $m\le n$ with $m\ge2k+2$ in the ranges of Table~\ref{tab:lose}. These are $141$ floors, and on $47$ of them \FR{} is not optimal. The largest difference is $2$, on the $10\times14$ and the $10\times23$ floor for $k=4$. The program requires a cell of $S$ on the edge. This matters for the layouts, since for $k\ge2$ there are smallest connected sets that cover the floor and avoid the edge, for instance on the $6\times6$ floor for $k=2$. On the $141$ floors it does not change the minimum.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrll}
+\toprule
+$k$&$m$&range of $n$&values of $n$ for which \FR{} is not optimal\\\midrule
+2&6&$6,\dots,20$&8, 13, 18\\
+2&7&$7,\dots,20$&8, 13, 18\\
+2&8&$8,\dots,20$&8, 11, 12, 13, 16, 17, 18\\
+2&9&$9,\dots,20$&none\\
+2&10&$10,\dots,20$&none\\
+2&11&$11,\dots,26$&13, 18, 23\\
+3&8&$8,\dots,22$&10, 11, 12, 17, 18, 19\\
+3&9&$9,\dots,23$&10, 11, 12, 17, 18, 19\\
+3&10&$10,\dots,22$&10, 11, 12, 15, 16, 17, 18, 19, 22\\
+4&10&$10,\dots,26$&12, 13, \textbf{14}, 15, 16, 21, 22, \textbf{23}, 24, 25\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Floors with $m\le n$ for which the exact minimum was computed. For the values of $n$ in the last column the difference between \FR{} (better orientation) and the minimum is $1$, or $2$ if $n$ is printed in bold; for all others it is $0$.}\label{tab:lose}
+\end{table}
+
+The computed values, among them the $21$ floors of Theorem~\ref{thm:layout} with $k=2,3,4$, agree with that theorem. For larger floors they suggest the following bound.
+
+\begin{conjecture}\label{con:general}
+$(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$ for all $m,n\ge2k+2$.
+\end{conjecture}
+
+It holds for the $141$ floors. If the shorter side is $2k+2$, it follows from Theorem~\ref{thm:layout}, because
+\[
+ (2k+1)\bigl(\tfrac32H+1\bigr)-(2k+2)H-k(2k+2)=\bigl(k-\tfrac12\bigr)H+1-2k^2\ge k\qquad\text{for }H\ge2k+2 .
+\]
+For $k=1$ it follows from the formula of~\cite{GK}. Let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all floors whose shorter side is a multiple of $2k+1$. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
+
+\section{How the results were checked}\label{sec:checks}
+
+\subsection{Lean} The following statements have been proved in Lean~4~\cite{Lean} with the library Mathlib.
+\begin{itemize}
+\item \texttt{layout\_exists}: Proposition~\ref{prop:upper}, for all $k\ge1$ and $2k+2\le H\le4k+2$. There is a connected set of $H+\ce{H/2}+1$ cells on the floor that contains a cell on the edge, and every cell of the floor is at distance at most $k$ from the set.
+\item \texttt{far\_side} and \texttt{far\_side'}: the numbers of aisle cells of \FR{} in Theorem~\ref{thm:main}, for both orientations.
+\item \texttt{beaten}: for $k\ge2$ and $2k+4\le H\le4k$ there is a layout with fewer aisle cells than both results of \FR{}. The case $H=3k+2$ is also stated separately (\texttt{not\_optimal}).
+\end{itemize}
+The file uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading.
+
+Not in Lean are the lower bound (Section~\ref{sec:lower}), and so the optimality in Theorem~\ref{thm:layout} and Corollary~\ref{cor:68}, and also Lemma~\ref{lem:dist}, Remark~\ref{rem:parking}, Proposition~\ref{prop:k1} and Section~\ref{sec:open}. For the answer to Gue's question for $k\ge2$ the lower bound is not needed.
+
+\subsection{Programs} The proofs do not use the programs. They test the statements independently.
+\begin{itemize}
+\item \texttt{cover.cpp} (C++) lists every connected set of a given number of cells on a floor with at most $64$ cells exactly once, by Redelmeier's method~\cite{Redelmeier}, and counts those that cover the floor. On the $6\times8$ floor and for $k=2$ there are $2\,584\,922$ connected sets of $12$ cells, and none of them covers it; of the $7\,149\,060$ sets of $13$ cells exactly $40$ do. So the minimum $13$ is confirmed by a complete list, and there are $40$ optimal layouts if reflections are counted separately. Both runs together take less than a second. In the same way none of the $58\,624$ sets of $9$ cells covers the $6\times6$ floor and none of the $650\,570$ sets of $11$ cells the $6\times7$ floor.
+\item \texttt{ex68.py} finds a layout with $13$ cells on the $6\times8$ floor and shows in a different way, with the constraint solver CP-SAT~\cite{ORtools}, that $12$ are impossible (about one minute).
+\item \texttt{ineq.py} tests Lemma~\ref{lem:comp} on all components of at most $9$ cells in all half floors with $k\le5$ and $2k+2\le H\le12$ rows ($779\,408$ sets, less than a minute).
+\item \texttt{far.py} carries out \FR{} and checks the layout that it finds. With \texttt{table1.py} it reproduces the values in Gue's Table~1 for all $22$ floors with $m\ge4$ in both orientations, and for $k=1$ and $4\le m\le n\le120$ the better orientation agrees with the formula of~\cite{GK} (one minute).
+\item \texttt{family.py} checks the layouts of Proposition~\ref{prop:upper} and the numbers in Theorem~\ref{thm:main} for all $k\le40$ (one minute).
+\item \texttt{dp.cpp} computes the exact minimum row by row. A state records, along the boundary between finished and unfinished cells, upper bounds for the distances to the aisle and whether they are already justified, which of the aisle cells there are connected, and whether the aisle has reached the edge. States that are too expensive are dropped by a rule that is explained in the file. All runs for Table~\ref{tab:lose} together take about a quarter of an hour. For $k=2$ and the floors $6\times6$ to $6\times10$, $7\times7$ and $7\times8$ the lower bounds were confirmed with \texttt{cover.cpp}. GPT-6.3 Astra wrote a separate program of this kind and reported the same values for all $141$ floors.
+\end{itemize}
+
+\section*{Acknowledgements}
+The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1} and the Lean proof were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, which also acted as a critical reader.
+
+\section*{Use of AI tools}
+I initiated, directed and supervised this research project, establishing its scientific objectives, methodological framework and standards of mathematical verification. I approved the selection of the research problem, oversaw the development of the investigation, and determined the criteria for publication. I established a systematic verification protocol requiring formal proof in Lean where feasible, critical examination by a second AI system, and assessment of existing mathematical literature before advancing claims of novelty.
+
+The mathematical investigation was conducted through an AI-assisted research and formal verification framework under my direction. Claude (Anthropic) selected the problem, identified improved storage layouts, established their superiority over Gue's method, and generated the Lean formalisation, computational programs and manuscript drafts, including the initial draft of this disclosure. GPT-6.3 Astra (OpenAI) served as a critical mathematical referee and contributed the optimality proof for the class of floor dimensions considered, which was subsequently checked line by line using Claude.
+
+I retain responsibility for the intellectual direction of the project, its methodological decisions, verification standards, presentation of the mathematical findings and the decision to make this research publicly available.
+
+\section*{What the author has checked}
+I have read the complete manuscript and undertaken a detailed review of its mathematical framework, principal arguments and conclusions. With the assistance of Claude, I worked through Sections 2--5, including the mathematical model, the construction of improved layouts, the comparative analysis of Gue's method and the arguments establishing optimality through the lower bound.
+
+The Lean formalisation and computational programs were executed by the AI systems under my direction, rather than by me personally. For the detailed mathematical verification, I rely on the formal proofs where available, computational checks and the critical review conducted by a second AI system. The case ($k=1$) relies on the published preprint of Goto and Kobayashi, whose proof I have not independently verified.
+
+I retain responsibility for the research direction, methodological decisions, standards of verification, interpretation of the mathematical findings and the decision to make this work publicly available.
+
+\section*{Files}
+The Lean file, the programs and the source of this paper are at \url{https://github.com/BlackRockDark/gue-storage-layouts}. The Lean file and the programs are under the Apache License 2.0. The paper itself is not: \copyright{} 2026 Piyush Kumar, all rights reserved.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Bogdanov} A.~I. Bogdanov, Use of Fill-and-Rotate algorithm for increasing the storage capacity, \emph{Journal Scientific and Applied Research} \textbf{8} (2015), no.~1, 21--25. \url{https://doi.org/10.46687/jsar.v8i1.174}.
+
+\bibitem{Vallibus} de Vallibus, A complete machine-checked Lean 4 formalization of the connected domination number of the $n\times n$ grid graph (OEIS A369692), preprint, 30 November 2026. \url{https://zenodo.org/records/24669022}. Not peer reviewed.
+
+\bibitem{Fujie} T.~Fujie, An exact algorithm for the maximum leaf spanning tree problem, \emph{Comput. Oper. Res.} \textbf{30} (2003), 1931--1944. \url{https://doi.org/10.1016/S0305-0548(02)00117-X}. Cited after \cite{Gue}.
+
+\bibitem{Geft} T.~Geft, K.~Bekris and J.~Yu, Fully packed and ready to go: high-density, rearrangement-free, grid-based storage and retrieval, \emph{Proc. Int. Conf. Automated Planning and Scheduling} \textbf{36} (2026). \url{https://doi.org/10.1609/icaps.v36i1.42817}. Read as \url{https://arxiv.org/abs/2505.22497}.
+
+\bibitem{GK} M.~Goto and K.~M. Kobayashi, Connected domination in grid graphs, preprint, 2021. \url{https://arxiv.org/abs/2109.14108}.
+
+\bibitem{Gue} K.~R. Gue, Very high density storage systems, \emph{IIE Trans.} \textbf{38} (2006), no.~1, 79--90. \url{https://doi.org/10.1080/07408170500247352}. Read and quoted in the author's manuscript of 14 March 2005, \url{https://kevingue.wordpress.com/wp-content/uploads/2012/02/vhd-rev1.pdf}.
+
+\bibitem{GuePage} K.~R. Gue, High density storage, web page, February 2012. \url{https://kevingue.wordpress.com/research/gridflow/high-density-storage/}. Read on 29 December 2026.
+
+\bibitem{GuoYu} T.~Guo and J.~Yu, Well-connected set and its application to multi-robot path planning, in \emph{2024 IEEE International Conference on Robotics and Automation (ICRA)}, IEEE, 2024, pp.~16560--16566. \url{https://arxiv.org/abs/2402.11766}.
+
+\bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, pp.~625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{ORtools} L.~Perron and F.~Didier, CP-SAT, part of Google OR-Tools. \url{https://developers.google.com/optimization/cp/cp_solver}.
+
+\bibitem{Redelmeier} D.~H. Redelmeier, Counting polyominoes: yet another attack, \emph{Discrete Math.} \textbf{36} (1981), 191--203. \url{https://doi.org/10.1016/0012-365X(81)90237-5}.
+
+\end{thebibliography}
+\end{document}
