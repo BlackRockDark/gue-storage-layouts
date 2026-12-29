@@ -8,6 +8,10 @@ Gue.lean:247:0: 'Gue.far_side'' depends on axioms: [propext, Classical.choice, Q
 Gue.lean:248:0: 'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
 Gue.lean:249:0: 'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Gue.lean:250:0: (14, 14, 39, 12, 12)
+LB/Main.lean:194:0: 'LB.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:195:0: 'LB.layout_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:196:0: 'LB.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:197:0: 'LB.six_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 (Style warnings are left out; there were no errors.)
 
 $ sh check-axioms.sh
@@ -16,9 +20,16 @@ $ sh check-axioms.sh
 'Gue.far_side'' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.layout_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.six_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK: standard axioms only
 
 Second check: the proof terms with everything they depend on are exported and checked again from the start.
-$ lake env leanexport Gue -- Gue.layout_exists Gue.far_side "Gue.far_side'" Gue.beaten Gue.not_optimal > export.txt
-$ lake env leanchecker --from-export export.txt
+$ lake env leanexport Gue -- Gue.layout_exists Gue.far_side "Gue.far_side'" Gue.beaten Gue.not_optimal > export1.txt
+$ lake env leanchecker --from-export export1.txt
+Lean default kernel accepts the solution
+$ lake env leanexport LB.Main -- LB.lower_bound LB.layout_lower_bound LB.minimum LB.six_by_eight > export2.txt
+$ lake env leanchecker --from-export export2.txt
 Lean default kernel accepts the solution

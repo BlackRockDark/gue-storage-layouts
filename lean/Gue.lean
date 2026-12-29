@@ -4,7 +4,7 @@ import Mathlib
 Cells are pairs (r, c) with 1 ≤ r ≤ H, 1 ≤ c ≤ W.
 Main statements: `layout_exists` (the new layouts), `far_side` and `far_side'` (aisle cells of
 Fill-and-Rotate, both orientations), `beaten` and `not_optimal` (the comparison).
-The lower bound (Section 5 of the paper) is not contained here. -/
+The lower bound (Section 5 of the paper) is in the folder `LB`, see `LB/Main.lean`. -/
 
 namespace Gue
 

@@ -26,14 +26,14 @@
 \title[Storage layouts that beat Fill-and-Rotate]{Storage layouts that beat Fill-and-Rotate}
 \author{Piyush Kumar}
 \address{Independent}
-\dedicatory{Preprint, version 1, 29 December 2026. Not peer reviewed.}
+\dedicatory{Preprint, version 1.1, 29 December 2026. Not peer reviewed.}
 \subjclass[2020]{90B05 (primary); 05C69, 90B80, 68V20 (secondary)}
 \keywords{high density storage, storage layout, connected distance domination, grid graph, formal proof}
 
 \begin{document}
 
 \begin{abstract}
-A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that the algorithm, as it is described in Gue's manuscript of 2005, is not optimal for any $k\ge2$. For floors with sides $2k+2$ and $H$, where $2k+2\le H\le4k+2$, we determine the least number of aisle cells: it is $H+\lceil H/2\rceil+1$. \FR{} needs more for all $H$ from $2k+4$ to $4k$, in both orientations, and for $H=3k+2$ it gives away exactly $\lfloor k/2\rfloor$ storage places. The smallest floor on which this happens has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. For $k=1$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi for the connected domination number of grids, which is available as a preprint. The new layouts, and the fact that they beat \FR{} for every $k\ge2$, have also been verified in Lean~4; the proof that they are optimal has not. For general floors and $k\ge2$ the maximum remains open.
+A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that the algorithm, as it is described in Gue's manuscript of 2005, is not optimal for any $k\ge2$. For floors with sides $2k+2$ and $H$, where $2k+2\le H\le4k+2$, we determine the least number of aisle cells: it is $H+\lceil H/2\rceil+1$. \FR{} needs more for all $H$ from $2k+4$ to $4k$, in both orientations, and for $H=3k+2$ it gives away exactly $\lfloor k/2\rfloor$ storage places. Among floors with both sides at least $2k+2$, $k\ge2$, the smallest one on which \FR{} is not optimal has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. For $k=1$ and both sides at least $4$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi for the connected domination number of grids, which is available as a preprint. On the floors with $2k+2\le H\le4k+2$ this minimum has also been verified in Lean~4, and so has the fact that \FR{} needs more for all $H$ from $2k+4$ to $4k$. There the condition on the moved items is replaced by a condition on distances; that the two are equivalent is proved by hand. For general floors and $k\ge2$ the maximum remains open.
 \end{abstract}
 
 \maketitle
@@ -75,7 +75,7 @@ Among all floors with sides at least $2k+2$, $k\ge2$, on which \FR{} is not opti
 Assume the formula of Goto and Kobayashi \cite[Theorem 1.1]{GK} for the connected domination number of grids. Then for $k=1$ and all $m,n\ge4$ one of the two orientations of \FR{} gives an optimal layout.
 \end{proposition}
 
-So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ if the formula in the preprint~\cite{GK} is correct.
+So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ and all floors with both sides at least $4$ if the formula in the preprint~\cite{GK} is correct.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[x=0.31cm,y=0.31cm]
@@ -401,10 +401,10 @@ So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ if th
 
 The number of storage places that \FR{} gives away is not bounded as $k$ grows. This is a statement about single places and not about the density in the limit. By Gue's estimate the density of \FR{} tends to the best possible one when both sides grow, and on the floors with $H=3k+2$ the density grows only by about $1/(12k)$. The number of aisle cells, on the other hand, is reduced by about one tenth there: the quotient of the two numbers tends to $9/10$ as $k\to\infty$.
 
-The new layouts are shown in Figure~\ref{fig:layouts}. Both kinds of layouts have a long aisle in column $k+1$, which covers all columns except the last one in the rows that it reaches. For the last column \FR{} uses two arms of full length $k+1$. In the new layout only the lower arm has full length. The upper one is replaced by a short bar across the end of the long aisle. The bar allows the long aisle to be shorter, covers the rows above it, and covers a part of the last column.
+The new layouts are shown in Figure~\ref{fig:layouts}. Both kinds of layouts in the figure have a long aisle in column $k+1$, which covers all columns except the last one in the rows that it reaches. For the last column \FR{} uses two arms of full length $k+1$. In the new layout only the lower arm has full length. The upper one is replaced by a short bar across the end of the long aisle. The bar allows the long aisle to be shorter, covers the rows above it, and covers a part of the last column.
 
 \subsection{Related work}\label{sec:related}
-For $k=1$ the problem is that of a smallest connected dominating set, or of a spanning tree with the largest number of leaves, in a grid graph; this was noted by Gue. The minimum was determined by Goto and Kobayashi~\cite{GK} for all $m,n\ge4$. Their paper is a preprint, and we did not check its proof. For square grids there is also a proof in Lean~4 by de Vallibus~\cite{Vallibus}, which we did not run. For $k\ge2$ the question is that of a smallest connected distance-$k$ dominating set in a grid that contains a cell on the edge (Lemma~\ref{lem:dist}). Connected distance domination has been studied for general graphs; we found no exact values for rectangular grids and $k\ge2$.
+For $k=1$ the problem is that of a smallest connected dominating set, or, for $mn\ge3$, of a spanning tree with the largest number of leaves, in a grid graph; this was noted by Gue. The minimum was determined by Goto and Kobayashi~\cite{GK} for all $m,n\ge4$. Their paper is a preprint, and we did not check its proof. For square grids there is also a proof in Lean~4 by de Vallibus~\cite{Vallibus}, which we did not run. For $k\ge2$ the question is that of a smallest connected distance-$k$ dominating set in a grid that contains a cell on the edge (Lemma~\ref{lem:dist}). Connected distance domination has been studied for general graphs; we found no exact values for rectangular grids and $k\ge2$.
 
 Bogdanov~\cite{Bogdanov} describes \FR{} and its use, with an example. Geft, Bekris and Yu~\cite{Geft} use Gue's bound $2k/(2k+1)$ for floors that are open along a whole side. Guo and Yu~\cite{GuoYu} study a related form of the case $k=1$ on general graphs.
 
@@ -454,7 +454,7 @@ We show that every cell $(r,c)$ is at distance at most $k$ from $S$.
 \end{proof}
 
 \begin{remark}[Where the moved items go]\label{rem:parking}
-Let the door be the lower end $(H,k+1)$ of the stem. Let an item be fetched through the aisle cell $a$ next to its path. At most $k-1$ items have to wait elsewhere. If $a$ is not in the stub, they can wait in the stub, which has $k+1$ cells and is not on the way from $a$ to the door; one fills it from its far end. If $a$ is in the stub, they can wait in the stem between bar and stub. These are the $b-t-1=h-1\ge k$ cells above row $b$, filled from the top, and the way from $a$ to the door does not use them. So no item has to leave the floor except the one that is wanted.
+Let the door be the lower end $(H,k+1)$ of the stem. Let an item be fetched along a shortest path to the aisle, and let $a$ be the aisle cell at the end of this path. At most $k-1$ items have to wait elsewhere. If $a$ is not in the stub, they can wait in the stub, which has $k+1$ cells and is not on the way from $a$ to the door; one fills it from its far end. If $a$ is in the stub, they can wait in the stem between bar and stub. These are the $b-t-1=h-1\ge k$ cells above row $b$, filled from the top, and the way from $a$ to the door does not use them. So no item has to leave the floor except the one that is wanted.
 \end{remark}
 
 \section{Fill-and-Rotate on the same floors}\label{sec:FR}
@@ -494,7 +494,7 @@ For $k=2$ and $H=8$ the minimum is $8+4+1=13$ aisle cells by Theorem~\ref{thm:la
 
 \section{The lower bound}\label{sec:lower}
 
-In this section we prove that at least $H+\ce{H/2}+1$ aisle cells are needed on a floor with sides $2k+2$ and $H\ge2k+2$. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper.
+In this section we prove that at least $H+\ce{H/2}+1$ aisle cells are needed on a floor with sides $2k+2$ and $H\ge2k+2$. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper. The lower bound has also been proved in Lean~4, see Section~\ref{sec:lean}.
 
 \begin{proposition}\label{prop:lower}
 Let $k\ge1$ and $H\ge2k+2$, and let $S$ be a connected set of cells on the floor with $H$ rows and $2k+2$ columns that covers all cells on the edge of the floor. Then $|S|\ge\frac32H+1$.
@@ -646,7 +646,7 @@ If one of the sides is a multiple of $3$, we put it at the bottom, and if both a
 
 \section{What is not known}\label{sec:open}
 
-For $k\ge2$ and floors other than those of Theorem~\ref{thm:layout} we have no formula for $A_k(m,n)$. The numbers in this section come from a computation. A dynamic program (Section~\ref{sec:checks}) gave $A_k(m,n)$ for all $m\le n$ with $m\ge2k+2$ in the ranges of Table~\ref{tab:lose}. These are $141$ floors, and on $47$ of them \FR{} is not optimal. The largest difference is $2$, on the $10\times14$ and the $10\times23$ floor for $k=4$. The program requires a cell of $S$ on the edge. This matters for the layouts, since for $k\ge2$ there are smallest connected sets that cover the floor and avoid the edge, for instance on the $6\times6$ floor for $k=2$. On the $141$ floors it does not change the minimum.
+For $k\ge2$ and floors other than those of Theorem~\ref{thm:layout} we have no formula for $A_k(m,n)$. The numbers in this section come from a computation. A dynamic program (Section~\ref{sec:checks}) gave $A_k(m,n)$ for all $m\le n$ with $m\ge2k+2$ in the ranges of Table~\ref{tab:lose}. These are $141$ floors, and on $47$ of them \FR{} is not optimal. The largest difference is $2$, on the $10\times14$ and the $10\times23$ floor for $k=4$. The program requires a cell of $S$ on the edge. This matters for the layouts, since a smallest connected set that covers the floor can avoid the edge. For $k=2$ this happens on the $6\times6$ floor. On the $141$ floors it does not change the minimum.
 
 \begin{table}[ht]
 \centering\small
@@ -669,7 +669,7 @@ $k$&$m$&range of $n$&values of $n$ for which \FR{} is not optimal\\\midrule
 \caption{Floors with $m\le n$ for which the exact minimum was computed. For the values of $n$ in the last column the difference between \FR{} (better orientation) and the minimum is $1$, or $2$ if $n$ is printed in bold; for all others it is $0$.}\label{tab:lose}
 \end{table}
 
-The computed values, among them the $21$ floors of Theorem~\ref{thm:layout} with $k=2,3,4$, agree with that theorem. For larger floors they suggest the following bound.
+The computed values, among them those of the $21$ floors with $k=2,3,4$ for which Theorem~\ref{thm:layout} gives the exact value, agree with that theorem. For larger floors they suggest the following bound.
 
 \begin{conjecture}\label{con:general}
 $(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$ for all $m,n\ge2k+2$.
@@ -679,24 +679,30 @@ It holds for the $141$ floors. If the shorter side is $2k+2$, it follows from Th
 \[
  (2k+1)\bigl(\tfrac32H+1\bigr)-(2k+2)H-k(2k+2)=\bigl(k-\tfrac12\bigr)H+1-2k^2\ge k\qquad\text{for }H\ge2k+2 .
 \]
-For $k=1$ it follows from the formula of~\cite{GK}. Let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all floors whose shorter side is a multiple of $2k+1$. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
+For $k=1$ it follows from the formula of~\cite{GK}. Let both sides be at least $2k+2$, and let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all these floors. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
 
 \section{How the results were checked}\label{sec:checks}
 
-\subsection{Lean} The following statements have been proved in Lean~4~\cite{Lean} with the library Mathlib.
+\subsection{Lean}\label{sec:lean} The following statements have been proved in Lean~4~\cite{Lean} with the library Mathlib. In the statements about layouts the floor has $H$ rows and $2k+2$ columns, and a layout is called $k$-deep if every cell of the floor is at distance at most $k$ from the aisle. This is the condition of Lemma~\ref{lem:dist}.
 \begin{itemize}
 \item \texttt{layout\_exists}: Proposition~\ref{prop:upper}, for all $k\ge1$ and $2k+2\le H\le4k+2$. There is a connected set of $H+\ce{H/2}+1$ cells on the floor that contains a cell on the edge, and every cell of the floor is at distance at most $k$ from the set.
+\item \texttt{lower\_bound}: Proposition~\ref{prop:lower}, for all $k\ge1$ and $H\ge2k+2$, in the form $2|S|\ge3H+2$.
+\item \texttt{layout\_lower\_bound}: every $k$-deep layout has at least $H+\ce{H/2}+1$ aisle cells, for all $k\ge1$ and $H\ge2k+2$. This is the first statement of Theorem~\ref{thm:layout}.
+\item \texttt{minimum}: for $k\ge1$ and $2k+2\le H\le4k+2$ the least number of aisle cells of a $k$-deep layout is $H+\ce{H/2}+1$. This is the second statement of Theorem~\ref{thm:layout}.
+\item \texttt{six\_by\_eight}: for $k=2$ the largest number of items on the $6\times8$ floor is $35$.
 \item \texttt{far\_side} and \texttt{far\_side'}: the numbers of aisle cells of \FR{} in Theorem~\ref{thm:main}, for both orientations.
 \item \texttt{beaten}: for $k\ge2$ and $2k+4\le H\le4k$ there is a layout with fewer aisle cells than both results of \FR{}. The case $H=3k+2$ is also stated separately (\texttt{not\_optimal}).
 \end{itemize}
-The file uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading.
+The proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading. The function gives only a number; that the algorithm produces a $k$-deep layout is not proved in Lean.
 
-Not in Lean are the lower bound (Section~\ref{sec:lower}), and so the optimality in Theorem~\ref{thm:layout} and Corollary~\ref{cor:68}, and also Lemma~\ref{lem:dist}, Remark~\ref{rem:parking}, Proposition~\ref{prop:k1} and Section~\ref{sec:open}. For the answer to Gue's question for $k\ge2$ the lower bound is not needed.
+The Lean proof of the lower bound follows Section~\ref{sec:lower}, with the same two cases; some steps are arranged in a different way. No gap was found in the proof given there.
+
+Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items with the distance, the exchange of rows and columns, the statement in Corollary~\ref{cor:68} that no floor with fewer cells has the property named there, Remark~\ref{rem:parking}, Proposition~\ref{prop:k1} and Section~\ref{sec:open}. Some parts of Theorem~\ref{thm:main} and Corollary~\ref{cor:68} are not stated separately in Lean, but follow by short calculations from the statements above, together with the description of \FR{} in Section~\ref{sec:FR}: that \FR{} is optimal for $H\in\{2k+2,\,2k+3,\,4k+1,\,4k+2\}$, that the minimum for $H=3k+2$ is $5k+4-\fl{k/2}$ and the difference is largest there, and that \FR{} stores $34$ items on the $6\times8$ floor for $k=2$. For the answer to Gue's question for $k\ge2$ the lower bound is not needed.
 
 \subsection{Programs} The proofs do not use the programs. They test the statements independently.
 \begin{itemize}
 \item \texttt{cover.cpp} (C++) lists every connected set of a given number of cells on a floor with at most $64$ cells exactly once, by Redelmeier's method~\cite{Redelmeier}, and counts those that cover the floor. On the $6\times8$ floor and for $k=2$ there are $2\,584\,922$ connected sets of $12$ cells, and none of them covers it; of the $7\,149\,060$ sets of $13$ cells exactly $40$ do. So the minimum $13$ is confirmed by a complete list, and there are $40$ optimal layouts if reflections are counted separately. Both runs together take less than a second. In the same way none of the $58\,624$ sets of $9$ cells covers the $6\times6$ floor and none of the $650\,570$ sets of $11$ cells the $6\times7$ floor.
-\item \texttt{ex68.py} finds a layout with $13$ cells on the $6\times8$ floor and shows in a different way, with the constraint solver CP-SAT~\cite{ORtools}, that $12$ are impossible (about one minute).
+\item \texttt{ex68.py} finds a layout with $13$ cells on the $6\times8$ floor for $k=2$ and shows in a different way, with the constraint solver CP-SAT~\cite{ORtools}, that $12$ are impossible (about one minute).
 \item \texttt{ineq.py} tests Lemma~\ref{lem:comp} on all components of at most $9$ cells in all half floors with $k\le5$ and $2k+2\le H\le12$ rows ($779\,408$ sets, less than a minute).
 \item \texttt{far.py} carries out \FR{} and checks the layout that it finds. With \texttt{table1.py} it reproduces the values in Gue's Table~1 for all $22$ floors with $m\ge4$ in both orientations, and for $k=1$ and $4\le m\le n\le120$ the better orientation agrees with the formula of~\cite{GK} (one minute).
 \item \texttt{family.py} checks the layouts of Proposition~\ref{prop:upper} and the numbers in Theorem~\ref{thm:main} for all $k\le40$ (one minute).
@@ -704,7 +710,7 @@ Not in Lean are the lower bound (Section~\ref{sec:lower}), and so the optimality
 \end{itemize}
 
 \section*{Acknowledgements}
-The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1} and the Lean proof were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, which also acted as a critical reader.
+The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1} and the Lean proofs were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, which also acted as a critical reader.
 
 \section*{Use of AI tools}
 I initiated, directed and supervised this research project, establishing its scientific objectives, methodological framework and standards of mathematical verification. I approved the selection of the research problem, oversaw the development of the investigation, and determined the criteria for publication. I established a systematic verification protocol requiring formal proof in Lean where feasible, critical examination by a second AI system, and assessment of existing mathematical literature before advancing claims of novelty.
@@ -714,14 +720,16 @@ The mathematical investigation was conducted through an AI-assisted research and
 I retain responsibility for the intellectual direction of the project, its methodological decisions, verification standards, presentation of the mathematical findings and the decision to make this research publicly available.
 
 \section*{What the author has checked}
-I have read the complete manuscript and undertaken a detailed review of its mathematical framework, principal arguments and conclusions. With the assistance of Claude, I worked through Sections 2--5, including the mathematical model, the construction of improved layouts, the comparative analysis of Gue's method and the arguments establishing optimality through the lower bound.
+I have read the complete manuscript. With the assistance of Claude, I worked through Sections 2--5, including the mathematical model, the construction of improved layouts, the comparative analysis of Gue's method and the arguments establishing the lower bound.
 
-The Lean formalisation and computational programs were executed by the AI systems under my direction, rather than by me personally. For the detailed mathematical verification, I rely on the formal proofs where available, computational checks and the critical review conducted by a second AI system. The case ($k=1$) relies on the published preprint of Goto and Kobayashi, whose proof I have not independently verified.
+In written question-and-answer sessions with Claude on 29 December 2026, I then argued Lemma 2.1 and each step of the lower bound in Section 5, including Lemma 5.2 and both cases, in my own answers. Claude set the questions, supplied definitions, intermediate statements and hints, and checked the answers. In the same way I explained the new layout and the two aisle counts on the $8\times12$ floor, and the main points of Sections 6 and 7. I also worked through the general counts in Sections 3 and 4 myself. I have not independently reproduced all cases in Section 6.
+
+The Lean formalisation and computational programs were executed by the AI systems under my direction, rather than by me personally. For the parts not proved in Lean, listed in Section 8.1, I rely on the written proofs, computational checks and the critical review conducted by a second AI system. The case $k=1$ relies on the published preprint of Goto and Kobayashi, whose proof I have not independently verified.
 
 I retain responsibility for the research direction, methodological decisions, standards of verification, interpretation of the mathematical findings and the decision to make this work publicly available.
 
 \section*{Files}
-The Lean file, the programs and the source of this paper are at \url{https://github.com/BlackRockDark/gue-storage-layouts}. The Lean file and the programs are under the Apache License 2.0. The paper itself is not: \copyright{} 2026 Piyush Kumar, all rights reserved.
+The Lean files, the programs and the source of this paper are at \url{https://github.com/BlackRockDark/gue-storage-layouts}. The Lean files and the programs are under the Apache License 2.0. The paper itself is not: \copyright{} 2026 Piyush Kumar, all rights reserved.
 
 \begin{thebibliography}{99}\small
 
