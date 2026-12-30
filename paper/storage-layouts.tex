@@ -26,14 +26,14 @@
 \title[Storage layouts that beat Fill-and-Rotate]{Storage layouts that beat Fill-and-Rotate}
 \author{Piyush Kumar}
 \address{Independent}
-\dedicatory{Preprint, version 1.1, 29 December 2026. Not peer reviewed.}
+\dedicatory{Preprint, version 1.2, 30 December 2026. Not peer reviewed.}
 \subjclass[2020]{90B05 (primary); 05C69, 90B80, 68V20 (secondary)}
 \keywords{high density storage, storage layout, connected distance domination, grid graph, formal proof}
 
 \begin{document}
 
 \begin{abstract}
-A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that the algorithm, as it is described in Gue's manuscript of 2005, is not optimal for any $k\ge2$. For floors with sides $2k+2$ and $H$, where $2k+2\le H\le4k+2$, we determine the least number of aisle cells: it is $H+\lceil H/2\rceil+1$. \FR{} needs more for all $H$ from $2k+4$ to $4k$, in both orientations, and for $H=3k+2$ it gives away exactly $\lfloor k/2\rfloor$ storage places. Among floors with both sides at least $2k+2$, $k\ge2$, the smallest one on which \FR{} is not optimal has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. For $k=1$ and both sides at least $4$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi for the connected domination number of grids, which is available as a preprint. On the floors with $2k+2\le H\le4k+2$ this minimum has also been verified in Lean~4, and so has the fact that \FR{} needs more for all $H$ from $2k+4$ to $4k$. There the condition on the moved items is replaced by a condition on distances; that the two are equivalent is proved by hand. For general floors and $k\ge2$ the maximum remains open.
+A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that for every $k\ge2$ there are floors on which the algorithm, as it is described in Gue's manuscript of 2005, is not optimal. On floors with sides $2k+2$ and $H\ge2k+2$ the least number of aisle cells is $\lceil(3k+2)H/(2k+1)\rceil$. For $k\ge2$ \FR{} needs more, in both orientations, unless $H$ is congruent to $0$, $1$, $2$ or $2k$ modulo $2k+1$, and it gives away up to $\lfloor k/2\rfloor$ storage places. Among floors with both sides at least $2k+2$, $k\ge2$, the smallest one on which it is not optimal has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. On floors with sides $4k+2$ and $n\ge2k+2$, in contrast, \FR{} with the side $4k+2$ at the bottom is always optimal, with $2n+2k$ aisle cells. We conjecture that on an $m\times n$ floor with $m,n\ge2k+2$ at least $(mn+k\min(m,n))/(2k+1)$ aisle cells are needed, and prove this if the shorter side is at most $4k+2$. For $k=1$ and both sides at least $4$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi, which is available as a preprint. The two exact minima, the formulas for the excess of \FR{} on floors with a side $2k+2$, and the lower bounds have also been verified in Lean~4. There the algorithm is represented by a function that counts its aisle cells, and the condition on the moved items is replaced by a condition on distances; that the two conditions are equivalent is proved by hand. For general floors and $k\ge2$ the maximum remains open.
 \end{abstract}
 
 \maketitle
@@ -41,31 +41,34 @@ A rectangular floor is divided into square cells. Some cells are aisle, and ever
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}
-In warehouses, container yards and ships space can be saved if some items are allowed to stand in front of others. Gue~\cite{Gue} studied how densely items can be stored if only a fixed number of them may be in the way. In his model the floor is an $m\times n$ grid of square cells. Every cell is either part of the aisle or holds one item. An item is moved through free cells only. The aisle cells form a connected network with a cell on the edge of the floor, which is the only door. Such a layout is called \emph{$k$-deep} if every item can be fetched by moving at most $k-1$ other items. So in a $1$-deep layout every item stands directly at an aisle, and in a $2$-deep layout at most one item is in the way.
+In warehouses, container yards and ships space can be saved if some items are allowed to stand in front of others. Gue~\cite{Gue} studied how densely items can be stored if only a fixed number of them may be in the way. In this model the floor is an $m\times n$ grid of square cells. Every cell is either part of the aisle or holds one item. An item is moved through free cells only. The aisle cells form a connected network with a cell on the edge of the floor, which is the only door. Such a layout is called \emph{$k$-deep} if every item can be fetched by moving at most $k-1$ other items. So in a $1$-deep layout every item stands directly at an aisle, and in a $2$-deep layout at most one item is in the way.
 
-For floors with $m,n>2k+1$ Gue proves that at most the fraction $2k/(2k+1)$ of the floor can be used for storage, and he gives an algorithm, \FR. It fills the floor from the sides with blocks of $k$ or $2k$ rows of items and rows of aisle between them, and rotates the floor in between. The layout that it finds depends on which side of the floor is at the bottom. We always compare with the better one of its two results. By Gue's Theorem~2 the density of the better result differs from the best possible one by at most $1/m+1/n$. For $k=1$ Gue compared \FR{} with optimal values that Fujie had computed (\cite{Fujie} and private correspondence) for $29$ small floors, and in every case one of the two orientations was optimal. Whether this is so in general was left open in the following words (Section 2.3 of~\cite{Gue}):
+For floors with $m,n>2k+1$ Gue proves that at most the fraction $2k/(2k+1)$ of the floor can be used for storage, and gives an algorithm, \FR. It fills the floor from the sides with blocks of $k$ or $2k$ rows of items and rows of aisle between them, and rotates the floor in between. The layout that it finds depends on which side of the floor is at the bottom. We always compare with the better one of its two results. By Gue's Theorem~2 the density of the better result differs from the best possible one by at most $1/m+1/n$. For $k=1$ Gue compared \FR{} with optimal values that Fujie had computed (\cite{Fujie} and private correspondence) for $29$ small floors, and in every case one of the two orientations was optimal. Whether this is so in general was left open in the following words (Section 2.3 of~\cite{Gue}):
 \begin{quote}
 ``Whether or not \FR{} is optimal we must leave as an open question.''
 \end{quote}
-On a web page of 2012 about these layouts~\cite{GuePage} Gue writes that the algorithm has never been shown to give less than an optimal solution, and that he could not prove it optimal either.
+On a web page of 2012 about these layouts~\cite{GuePage} Gue writes that the algorithm has never been shown to give less than an optimal solution, and that its optimality could not be proved either.
 
 \subsection{Results}
 Let $A_k(m,n)$ be the least number of aisle cells of a $k$-deep layout on an $m\times n$ floor. The largest number of items is then $mn-A_k(m,n)$.
 
 \begin{theorem}\label{thm:layout}
-Let $k\ge1$. Then $A_k(2k+2,H)\ge H+\ce{H/2}+1$ for all $H\ge2k+2$, and
+Let $k\ge1$ and $H\ge2k+2$. Then
 \[
- A_k(2k+2,H)=H+\ce{H/2}+1\qquad\text{for }2k+2\le H\le4k+2 .
+ A_k(2k+2,H)=\Bigl\lceil\frac{(3k+2)H}{2k+1}\Bigr\rceil .
 \]
+For $H\le4k+2$ this number is $H+\ce{H/2}+1$.
 \end{theorem}
 
 \begin{theorem}\label{thm:main}
-Let $k\ge1$ and $2k+2\le H\le4k+2$. On the floor with sides $2k+2$ and $H$, \FR{} uses
+Let $k\ge1$ and $H\ge2k+2$, and write $H=q(2k+1)+r$ with $q\ge1$ and $1\le r\le2k+1$. On the floor with sides $2k+2$ and $H$, whichever side is at the bottom, \FR{} uses exactly
 \[
- 2H-k\ \text{ aisle cells if }H\le3k+1,\qquad H+2k+2\ \text{ aisle cells if }H\ge3k+2,
+ \fl{\tfrac{r-1}2}\ \text{ aisle cells more than the minimum if }r\le k,\qquad \fl{\tfrac{2k+1-r}2}\ \text{ more if }r\ge k+1 .
 \]
-whichever side is at the bottom. So on these floors it is optimal only for $H\in\{2k+2,\,2k+3,\,4k+1,\,4k+2\}$. For every $k\ge2$ and every $H$ with $2k+4\le H\le4k$ it is not optimal. On the floor with $H=3k+2$ it uses $5k+4$ aisle cells, while the minimum is $5k+4-\fl{k/2}$. This is the largest difference on these floors.
+So on these floors it is optimal exactly for $r\in\{1,\,2,\,2k,\,2k+1\}$. For every $k\ge2$ and every $r$ with $3\le r\le2k-1$ it is not optimal. The difference is never larger than $\fl{k/2}$, and it has this value for $r=k+1$. For example, on the floor with $H=3k+2$ \FR{} uses $5k+4$ aisle cells, while the minimum is $5k+4-\fl{k/2}$.
 \end{theorem}
+
+So if the floor gets $2k+1$ rows longer, the number of storage places that \FR{} gives away stays the same. It depends only on the remainder $r$.
 
 \begin{corollary}\label{cor:68}
 Among all floors with sides at least $2k+2$, $k\ge2$, on which \FR{} is not optimal, the $6\times8$ floor for $k=2$ has the fewest cells. There $35$ items can be stored two deep and no more, while \FR{} stores $34$.
@@ -76,6 +79,20 @@ Assume the formula of Goto and Kobayashi \cite[Theorem 1.1]{GK} for the connecte
 \end{proposition}
 
 So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ and all floors with both sides at least $4$ if the formula in the preprint~\cite{GK} is correct.
+
+On somewhat wider floors we have the following. It shows that \FR{} is optimal on some infinite families of floors.
+
+\begin{theorem}\label{thm:wide}
+Let $k\ge1$ and $m,n\ge2k+2$.
+\begin{enumerate}
+\item[(a)] If $m\le3k+2$, then $(2k+1)\,A_k(m,n)\ge(m+k)\,n$, with equality if $n$ is a multiple of $2k+1$.
+\item[(b)] $A_k(4k+2,n)=2n+2k$.
+\item[(c)] If $\min(m,n)\le4k+2$, then $(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$.
+\end{enumerate}
+If $n$ in \textup{(a)} is a multiple of $2k+1$, then \FR{} with the side $n$ at the bottom is optimal. On the floors in \textup{(b)} \FR{} with the side $4k+2$ at the bottom is optimal.
+\end{theorem}
+
+The inequality in (c) is conjectured for all $m,n\ge2k+2$ (Conjecture~\ref{con:general}). Part (b) fits an observation of Gue: long and narrow floors whose shorter side is $2(2k+1)$ or $3(2k+1)$ tend to give particularly dense layouts \cite[Section 2.1]{Gue}.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[x=0.31cm,y=0.31cm]
@@ -401,17 +418,178 @@ So the answer to Gue's question is no for every $k\ge2$, and yes for $k=1$ and a
 
 The number of storage places that \FR{} gives away is not bounded as $k$ grows. This is a statement about single places and not about the density in the limit. By Gue's estimate the density of \FR{} tends to the best possible one when both sides grow, and on the floors with $H=3k+2$ the density grows only by about $1/(12k)$. The number of aisle cells, on the other hand, is reduced by about one tenth there: the quotient of the two numbers tends to $9/10$ as $k\to\infty$.
 
-The new layouts are shown in Figure~\ref{fig:layouts}. Both kinds of layouts in the figure have a long aisle in column $k+1$, which covers all columns except the last one in the rows that it reaches. For the last column \FR{} uses two arms of full length $k+1$. In the new layout only the lower arm has full length. The upper one is replaced by a short bar across the end of the long aisle. The bar allows the long aisle to be shorter, covers the rows above it, and covers a part of the last column.
+The new layouts are shown in Figure~\ref{fig:layouts}. Both kinds of layouts in this figure have a long aisle in column $k+1$, which covers all columns except the last one in the rows that it reaches. For the last column \FR{} uses two arms of full length $k+1$. In the new layout only the lower arm has full length. The upper one is replaced by a short bar across the end of the long aisle. The bar allows the long aisle to be shorter, covers the rows above it, and covers a part of the last column. If the floor is longer than $4k+2$, the long aisle goes on, with one more arm for every $2k+1$ further rows. Figure~\ref{fig:larger} shows an example, and next to it the layout with two long aisles that is optimal by Theorem~\ref{thm:wide}(b).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.31cm,y=0.31cm]
+\fill[gray!45] (0,12) rectangle +(1,1);
+\fill[gray!45] (1,12) rectangle +(1,1);
+\fill[gray!45] (2,12) rectangle +(1,1);
+\fill[gray!45] (3,12) rectangle +(1,1);
+\fill[gray!45] (4,12) rectangle +(1,1);
+\fill[gray!45] (5,12) rectangle +(1,1);
+\fill[gray!45] (0,11) rectangle +(1,1);
+\fill[gray!45] (5,11) rectangle +(1,1);
+\fill[gray!45] (0,10) rectangle +(1,1);
+\fill[gray!45] (1,10) rectangle +(1,1);
+\fill[gray!45] (3,10) rectangle +(1,1);
+\fill[gray!45] (4,10) rectangle +(1,1);
+\fill[gray!45] (5,10) rectangle +(1,1);
+\fill[gray!45] (0,9) rectangle +(1,1);
+\fill[gray!45] (1,9) rectangle +(1,1);
+\fill[gray!45] (3,9) rectangle +(1,1);
+\fill[gray!45] (4,9) rectangle +(1,1);
+\fill[gray!45] (5,9) rectangle +(1,1);
+\fill[gray!45] (0,8) rectangle +(1,1);
+\fill[gray!45] (1,8) rectangle +(1,1);
+\fill[gray!45] (3,8) rectangle +(1,1);
+\fill[gray!45] (4,8) rectangle +(1,1);
+\fill[gray!45] (5,8) rectangle +(1,1);
+\fill[gray!45] (0,7) rectangle +(1,1);
+\fill[gray!45] (1,7) rectangle +(1,1);
+\fill[gray!45] (0,6) rectangle +(1,1);
+\fill[gray!45] (1,6) rectangle +(1,1);
+\fill[gray!45] (3,6) rectangle +(1,1);
+\fill[gray!45] (4,6) rectangle +(1,1);
+\fill[gray!45] (5,6) rectangle +(1,1);
+\fill[gray!45] (0,5) rectangle +(1,1);
+\fill[gray!45] (1,5) rectangle +(1,1);
+\fill[gray!45] (3,5) rectangle +(1,1);
+\fill[gray!45] (4,5) rectangle +(1,1);
+\fill[gray!45] (5,5) rectangle +(1,1);
+\fill[gray!45] (0,4) rectangle +(1,1);
+\fill[gray!45] (1,4) rectangle +(1,1);
+\fill[gray!45] (3,4) rectangle +(1,1);
+\fill[gray!45] (4,4) rectangle +(1,1);
+\fill[gray!45] (5,4) rectangle +(1,1);
+\fill[gray!45] (0,3) rectangle +(1,1);
+\fill[gray!45] (1,3) rectangle +(1,1);
+\fill[gray!45] (3,3) rectangle +(1,1);
+\fill[gray!45] (4,3) rectangle +(1,1);
+\fill[gray!45] (5,3) rectangle +(1,1);
+\fill[gray!45] (0,2) rectangle +(1,1);
+\fill[gray!45] (1,2) rectangle +(1,1);
+\fill[gray!45] (0,1) rectangle +(1,1);
+\fill[gray!45] (1,1) rectangle +(1,1);
+\fill[gray!45] (3,1) rectangle +(1,1);
+\fill[gray!45] (4,1) rectangle +(1,1);
+\fill[gray!45] (5,1) rectangle +(1,1);
+\fill[gray!45] (0,0) rectangle +(1,1);
+\fill[gray!45] (1,0) rectangle +(1,1);
+\fill[gray!45] (3,0) rectangle +(1,1);
+\fill[gray!45] (4,0) rectangle +(1,1);
+\fill[gray!45] (5,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (0,0) grid[step=1] +(6,13);
+\draw[line width=0.7pt] (0,0) rectangle +(6,13);
+\node[below,align=center] at (3,-0.15) {\scriptsize sides $6$ and $13$\\[-2pt]\scriptsize 21 aisle cells};
+\fill[gray!45] (14,9) rectangle +(1,1);
+\fill[gray!45] (15,9) rectangle +(1,1);
+\fill[gray!45] (17,9) rectangle +(1,1);
+\fill[gray!45] (18,9) rectangle +(1,1);
+\fill[gray!45] (19,9) rectangle +(1,1);
+\fill[gray!45] (20,9) rectangle +(1,1);
+\fill[gray!45] (21,9) rectangle +(1,1);
+\fill[gray!45] (22,9) rectangle +(1,1);
+\fill[gray!45] (23,9) rectangle +(1,1);
+\fill[gray!45] (24,9) rectangle +(1,1);
+\fill[gray!45] (25,9) rectangle +(1,1);
+\fill[gray!45] (14,8) rectangle +(1,1);
+\fill[gray!45] (15,8) rectangle +(1,1);
+\fill[gray!45] (17,8) rectangle +(1,1);
+\fill[gray!45] (18,8) rectangle +(1,1);
+\fill[gray!45] (19,8) rectangle +(1,1);
+\fill[gray!45] (20,8) rectangle +(1,1);
+\fill[gray!45] (21,8) rectangle +(1,1);
+\fill[gray!45] (22,8) rectangle +(1,1);
+\fill[gray!45] (23,8) rectangle +(1,1);
+\fill[gray!45] (24,8) rectangle +(1,1);
+\fill[gray!45] (25,8) rectangle +(1,1);
+\fill[gray!45] (14,7) rectangle +(1,1);
+\fill[gray!45] (15,7) rectangle +(1,1);
+\fill[gray!45] (14,6) rectangle +(1,1);
+\fill[gray!45] (15,6) rectangle +(1,1);
+\fill[gray!45] (17,6) rectangle +(1,1);
+\fill[gray!45] (18,6) rectangle +(1,1);
+\fill[gray!45] (19,6) rectangle +(1,1);
+\fill[gray!45] (20,6) rectangle +(1,1);
+\fill[gray!45] (21,6) rectangle +(1,1);
+\fill[gray!45] (22,6) rectangle +(1,1);
+\fill[gray!45] (23,6) rectangle +(1,1);
+\fill[gray!45] (24,6) rectangle +(1,1);
+\fill[gray!45] (25,6) rectangle +(1,1);
+\fill[gray!45] (14,5) rectangle +(1,1);
+\fill[gray!45] (15,5) rectangle +(1,1);
+\fill[gray!45] (17,5) rectangle +(1,1);
+\fill[gray!45] (18,5) rectangle +(1,1);
+\fill[gray!45] (19,5) rectangle +(1,1);
+\fill[gray!45] (20,5) rectangle +(1,1);
+\fill[gray!45] (21,5) rectangle +(1,1);
+\fill[gray!45] (22,5) rectangle +(1,1);
+\fill[gray!45] (23,5) rectangle +(1,1);
+\fill[gray!45] (24,5) rectangle +(1,1);
+\fill[gray!45] (25,5) rectangle +(1,1);
+\fill[gray!45] (14,4) rectangle +(1,1);
+\fill[gray!45] (15,4) rectangle +(1,1);
+\fill[gray!45] (17,4) rectangle +(1,1);
+\fill[gray!45] (18,4) rectangle +(1,1);
+\fill[gray!45] (19,4) rectangle +(1,1);
+\fill[gray!45] (20,4) rectangle +(1,1);
+\fill[gray!45] (21,4) rectangle +(1,1);
+\fill[gray!45] (22,4) rectangle +(1,1);
+\fill[gray!45] (23,4) rectangle +(1,1);
+\fill[gray!45] (24,4) rectangle +(1,1);
+\fill[gray!45] (25,4) rectangle +(1,1);
+\fill[gray!45] (14,3) rectangle +(1,1);
+\fill[gray!45] (15,3) rectangle +(1,1);
+\fill[gray!45] (17,3) rectangle +(1,1);
+\fill[gray!45] (18,3) rectangle +(1,1);
+\fill[gray!45] (19,3) rectangle +(1,1);
+\fill[gray!45] (20,3) rectangle +(1,1);
+\fill[gray!45] (21,3) rectangle +(1,1);
+\fill[gray!45] (22,3) rectangle +(1,1);
+\fill[gray!45] (23,3) rectangle +(1,1);
+\fill[gray!45] (24,3) rectangle +(1,1);
+\fill[gray!45] (25,3) rectangle +(1,1);
+\fill[gray!45] (14,2) rectangle +(1,1);
+\fill[gray!45] (15,2) rectangle +(1,1);
+\fill[gray!45] (14,1) rectangle +(1,1);
+\fill[gray!45] (15,1) rectangle +(1,1);
+\fill[gray!45] (17,1) rectangle +(1,1);
+\fill[gray!45] (18,1) rectangle +(1,1);
+\fill[gray!45] (19,1) rectangle +(1,1);
+\fill[gray!45] (20,1) rectangle +(1,1);
+\fill[gray!45] (21,1) rectangle +(1,1);
+\fill[gray!45] (22,1) rectangle +(1,1);
+\fill[gray!45] (23,1) rectangle +(1,1);
+\fill[gray!45] (24,1) rectangle +(1,1);
+\fill[gray!45] (25,1) rectangle +(1,1);
+\fill[gray!45] (14,0) rectangle +(1,1);
+\fill[gray!45] (15,0) rectangle +(1,1);
+\fill[gray!45] (17,0) rectangle +(1,1);
+\fill[gray!45] (18,0) rectangle +(1,1);
+\fill[gray!45] (19,0) rectangle +(1,1);
+\fill[gray!45] (20,0) rectangle +(1,1);
+\fill[gray!45] (21,0) rectangle +(1,1);
+\fill[gray!45] (22,0) rectangle +(1,1);
+\fill[gray!45] (23,0) rectangle +(1,1);
+\fill[gray!45] (24,0) rectangle +(1,1);
+\fill[gray!45] (25,0) rectangle +(1,1);
+\draw[gray!80,line width=0.2pt] (14,0) grid[step=1] +(12,10);
+\draw[line width=0.7pt] (14,0) rectangle +(12,10);
+\node[below,align=center] at (20,-0.15) {\scriptsize sides $10$ and $12$\\[-2pt]\scriptsize 28 aisle cells};
+\end{tikzpicture}
+\caption{Optimal layouts for $k=2$. Left: the layout of Theorem~\ref{thm:layout} for $H=13$; \FR{} needs $22$ aisle cells there. Right: a floor with a side $4k+2=10$ as in Theorem~\ref{thm:wide}(b); this layout is also found by \FR{}.}\label{fig:larger}
+\end{figure}
 
 \subsection{Related work}\label{sec:related}
-For $k=1$ the problem is that of a smallest connected dominating set, or, for $mn\ge3$, of a spanning tree with the largest number of leaves, in a grid graph; this was noted by Gue. The minimum was determined by Goto and Kobayashi~\cite{GK} for all $m,n\ge4$. Their paper is a preprint, and we did not check its proof. For square grids there is also a proof in Lean~4 by de Vallibus~\cite{Vallibus}, which we did not run. For $k\ge2$ the question is that of a smallest connected distance-$k$ dominating set in a grid that contains a cell on the edge (Lemma~\ref{lem:dist}). Connected distance domination has been studied for general graphs; we found no exact values for rectangular grids and $k\ge2$.
+For $k=1$ the problem is that of a smallest connected dominating set, or, for $mn\ge3$, of a spanning tree with the largest number of leaves, in a grid graph; this was noted by Gue. Li and Toulouse~\cite{LiT} determined the minimum for grids whose shorter side is at most $4$ or is $6$. Their results, together with the value for the $5\times6$ floor in Gue's Table~1, contain Theorems~\ref{thm:layout} and~\ref{thm:wide}(b) for $k=1$. Srinivasan and Narayanaswamy~\cite{SN} proved the lower bound $(mn+2\ce{\min(m,n)/3})/3$ for all $m,n\ge4$. The minimum for all $m,n\ge4$ is given by a formula of Goto and Kobayashi~\cite{GK}. Their paper is a preprint, and we did not check its proof. For square grids there is also a proof in Lean~4 by de Vallibus~\cite{Vallibus}, which we did not run. For $k\ge2$ the question is that of a smallest connected distance-$k$ dominating set in a grid that contains a cell on the edge (Lemma~\ref{lem:dist}). Connected distance domination has been studied for general graphs. For $k=2$ and grids with two or three rows and $j\ge3$ columns Fathima and Jayalalitha \cite[Section 2.1]{FJ} give the minimum $j-2$; they do not ask for a cell on the edge. Apart from the earlier versions of this paper we found no exact values for $k\ge2$ and grids with both sides at least $2k+2$.
 
 Bogdanov~\cite{Bogdanov} describes \FR{} and its use, with an example. Geft, Bekris and Yu~\cite{Geft} use Gue's bound $2k/(2k+1)$ for floors that are open along a whole side. Guo and Yu~\cite{GuoYu} study a related form of the case $k=1$ on general graphs.
 
-On 29 December 2026 we searched the web, arXiv, OpenAlex, GitHub, Zenodo and Hexagon, and looked through the titles of the papers that OpenAlex lists as citing~\cite{Gue}. For $k\ge2$ we found no earlier answer to Gue's question and no earlier formula for the floors of Theorem~\ref{thm:layout}. This is a report on a search and not a claim that nothing exists.
+On 29 and 30 December 2026 we searched the web, arXiv, OpenAlex, GitHub, Zenodo and Hexagon, and looked through the titles of the papers that OpenAlex lists as citing~\cite{Gue}. For $k\ge2$ we found, apart from versions~1 and~1.1 of this paper, no earlier answer to Gue's question and no earlier formula for the floors of Theorems~\ref{thm:layout} and~\ref{thm:wide}. This is a report on a search and not a claim that nothing exists.
 
 \subsection{The version of the algorithm}\label{sec:version}
-We could not read the journal version of~\cite{Gue}, and we found no free copy of it. Everything said here about \FR{} is taken from the author's manuscript of 14 March 2005, which is on his web page: the description in six steps in its Section 2.1 and the formal statement in its Appendix~A. The two differ slightly in their stopping rules and at the end, see Remark~\ref{rem:gap}; for the floors with $H=3k+2$ they give the same number of aisle cells. If the algorithm was changed before it was printed, our statements about \FR{} have to be compared with the printed text again. Theorem~\ref{thm:layout} does not depend on this.
+We could not read the journal version of~\cite{Gue}, and we found no free copy of it. Everything said here about \FR{} is taken from the author's manuscript of 14 March 2005, which is on Gue's web page: the description in six steps in its Section 2.1 and the formal statement in its Appendix~A. The two differ slightly in their stopping rules and at the end, see Remark~\ref{rem:gap}; for the floors with $H=3k+2$ and for those in the last two sentences of Theorem~\ref{thm:wide} they give the same number of aisle cells. If the algorithm was changed before it was printed, our statements about \FR{} have to be compared with the printed text again. Theorem~\ref{thm:layout} and the parts (a), (b) and (c) of Theorem~\ref{thm:wide} do not depend on this.
 
 \section{The model}\label{sec:model}
 
@@ -425,16 +603,18 @@ A layout is $k$-deep if and only if every cell of the floor is at distance at mo
 To fetch an item one has to clear a path from its cell $x$ to the aisle. Let $d\ge1$ be the distance of $x$ from $S$. Every path from $x$ to $S$ has, before its first aisle cell, at least $d-1$ cells other than $x$, and all of them hold items. So at least $d-1$ items have to be moved. A shortest path has exactly $d-1$ such cells. So $d-1$ moved items are enough, and the condition is $d-1\le k-1$.
 \end{proof}
 
-This is also how Gue uses the definition in the proof of his Theorem~1. In practice the items that are moved have to stand somewhere in the meantime. Gue notes that his layouts leave enough room for them on the floor itself. The same is true for the new layouts, see Remark~\ref{rem:parking}. The lower bound in Theorem~\ref{thm:layout} holds with or without such a condition.
+This is also how Gue uses the definition in the proof of Theorem~1 of~\cite{Gue}. In practice the items that are moved have to stand somewhere in the meantime. Gue notes that the layouts of \FR{} leave enough room for them on the floor itself. The same is true for the new layouts, see Remark~\ref{rem:parking}. The lower bounds in this paper hold with or without such a condition.
 
 \section{The new layouts}\label{sec:layout}
 
 \begin{proposition}\label{prop:upper}
-Let $k\ge1$ and $2k+2\le H\le4k+2$. Then the floor with sides $2k+2$ and $H$ has a $k$-deep layout with $H+\ce{H/2}+1$ aisle cells.
+Let $k\ge1$ and $H\ge2k+2$. Then the floor with $H$ rows and $2k+2$ columns has a $k$-deep layout with $\ce{(3k+2)H/(2k+1)}$ aisle cells that contains the cell $(H,k+1)$. For $H\le4k+2$ this number is $H+\ce{H/2}+1$.
 \end{proposition}
 
 \begin{proof}
-Put $W=2k+2$, $h=\ce{H/2}$, $t=h-k$ and $b=2h-k$. From $2k+2\le H\le4k+2$ we get $k+1\le h\le2k+1$, so $1\le t\le k+1$. Moreover $b-t=h$ and $b\le H+1-k\le H$. Let $S$ consist of
+We first let $H\le4k+2$. The number of cells is as stated: we have $\frac{(3k+2)H}{2k+1}=H+\frac H2+\frac H{4k+2}$ and $\frac12<\frac H{4k+2}\le1$, so rounding up gives $H+\ce{H/2}+1$, for even and for odd $H$.
+
+Put $h=\ce{H/2}$, $t=h-k$ and $b=2h-k$. From $2k+2\le H\le4k+2$ we get $k+1\le h\le2k+1$, so $1\le t\le k+1$. Moreover $b-t=h$ and $b\le H+1-k\le H$. Let $S$ consist of
 \begin{itemize}
 \item the \emph{bar}: row $t$, columns $k+2-t,\dots,k+1+t$ ($2t$ cells);
 \item the \emph{stem}: column $k+1$, rows $t+1,\dots,H$ ($H-t$ cells);
@@ -451,28 +631,50 @@ We show that every cell $(r,c)$ is at distance at most $k$ from $S$.
 \step{Rows $r\ge t$, columns $c\le2k+1$.} The cell $(r,k+1)$ belongs to $S$ and $|c-(k+1)|\le k$.
 
 \step{Rows $r\ge t$, column $2k+2$.} The distance to the right end $(t,k+1+t)$ of the bar is $(r-t)+(k+1-t)$, and this is at most $k$ if $r\le2t-1$. The right end of the stub is $(b,2k+2)$. It covers the rows from $b-k=2h-2k=2t$ to $b+k=2h\ge H$ of this column. So all rows $r\ge t$ are covered.
+
+\step{Longer floors.} Let $S$ be a $k$-deep layout on the floor with $H\ge2k+2$ rows that contains the cell $(H,k+1)$. We add $2k+1$ rows. To $S$ we add the cells of column $k+1$ in the new rows and the \emph{arm} in row $H+k+1$, columns $k+2,\dots,2k+2$. These are $3k+2$ cells. The new set is connected and contains the cell $(H+2k+1,k+1)$. In the new rows the columns up to $2k+1$ are covered by column $k+1$, and the last column is covered by the end $(H+k+1,2k+2)$ of the arm, which reaches $k$ rows up and down. Since
+\[
+ \Bigl\lceil\frac{(3k+2)(H+2k+1)}{2k+1}\Bigr\rceil=\Bigl\lceil\frac{(3k+2)H}{2k+1}\Bigr\rceil+3k+2
+\]
+and every $H\ge2k+2$ arises from one of the $2k+1$ numbers $2k+2,\dots,4k+2$ by adding multiples of $2k+1$, the proposition follows.
 \end{proof}
 
 \begin{remark}[Where the moved items go]\label{rem:parking}
-Let the door be the lower end $(H,k+1)$ of the stem. Let an item be fetched along a shortest path to the aisle, and let $a$ be the aisle cell at the end of this path. At most $k-1$ items have to wait elsewhere. If $a$ is not in the stub, they can wait in the stub, which has $k+1$ cells and is not on the way from $a$ to the door; one fills it from its far end. If $a$ is in the stub, they can wait in the stem between bar and stub. These are the $b-t-1=h-1\ge k$ cells above row $b$, filled from the top, and the way from $a$ to the door does not use them. So no item has to leave the floor except the one that is wanted.
+Let first $H\le4k+2$, and let the door be the lower end $(H,k+1)$ of the stem. Let an item be fetched along a shortest path to the aisle, and let $a$ be the aisle cell at the end of this path. At most $k-1$ items have to wait elsewhere. If $a$ is not in the stub, they can wait in the stub, which has $k+1$ cells and is not on the way from $a$ to the door; one fills it from its far end. If $a$ is in the stub, they can wait in the stem between bar and stub. These are the $b-t-1=h-1\ge k$ cells above row $b$, filled from the top, and the way from $a$ to the door does not use them. So no item has to leave the floor except the one that is wanted. On longer floors the same holds with the lowest arm in place of the stub; above it there are at least $2k-1\ge k$ free cells of the stem before the next arm or the stub.
 \end{remark}
 
 \section{Fill-and-Rotate on the same floors}\label{sec:FR}
 
-Let the floor have $m$ rows and $n$ columns, so that the side of length $n$ is at the bottom, and let $m,n\ge2k+2$. In Appendix~A of~\cite{Gue} the algorithm is the following; the marks (i) to (v) are ours, and for the last sentence of (v) see Remark~\ref{rem:gap}.
+Let the floor have $m$ rows and $n$ columns, so that the side of length $n$ is at the bottom, and let $m,n\ge2k+2$. In Appendix~A of~\cite{Gue} the algorithm is the following; the marks (i) to (v) are ours, and for the last sentences of (v) see Remark~\ref{rem:gap}. The first two rotations are counterclockwise and the other two clockwise. Here rows and columns, left, right, top and bottom always refer to the original position of the floor. Only cells that have no mark yet are used.
 \begin{enumerate}
-\item[(i)] Fill $k$ rows at the bottom with items and make the next row an aisle, of $n$ cells. Rotate the floor by a quarter turn. The region that is left has $m-k-1$ rows and $n$ columns, and from now on whole columns of it are used, each of $m-k-1$ cells.
-\item[(ii)] Fill $k$ columns and make the next one an aisle. Put $\ell_1=n-(k+1)$. As long as $\ell_1\ge2k+1$, fill $2k$ columns, make the next one an aisle and reduce $\ell_1$ by $2k+1$.
+\item[(i)] Fill $k$ rows at the bottom with items and make the next row an aisle, of $n$ cells. Rotate the floor by a quarter turn. The region that is left has $m-k-1$ rows and $n$ columns. Steps (ii) and (iii) use whole columns of this region, each of $m-k-1$ cells.
+\item[(ii)] Fill $k$ columns, beginning at the left, and make the next one an aisle. Put $\ell_1=n-(k+1)$. As long as $\ell_1\ge2k+1$, fill $2k$ columns, make the next one an aisle and reduce $\ell_1$ by $2k+1$.
 \item[(iii)] If $\ell_1\le k$, fill the remaining $\ell_1$ columns with items and stop.
-\item[(iv)] If $k<\ell_1\le2k$, rotate again. The region that is left has $m-k-1$ rows of $\ell_1$ cells. Fill $k$ of these rows, starting on the side opposite to the aisle of~(i), and put $\ell_2=m-2k-1$. As long as $\ell_2>2k+1$, make a row an aisle, of $\ell_1$ cells, fill $2k$ rows and reduce $\ell_2$ by $2k+1$.
-\item[(v)] If then $\ell_2>k$, make a row an aisle, again of $\ell_1$ cells, fill the last $\ell_2-1$ rows and stop. If $\ell_2\le k$, rotate back, fill $k$ columns of $\ell_2$ cells and make the next column, also of $\ell_2$ cells, an aisle. A rectangle of $\ell_1-k-1$ columns of $\ell_2$ cells is left. If it is not empty, rotate once more, fill all rows but the last one, and make the last row, of $\ell_1-k-1$ cells, an aisle.
+\item[(iv)] If $k<\ell_1\le2k$, rotate again. The region that is left has $m-k-1$ rows of $\ell_1$ cells. Fill $k$ of these rows, beginning at the top, and put $\ell_2=m-2k-1$. As long as $\ell_2>2k+1$, make a row an aisle, of $\ell_1$ cells, fill $2k$ rows and reduce $\ell_2$ by $2k+1$.
+\item[(v)] If then $\ell_2>k$, make a row an aisle, again of $\ell_1$ cells, fill the last $\ell_2-1$ rows and stop. If $\ell_2\le k$, rotate back, fill $k$ columns of $\ell_2$ cells, again beginning at the left, and make the next column, also of $\ell_2$ cells, an aisle. A rectangle of $\ell_1-k-1$ columns of $\ell_2$ cells is left. If it is not empty, rotate once more, fill all rows but the uppermost one, and make this row, of $\ell_1-k-1$ cells, an aisle.
 \end{enumerate}
 
 \begin{remark}\label{rem:gap}
-In Appendix~A the last sentence of (v) is carried out only for $\ell_2>1$ (line 19). For $\ell_2=1$ and $\ell_1>k+1$ some cells then get no mark at all, for instance one cell for $k=2$, $m=6$, $n=7$. The description in Section 2.1 of~\cite{Gue} has no such condition and goes on until all cells are marked. We follow the description. In both orientations of the floors with sides $2k+2$ and $H$, $3k+2\le H\le4k+2$, and for $k=1$ in the cases of Section~\ref{sec:k1}, the question does not arise. In (iv) the description would go on also for $\ell_2=2k+1$; the marks are then the same as those that (v) makes.
+For the last two sentences of (v) we follow steps 5 and 6 of the description in Section 2.1 of~\cite{Gue}: if some cells have no mark yet, rotate clockwise and complete the remaining rectangle. Appendix~A does not mention this rotation, and there the step is carried out only for $\ell_2>1$ (line 19). For $\ell_2=1$ and $\ell_1>k+1$ some cells then get no mark at all, for instance one cell for $k=2$, $m=6$, $n=7$. In both orientations of the floors in Theorem~\ref{thm:main} with $r\ge k+1$, for the floors in the last two sentences of Theorem~\ref{thm:wide}, and for $k=1$ in the cases of Section~\ref{sec:k1}, the question does not arise. In (iv) the description would go on also for $\ell_2=2k+1$; the marks are then the same as those that (v) makes.
 \end{remark}
 
+\begin{lemma}\label{lem:FRdeep}
+For all $m,n\ge2k+2$ the algorithm \textup{(i)} to \textup{(v)} gives a $k$-deep layout.
+\end{lemma}
+
+\begin{proof}
+We count the rows from the bottom and the columns from the left. The aisle of~(i) is row $k+1$. It meets the edge of the floor and covers the rows $1,\dots,2k+1$. The aisles of~(ii) are parts of the columns $k+1,\,3k+2,\dots,c$, in the rows $k+2,\dots,m$, where $c=n-\ell_1$ with the last value of $\ell_1$. They begin next to row $k+1$ and cover the columns $1,\dots,\min(n,c+k)$ in these rows. If $\ell_1\le k$, the whole floor is covered.
+
+Let $\ell_1>k$. The remaining aisles lie to the right of column $c$. Those of~(iv), and that of the first sentence of~(v), consist of all cells of a row to the right of column $c$, so they are connected to column $c$. Counted from the top, the first of these rows, if there is one, has $k$ filled rows above it, and any two that follow each other have $2k$ filled rows between them. Let $a=k+1+\ell_2$ with the last value of $\ell_2$. Then the rows above row $a$ consist of the top $k$ rows, or there is an aisle of~(iv) $2k+1$ rows above row $a$. So it remains to cover the cells to the right of column $c$ in the rows $k+2,\dots,a+k$.
+
+If $\ell_2>k$, row $a$ is an aisle. It covers the rows $a,\dots,a+k$, and since $\ell_2\le2k+1$, the at most $2k$ rows between row $k+1$ and row $a$ are covered by these two rows.
+
+If $\ell_2\le k$, the rows $k+2,\dots,a$ are covered by row $k+1$. The aisle column of~(v) is column $c+k+1$ in the rows $k+2,\dots,a$; it begins next to row $k+1$. If $\ell_1>k+1$, the last aisle consists of the cells of row $a$ to the right of this column; if $\ell_1=k+1$, there are no such cells. In both cases row $a$ is aisle from column $c+k+1$ on, and this covers the rows $a+1,\dots,a+k$ there. The columns $c+1,\dots,c+k$ are covered by column $c$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
+We first let $H\le4k+2$, that is, $q=1$ and $r=H-2k-1$. We show that \FR{} uses $2H-k$ aisle cells if $H\le3k+1$ and $H+2k+2$ if $H\ge3k+2$.
+
 \step{Side $H$ at the bottom: $n=H$, $m=2k+2$.} Step (i) makes an aisle of $H$ cells and leaves $k+1$ rows. In step (ii) the first aisle has $k+1$ cells and $\ell_1=H-k-1$.
 
 If $H\ge3k+2$, then $2k+1\le\ell_1\le3k+1$. So one more aisle of $k+1$ cells follows, after which $\ell_1\le k$, and by (iii) the algorithm stops. There are $H+2(k+1)$ aisle cells.
@@ -483,27 +685,37 @@ If $H\le3k+1$, then $k<\ell_1\le2k$. So step (iv) follows with $\ell_2=(2k+2)-2k
 
 \step{Comparison.} By Theorem~\ref{thm:layout} the difference to the minimum is
 \[
- (2H-k)-\bigl(H+\ce{H/2}+1\bigr)=\fl{H/2}-k-1\quad\text{if }H\le3k+1,\qquad 2k+1-\ce{H/2}\quad\text{if }H\ge3k+2 .
+ (2H-k)-\bigl(H+\ce{H/2}+1\bigr)=\fl{H/2}-k-1=\fl{\tfrac{r-1}2}\qquad\text{if }H\le3k+1,\text{ that is, }r\le k,
 \]
-The first number is $0$ for $H=2k+2$ and $H=2k+3$, and it is positive for $H\ge2k+4$. The second is $0$ for $H=4k+1$ and $H=4k+2$, and positive for $H\le4k$. The first number is at most $\fl{(3k+1)/2}-k-1=\fl{(k-1)/2}$. The second is largest for $H=3k+2$, where it is $2k+1-(k+1)-\ce{k/2}=\fl{k/2}$, and there $H+2k+2=5k+4$.
+\[
+ (H+2k+2)-\bigl(H+\ce{H/2}+1\bigr)=2k+1-\ce{H/2}=\fl{\tfrac{2k+1-r}2}\qquad\text{if }r\ge k+1 .
+\]
+
+\step{Longer floors.} Now let $H\ge2k+2$ be arbitrary. If $H$ grows by $2k+1$, the minimum grows by $3k+2$, by Theorem~\ref{thm:layout}. We show that the number of aisle cells of \FR{} grows by $3k+2$ too, in both orientations. Then the difference depends only on $r$.
+
+If the side $H$ is at the bottom, the aisle of step~(i) gets $2k+1$ more cells. In step~(ii) we have $\ell_1=H-k-1$ before and $\ell_1=H+k\ge2k+1$ after the change. So there is one more aisle, of $k+1$ cells, after which $\ell_1$ has the old value. Nothing else changes.
+
+If the side $2k+2$ is at the bottom, the first aisle of step~(ii) gets $2k+1$ more cells. In step~(iv) we have $\ell_2=H-2k-1$ before and $\ell_2=H>2k+1$ after the change. So there is one more aisle, of $\ell_1=k+1$ cells, after which $\ell_2$ has the old value. Again nothing else changes.
+
+\step{Values of $r$.} The first number is $0$ only for $r\in\{1,2\}$, and the second only for $r\in\{2k,2k+1\}$. The first is at most $\fl{(k-1)/2}$. The second is largest for $r=k+1$, where it is $\fl{k/2}$. For $H=3k+2$ we have $r=k+1$ and $H+2k+2=5k+4$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:68}]
-For $k=2$ and $H=8$ the minimum is $8+4+1=13$ aisle cells by Theorem~\ref{thm:layout}, and \FR{} uses $5k+4=14$. Now let $k\ge2$, let the sides be at least $2k+2$, and let the floor have fewer than $48$ cells. Since $8\cdot8>48$, we have $k=2$, and the floor has $6\times6$ or $6\times7$ cells. These are the cases $H=2k+2$ and $H=2k+3$ of Theorem~\ref{thm:main}, in which \FR{} is optimal.
+For $k=2$ and $H=8$ the minimum is $8+4+1=13$ aisle cells by Theorem~\ref{thm:layout}, and \FR{} uses $5k+4=14$. Now let $k\ge2$, let the sides be at least $2k+2$, and let the floor have fewer than $48$ cells. Since $8\cdot8>48$, we have $k=2$, and the floor has $6\times6$ or $6\times7$ cells. These are the cases $r=1$ and $r=2$ of Theorem~\ref{thm:main}, in which \FR{} is optimal.
 \end{proof}
 
 \section{The lower bound}\label{sec:lower}
 
-In this section we prove that at least $H+\ce{H/2}+1$ aisle cells are needed on a floor with sides $2k+2$ and $H\ge2k+2$. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper. The lower bound has also been proved in Lean~4, see Section~\ref{sec:lean}.
+In this section we prove the lower bound in Theorem~\ref{thm:layout}. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper. Versions~1 and~1.1 used it to show $|S|\ge\frac32H+1$, which gives the exact minimum for $H\le4k+2$. For this version the count at the end of Case~1 was changed with Claude, and now the bound gives the exact minimum for all $H$. It has also been proved in Lean~4, see Section~\ref{sec:lean}.
 
 \begin{proposition}\label{prop:lower}
-Let $k\ge1$ and $H\ge2k+2$, and let $S$ be a connected set of cells on the floor with $H$ rows and $2k+2$ columns that covers all cells on the edge of the floor. Then $|S|\ge\frac32H+1$.
+Let $k\ge1$ and $H\ge2k+2$, and let $S$ be a connected set of cells on the floor with $H$ rows and $2k+2$ columns that covers all cells on the edge of the floor. Then $(2k+1)\,|S|\ge(3k+2)H$.
 \end{proposition}
 
-Since $|S|$ is an integer, this gives $|S|\ge H+\ce{H/2}+1$. Together with Lemma~\ref{lem:dist} and Proposition~\ref{prop:upper} this proves Theorem~\ref{thm:layout}. Note that the interior of the floor need not be covered and that $S$ need not have a cell on the edge.
+Together with Lemma~\ref{lem:dist} and Proposition~\ref{prop:upper} this proves Theorem~\ref{thm:layout}. Note that the interior of the floor need not be covered and that $S$ need not have a cell on the edge.
 
 \subsection{Notation}
-We cut the floor by the \emph{middle line} into a left and a right half of $k+1$ columns each. For a cell let $u\in\{0,\dots,k\}$ be the distance of its column from the middle line, so that $u=0$ in the two columns next to this line and $u=k$ in the two \emph{outer columns}. We write a cell of a given half as $(r,u)$, where $r$ is its row. Its distance from the outer cell of its half in row $r'$ is $|r-r'|+k-u$. So
+No cell can cover cells of both outer columns, since these are too far apart. So we count the cells that serve the left column and those that serve the right column separately, and then use that the two sides are connected. We cut the floor by the \emph{middle line} into a left and a right half of $k+1$ columns each. For a cell let $u\in\{0,\dots,k\}$ be the distance of its column from the middle line, so that $u=0$ in the two columns next to this line and $u=k$ in the two \emph{outer columns}. We write a cell of a given half as $(r,u)$, where $r$ is its row. Its distance from the outer cell of its half in row $r'$ is $|r-r'|+k-u$. So
 \begin{equation}\label{eq:cover}
  \text{the cell $(r,u)$ covers the outer cells of its own half in the rows $r'$ with }|r-r'|\le u ,
 \end{equation}
@@ -551,31 +763,42 @@ In each half we choose a set of components that together cover the outer column 
 \[
  O=\sum_{\text{selected}}v-2H\ge0 .
 \]
-This is the total overlap: in each half we integrate over $[0,H]$ the number of selected intervals of this half that contain a point, minus one, and $O$ is the sum of the two integrals. We have
-\begin{equation}\label{eq:sum}
- 2|S|-2H=O+\sum_{\text{selected}}(2s-v)+\sum_{\text{omitted}}2s ,
-\end{equation}
-and we have to show that the right-hand side is at least $H+2$.
+This is the total overlap: in each half we integrate over $[0,H]$ the number of selected intervals of this half that contain a point, minus one, and $O$ is the sum of the two integrals.
 
-To every component we assign a closed interval $I$, and we bound its term in~\eqref{eq:sum} by the length $|I|$.
+For a selected component the interval $J$ records the part of the outer column that it covers. Every component is joined to the other half across the middle line. The intervals $I$, which we define now, will be used for these connections. We assign to every component a closed interval $I$ and two numbers $v'$ and $w$. For a selected component let $v'=v$, for an omitted one $v'=0$. The interval $I$ and the number $w$ are chosen as follows.
 \begin{itemize}
-\item \emph{Type A:} selected and $s\ge v$. Let $I=J$. The term is $2s-v\ge v=|I|$.
-\item \emph{Type B:} selected and $s<v$. Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$, and the midpoint of $J$. By Lemma~\ref{lem:comp} the term is at least $1+2|I|$.
-\item \emph{Omitted.} Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$. The component has at least $1+\operatorname{span}X$ cells, so the term is at least $2+2|I|$.
+\item \emph{Type A:} selected and $s\ge v$. Let $I=J$ and $w=|I|=v$.
+\item \emph{Type B:} selected and $s<v$. Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$, and the midpoint of $J$. Let $w=2|I|$. By Lemma~\ref{lem:comp}, $2s\ge v+w+1$.
+\item \emph{Omitted.} Let $I$ be the smallest interval that contains the points $x-\frac12$, $x\in X$. Let $w=2|I|$. The component has at least $1+\operatorname{span}X$ cells, so $2s\ge w+2$.
 \end{itemize}
-Every $I$ contains the points $x-\frac12$, $x\in X$, also for type~A, because a cell in row $x$ covers row $x$. If two components contain neighbouring cells on the two sides of the middle line, their intervals $I$ have a point in common. Since $S$ is connected, it follows that the union of all $I$ is an interval.
+We show that
+\begin{equation}\label{eq:one}
+ (2k+1)\,s\ge(k+1)\,v'+k\,w\qquad\text{for every component,}
+\end{equation}
+\begin{equation}\label{eq:all}
+ O+\sum w\ge H,\qquad\text{where the sum is over all components.}
+\end{equation}
+By the definition of $O$ the sum of all $v'$ is $2H+O$. So the sum of~\eqref{eq:one} over all components gives
+\[
+ (2k+1)\,|S|\ge(k+1)(2H+O)+k(H-O)=(3k+2)H+O\ge(3k+2)H ,
+\]
+and Proposition~\ref{prop:lower} is proved in Case~1.
 
-\step{No component has type A.} Take a half in which at least two components are selected. Let the first and the last of their intervals $J$, with ends $0$ and $H$, have lengths $v_1$ and $v_2$. Then $v_1+v_2\le H+O$. The union of all $I$ contains the midpoints $v_1/2$ and $H-v_2/2$. So the sum of all $2|I|$ is at least $2H-v_1-v_2\ge H-O$. There are at least three selected components, two in this half and one in the other. So the right-hand side of~\eqref{eq:sum} is at least $O+(H-O)+3$.
+\step{Proof of~\eqref{eq:one}.} For type~A we have $s\ge v=v'=w$. For type~B we use $2s\ge v+w+1$ and $s\ge v-k$ from~\eqref{eq:simple}:
+\[
+ (2k+1)\,s=k\cdot2s+s\ge k(v+w+1)+(v-k)=(k+1)\,v+k\,w .
+\]
+For an omitted component $(2k+1)\,s\ge k\cdot2s\ge k\,w$.
 
-\step{Some component has type A: the lengths.} Let $[a,a']$ be the smallest interval that contains the $I$ of all components of type~A. We show that $O$ and the lengths, taken twice for the components that are not of type~A, add up to at least $H$. The union of all $I$ contains $[a,a']$, so the parts of the $I$ in $[a,a']$ contribute at least $a'-a$. To the left of $a$ and to the right of $a'$ there are only intervals $I$ whose length counts twice.
+\step{Proof of~\eqref{eq:all}, preparation.} Every $I$ contains the points $x-\frac12$, $x\in X$, also for type~A, because a cell in row $x$ covers row $x$. If two components contain neighbouring cells on the two sides of the middle line, their intervals $I$ have a point in common. Since $S$ is connected, it follows that the union of all $I$ is an interval.
+
+\step{Proof of~\eqref{eq:all} if no component has type A.} Take a half in which at least two components are selected. Let the first and the last of their intervals $J$, with ends $0$ and $H$, have lengths $v_1$ and $v_2$. Then $v_1+v_2\le H+O$. The union of all $I$ contains the midpoints $v_1/2$ and $H-v_2/2$. So $\sum w$, the sum of all $2|I|$, is at least $2H-v_1-v_2\ge H-O$.
+
+\step{Proof of~\eqref{eq:all} if some component has type A.} Let $[a,a']$ be the smallest interval that contains the $I$ of all components of type~A. The union of all $I$ contains $[a,a']$, so the parts of the $I$ in $[a,a']$ contribute at least $a'-a$ to $\sum w$. To the left of $a$ and to the right of $a'$ there are only intervals $I$ whose length counts twice in $\sum w$.
 
 Let $a>0$. We take a half with a component of type~A whose interval $J_1$ begins at $a$. The selected component of this half whose interval begins at $0$ has type~B. Let $J_0=[0,v_0]$ be its interval. It does not contain $J_1$, so it ends before $J_1$ ends, and the overlap $J_0\cap J_1$ has length $\max(v_0-a,0)$. On the other hand the union of all $I$ contains $v_0/2$ and $a$. So the lengths to the left of $a$, taken twice, contribute at least $\max(2a-v_0,0)$. The sum of these two numbers is at least $a$: it is $2a-v_0\ge a$ for $v_0\le a$, it is $a$ for $a\le v_0\le2a$, and it is $v_0-a\ge a$ for $v_0\ge2a$.
 
-If $a'<H$, we find in the same way a contribution of at least $H-a'$ from the lengths to the right of $a'$ and an overlap $J_0'\cap J_1'$, where $J_0'$ ends at $H$ and has type~B and $J_1'$ ends at $a'$ and has type~A. If the two overlaps are in different halves, both are parts of $O$. If they are in the same half, then $J_0\ne J_0'$, since otherwise this interval would be $[0,H]$ and $J_1$ could be left out. So at a point of both overlaps there are at least three selected intervals, $J_0$, $J_0'$ and $J_1$, and the point counts at least twice in $O$. So in every case $O$ is at least the sum of the two overlaps. Together we get $(a'-a)+a+(H-a')=H$.
-
-\step{Some component has type A: the constants.} We still need $2$. If a component is omitted, its term has the constant $2$. If two components have type~B, their constants add up to $2$. So let no component be omitted and at most one have type~B. If all have type~A, then $O$ and the terms add up to at least $\sum v\ge2H\ge H+2$. If exactly one has type~B, let $v$ be the length of its $J$. The lengths of the others add up to at least $2H-v$. If $v\le H-1$, we get at least $(2H-v)+1\ge H+2$. If $v=H$, then $s\ge H-k$ by~\eqref{eq:simple}, so the term of this component is $2s-v\ge H-2k\ge2$, and we get at least $H+2$ again.
-
-This proves Proposition~\ref{prop:lower} in Case~1.
+If $a'<H$, we find in the same way a contribution of at least $H-a'$ from the lengths to the right of $a'$ and an overlap $J_0'\cap J_1'$, where $J_0'$ ends at $H$ and has type~B and $J_1'$ ends at $a'$ and has type~A. If the two overlaps are in different halves, both are parts of $O$. If they are in the same half, then $J_0\ne J_0'$, since otherwise this interval would be $[0,H]$ and $J_1$ could be left out. So at a point of both overlaps there are at least three selected intervals, $J_0$, $J_0'$ and $J_1$, and the point counts at least twice in $O$. So in every case $O$ is at least the sum of the two overlaps. Together we get $O+\sum w\ge(a'-a)+a+(H-a')=H$.
 
 \subsection{Case 2: in each half one component covers the whole outer column}\label{sec:case2}
 Let $C_L$ and $C_R$ be these components. For $i\in\{L,R\}$ let $P_i$ be a simple path in $C_i$ from a cell $(r_1,u_1)$ that covers the outer cell in row $1$ to a cell $(r_2,u_2)$ that covers the outer cell in row $H$. Let $h_i$ be the smallest value of $u$ on $P_i$. We define $E_i$ by
@@ -604,7 +827,7 @@ columns whose top cell and whose bottom cell are both covered neither by $P_L$ n
  |S|=(2H-2h+E)+(d+2B+V-1)+N\ge2H-h+E+2B+V+N .
 \end{equation}
 
-\step{What $Q$ covers.} We claim that there are at most $2B+2V$ columns whose top cell and whose bottom cell are both covered by $Q$. A cell that covers a cell of the top row is in one of the rows $1,\dots,k+1$, and a cell that covers a cell of the bottom row is in one of the rows $H-k,\dots,H$. Since $H-k\ge k+2$, no cell does both. We cut $Q$ between the rows $k+1$ and $k+2$ into \emph{upper} runs, in the rows up to $k+1$, and \emph{lower} runs, in the rows from $k+2$ on. If $Q$ does not cross this cut, the claim is true. Let $Q$ cross it $j\ge1$ times, so that there are $j+1$ runs, and each of them has a cell in row $k+1$ or in row $k+2$.
+\step{What $Q$ covers.} If $Q$ goes straight across the floor, it cannot cover the top cell and the bottom cell of the same column. For this it must make vertical steps. We bound the number of such columns by the numbers $V$ of vertical steps and $B$ of steps to the left. We claim that there are at most $2B+2V$ columns whose top cell and whose bottom cell are both covered by $Q$. A cell that covers a cell of the top row is in one of the rows $1,\dots,k+1$, and a cell that covers a cell of the bottom row is in one of the rows $H-k,\dots,H$. Since $H-k\ge k+2$, no cell does both. We cut $Q$ between the rows $k+1$ and $k+2$ into \emph{upper} runs, in the rows up to $k+1$, and \emph{lower} runs, in the rows from $k+2$ on. If $Q$ does not cross this cut, the claim is true. Let $Q$ cross it $j\ge1$ times, so that there are $j+1$ runs, and each of them has a cell in row $k+1$ or in row $k+2$.
 
 Let a run have $g$ horizontal and $V'$ vertical steps. The columns that it visits form an interval with at most $g+1$ columns. If it is an upper run and visits the row $r$, then $k+1-r\le V'$. A cell in row $r$ covers top cells only in the columns at most $k-(r-1)=k+1-r$ away. So the columns whose top cells the run covers are in the interval that arises from the interval of the visited columns when $V'$ columns are added on each side. For a lower run and the bottom cells the same is true: a cell in row $r$ covers bottom cells only in the columns at most $k-(H-r)\le r-(k+2)\le V'$ away.
 
@@ -621,7 +844,7 @@ With~\eqref{eq:count} and $B\ge0$, $E\ge0$ it follows that
 \[
  |S|\ge2H-h+E+2B+V+N\ge2H-h+E+2B+\Bigl(h-k-\frac E2-B\Bigr)=2H-k+\frac E2+B\ge2H-k .
 \]
-Finally $2H-k\ge\frac32H+1$, because $H\ge2k+2$. This completes the proof of Proposition~\ref{prop:lower}.\qed
+Finally $(2k+1)(2H-k)-(3k+2)H=k(H-2k-1)>0$, because $H\ge2k+2$. This completes the proof of Proposition~\ref{prop:lower}.\qed
 
 \section{The case \texorpdfstring{$k=1$}{k = 1}}\label{sec:k1}
 
@@ -644,9 +867,107 @@ If $\mu=\nu=1$, then $\ell_1=2$ at the end, and there are $(n-1)/3$ aisles of $m
 If one of the sides is a multiple of $3$, we put it at the bottom, and if both are, the shorter one. If none is a multiple of $3$ but one has remainder $2$, we put that one at the bottom. If both have remainder $1$, the orientation does not matter. In every case $F$ equals $A_1$.
 \end{proof}
 
-\section{What is not known}\label{sec:open}
+\section{Larger floors}\label{sec:open}
 
-For $k\ge2$ and floors other than those of Theorem~\ref{thm:layout} we have no formula for $A_k(m,n)$. The numbers in this section come from a computation. A dynamic program (Section~\ref{sec:checks}) gave $A_k(m,n)$ for all $m\le n$ with $m\ge2k+2$ in the ranges of Table~\ref{tab:lose}. These are $141$ floors, and on $47$ of them \FR{} is not optimal. The largest difference is $2$, on the $10\times14$ and the $10\times23$ floor for $k=4$. The program requires a cell of $S$ on the edge. This matters for the layouts, since a smallest connected set that covers the floor can avoid the edge. For $k=2$ this happens on the $6\times6$ floor. On the $141$ floors it does not change the minimum.
+\subsection{A conjecture}\label{sec:conj}
+\begin{conjecture}\label{con:general}
+$(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$ for all $m,n\ge2k+2$.
+\end{conjecture}
+
+In this section we prove Theorem~\ref{thm:wide}, which contains the conjecture for all floors whose shorter side is at most $4k+2$. For $k=1$ and $m,n\ge4$ the conjecture follows from the formula of~\cite{GK}. It also holds for the $141$ floors of Table~\ref{tab:lose}. Otherwise it is open.
+
+Let both sides be at least $2k+2$, and let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all these floors. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
+
+\subsection{Identifying neighbouring rows}
+We use the following notation. The floor has $n$ rows and $m$ columns. A \emph{cover} is a nonempty connected set $S$ of cells of the floor such that every cell of the floor is at distance at most $k$ from $S$. It need not contain a cell on the edge. Let $B_k(m,n)$ be the least size of a cover. Then $B_k(m,n)=B_k(n,m)$, and $A_k(m,n)\ge B_k(m,n)$ by Lemma~\ref{lem:dist}. So lower bounds for $B_k$ are lower bounds for $A_k$. By Proposition~\ref{prop:lower},
+\begin{equation}\label{eq:narrow}
+ (2k+1)\,B_k(2k+2,n)\ge(3k+2)\,n\qquad\text{for }n\ge2k+2 .
+\end{equation}
+For $1\le r\le n-1$ let $V_r$ be the number of columns $j$ for which $(r,j)$ and $(r+1,j)$ both belong to $S$. We call these pairs the \emph{crossings} of $S$ between the rows $r$ and $r+1$.
+
+\begin{lemma}\label{lem:fold}
+Let $n\ge2$, let $S$ be a cover of the floor with $n$ rows and $m$ columns, and let $1\le r\le n-1$. Then $B_k(m,n-1)\le|S|-V_r$.
+\end{lemma}
+
+\begin{proof}
+We identify the rows $r$ and $r+1$. Let $\varphi(i,j)=(i,j)$ for $i\le r$ and $\varphi(i,j)=(i-1,j)$ for $i>r$. This maps the floor onto the floor with $n-1$ rows. Neighbouring cells have neighbouring images or the same image. So $\varphi(S)$ is connected, and distances do not grow. If a cell $x$ is at distance at most $k$ from $s\in S$, then $\varphi(x)$ is at distance at most $k$ from $\varphi(s)$. So $\varphi(S)$ is a cover. Two different cells have the same image only if they are $(r,j)$ and $(r+1,j)$ for some $j$. So $|\varphi(S)|=|S|-V_r$.
+\end{proof}
+
+We use the lemma as follows. Suppose that a lower bound grows by at most two cells if the floor gets one row longer, and that it fails for some cover with at least two crossings between two neighbouring rows. If we identify these rows, we get a cover for which it fails on a shorter floor. So, apart from the shortest floors, it is enough to treat covers with at most one crossing between any two neighbouring rows. This is done in the next lemma.
+
+\begin{lemma}\label{lem:thin}
+Let $m,n\ge2k+2$, and let $S$ be a cover of the floor with $n$ rows and $m$ columns. If $V_r\le1$ for all $r$, then
+\[
+ |S|\ge\Bigl\lceil\frac{(3k+2)n}{2k+1}\Bigr\rceil+(m-2k-2)\Bigl\lceil\frac n{2k+1}\Bigr\rceil .
+\]
+In particular $(2k+1)\,|S|\ge(m+k)\,n$.
+\end{lemma}
+
+\begin{proof}
+\step{Paths stay between their ends.} Let $p,q\in S$ be cells in the rows $r_1\le r_2$. A simple path in $S$ from $p$ to $q$ uses only the rows $r_1,\dots,r_2$. For if it went below row $r_2$, it would have to come back, and so it would use at least two crossings between the rows $r_2$ and $r_2+1$; but there is at most one. In the same way it does not go above row $r_1$.
+
+\step{Every row has horizontal steps nearby.} Let $k+1\le c\le m-k-1$, and let $r$ be a row. The cell $(r,1)$ is at distance at most $k$ from some $p\in S$, and $(r,m)$ from some $q\in S$. The column of $p$ is at most $k+1\le c$, and that of $q$ is at least $m-k\ge c+1$. Both cells are in the rows $r-k,\dots,r+k$, and so is a simple path in $S$ from $p$ to $q$. Somewhere on it there is a step from column $c$ to column $c+1$. So for every row $r$ there is a row $i$ with $|i-r|\le k$ such that $(i,c)$ and $(i,c+1)$ belong to $S$. One row $i$ serves at most $2k+1$ rows $r$ in this way. So the number $h_c$ of rows $i$ with $(i,c),(i,c+1)\in S$ is at least $\ce{n/(2k+1)}$.
+
+\step{Identifying columns.} We identify the columns $k+1,\dots,m-k-1$ with each other. As in Lemma~\ref{lem:fold} the image of $S$ is a cover, now of the floor with $n$ rows and $2k+2$ columns. By~\eqref{eq:narrow} it has at least $\ce{(3k+2)n/(2k+1)}$ cells. If a row has $a$ cells of $S$ in the columns $k+1,\dots,m-k-1$, then $\max(a-1,0)$ cells are lost in this row. This is at least the number of pairs of neighbouring cells among these $a$ cells. Altogether at least $h_{k+1}+h_{k+2}+\dots+h_{m-k-2}\ge(m-2k-2)\ce{n/(2k+1)}$ cells are lost. This proves the first inequality. The second follows, because $(3k+2)n+(m-2k-2)n=(m+k)n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:wide}}\label{sec:wide}
+\step{The inequality in \textup{(a)}.} Let $2k+2\le m\le3k+2$. We show $(2k+1)\,B_k(m,n)\ge(m+k)\,n$ by induction on $n\ge2k+2$. For $n=2k+2$ we use~\eqref{eq:narrow} with $m$ in place of $n$:
+\[
+ (2k+1)\,B_k(m,2k+2)\ge(3k+2)\,m=(m+k)(2k+2)+k(m-2k-2)\ge(m+k)(2k+2) .
+\]
+Let $n>2k+2$, and suppose that a cover $S$ has $(2k+1)\,|S|<(m+k)\,n$. By Lemma~\ref{lem:fold} and the induction hypothesis
+\[
+ (2k+1)\,V_r\le(2k+1)\,|S|-(2k+1)\,B_k(m,n-1)<(m+k)\,n-(m+k)(n-1)=m+k\le2(2k+1)
+\]
+for every $r$. So $V_r\le1$ for all $r$, and Lemma~\ref{lem:thin} gives $(2k+1)\,|S|\ge(m+k)\,n$, a contradiction.
+
+\step{Equality in \textup{(a)}.} Let $n=q(2k+1)$ and let $m\ge2k+2$ be arbitrary. Take column $k+1$ and, in the rows $k+1+i(2k+1)$ with $0\le i<q$, the cells of the columns $k+2,\dots,m$. This set is connected and contains the edge cell $(1,k+1)$. Column $k+1$ covers the columns $1,\dots,2k+1$, and the $q$ long rows cover all other cells. So we have a $k$-deep layout with
+\begin{equation}\label{eq:comb}
+ n+q(m-k-1)=q(m+k)=\frac{(m+k)\,n}{2k+1}
+\end{equation}
+aisle cells. \FR{} with the side $n$ at the bottom needs the same number: step~(i) gives $n$ cells, step~(ii) gives $q$ aisles of $m-k-1$ cells and ends with $\ell_1=k$, and by~(iii) the algorithm stops.
+
+For wider floors we make the floor wider by one column at a time, and for each width we use a separate induction on the length.
+
+\begin{proposition}\label{prop:wide}
+Let $k\ge1$, $0\le j\le k$, $m=3k+2+j$ and $n\ge m$. Then $B_k(m,n)\ge2n+2j$.
+\end{proposition}
+
+\begin{proof}
+We use induction on $j$, and for fixed $j$ induction on $n$. For $j=0$ the inequality in~(a) says $(2k+1)\,B_k(m,n)\ge(4k+2)\,n$. Let $j\ge1$, and suppose that a cover $S$ of the floor with $n$ rows and $m$ columns has at most $2n+2j-1$ cells.
+
+If $n=m$, the floor with one row less has the sides $m-1=3k+2+(j-1)$ and $m$. So by the statement for $j-1$ we have $B_k(m,n-1)\ge2m+2(j-1)=2n+2j-2$. If $n>m$, then $B_k(m,n-1)\ge2(n-1)+2j$ by the statement for $n-1$. In both cases $V_r\le1$ for all $r$, by Lemma~\ref{lem:fold}. So Lemma~\ref{lem:thin} applies, with $m-2k-2=k+j$.
+
+If $n\le4k+2$, then $\ce{n/(2k+1)}=2$ and $\ce{(3k+2)n/(2k+1)}=n+\ce{n/2}+1$, see Proposition~\ref{prop:upper}. So
+\[
+ |S|\ge n+\ce{n/2}+1+2(k+j)=2n+2j+(2k+1-\fl{n/2})\ge2n+2j .
+\]
+If $n>4k+2$, then
+\[
+ (2k+1)\,|S|\ge(m+k)\,n=(4k+2)\,n+jn>(4k+2)\,n+j(4k+2)=(2k+1)(2n+2j) .
+\]
+Both contradict the assumption.
+\end{proof}
+
+\step{Part \textup{(b)}.} The layout with $2n+2k$ aisle cells is that of~\eqref{eq:comb} with $4k+2$ in place of $n$ and $n$ in place of $m$, so that $q=2$; it is also the one of \FR{} with the side $4k+2$ at the bottom. For the lower bound there are three cases. For $n\ge4k+2$ it is Proposition~\ref{prop:wide} with $j=k$. For $3k+2\le n<4k+2$ we use this proposition with the shorter side $n=3k+2+j$ and the longer side $4k+2$, and get $2(4k+2)+2(n-3k-2)=2n+2k$. For $2k+2\le n\le3k+2$ the inequality in~(a), with $n$ in place of $m$ and $4k+2$ in place of $n$, gives $(2k+1)\,B_k(n,4k+2)\ge(n+k)(4k+2)$.
+
+\step{Part \textup{(c)}.} Let $m\le n$. If $m\le3k+2$, then $(2k+1)\,B_k(m,n)\ge(m+k)\,n\ge mn+km$. If $m=3k+2+j$ with $0\le j\le k$, then by Proposition~\ref{prop:wide}
+\[
+ (2k+1)\,B_k(m,n)-mn-km\ge(2k+1)(2n+2j)-mn-km=(k-j)\,n+j(4k+2)-km ,
+\]
+and since $n\ge m$ this is at least $(k-j)\,m+j(4k+2)-km=j(4k+2-m)\ge0$. This completes the proof of Theorem~\ref{thm:wide}.\qed
+
+\begin{remark}[Why the proof stops here]\label{rem:stop}
+Suppose that Conjecture~\ref{con:general} fails on a floor with $n$ rows and $m<n$ columns, but not on the floor with $n-1$ rows and $m$ columns. Let $S$ be a smallest $k$-deep layout on the first floor. The map $\varphi$ in the proof of Lemma~\ref{lem:fold} takes cells on the edge to cells on the edge, so $\varphi(S)$ is a $k$-deep layout too, and it follows that $V_r<m/(2k+1)$ for all $r$. For $m\le4k+2$ this means $V_r\le1$, and Lemma~\ref{lem:thin} applies. One could hope that $(2k+1)\,|S|\ge(m+k)\,n$ holds for every cover with $V_r<m/(2k+1)$ for all $r$. This is false for every $k\ge2$. The following example is due to GPT-6.3 Astra. Let $q$ be an integer with $q>(k+1)(2k+1)/(k-1)$, let $m=4k+4$ and $n=2kq$, so that $n>m$. Take the columns $k+1$ and $3k+4$ completely, and between them all of row $k+1$. In the rows $k+1+2ki$ with $0<i<q$ add $k+1$ cells next to one of the two columns, on the side of the other one, and change between the two columns from each such row to the next. This set is connected. The two complete columns cover all columns except $2k+2$ and $2k+3$. Each added row of $k+1$ cells ends in one of these two columns; there it covers $k$ rows up and down, and in the other one $k-1$ rows. The rows with added cells are $2k$ apart, and the sides alternate, so in both columns the $2k-1$ rows between two of them are covered. Row $k+1$ covers the first $2k+1$ rows of both columns, and below the last added row there are only $k-1$ rows. So the set is a cover. It has $V_r=2<m/(2k+1)$ for all $r$ and $2n+(q+1)(k+1)$ cells, and
+\[
+ (m+k)\,n-(2k+1)\,|S|=(k-1)\,q-(k+1)(2k+1) ,
+\]
+which is positive by the choice of $q$. For $k=2$ and $q=16$ this is a cover of the $12\times64$ floor with $179$ cells, and $5\cdot179=895<896=14\cdot64$. The conjecture itself asks only for $5\,|S|\ge792$ here.
+\end{remark}
+
+\subsection{Computed values}\label{sec:values}
+The numbers in this subsection come from a computation. A dynamic program (Section~\ref{sec:checks}) gave $A_k(m,n)$ for all $m\le n$ with $m\ge2k+2$ in the ranges of Table~\ref{tab:lose}. These are $141$ floors, and on $47$ of them \FR{} is not optimal. The largest difference is $2$, on the $10\times14$ and the $10\times23$ floor for $k=4$. The program requires a cell of $S$ on the edge. This matters for the layouts, since a smallest connected set that covers the floor can avoid the edge. For $k=2$ this happens on the $6\times6$ floor. On the $141$ floors it does not change the minimum.
 
 \begin{table}[ht]
 \centering\small
@@ -669,35 +990,28 @@ $k$&$m$&range of $n$&values of $n$ for which \FR{} is not optimal\\\midrule
 \caption{Floors with $m\le n$ for which the exact minimum was computed. For the values of $n$ in the last column the difference between \FR{} (better orientation) and the minimum is $1$, or $2$ if $n$ is printed in bold; for all others it is $0$.}\label{tab:lose}
 \end{table}
 
-The computed values, among them those of the $21$ floors with $k=2,3,4$ for which Theorem~\ref{thm:layout} gives the exact value, agree with that theorem. For larger floors they suggest the following bound.
-
-\begin{conjecture}\label{con:general}
-$(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$ for all $m,n\ge2k+2$.
-\end{conjecture}
-
-It holds for the $141$ floors. If the shorter side is $2k+2$, it follows from Theorem~\ref{thm:layout}, because
-\[
- (2k+1)\bigl(\tfrac32H+1\bigr)-(2k+2)H-k(2k+2)=\bigl(k-\tfrac12\bigr)H+1-2k^2\ge k\qquad\text{for }H\ge2k+2 .
-\]
-For $k=1$ it follows from the formula of~\cite{GK}. Let both sides be at least $2k+2$, and let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all these floors. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
+The computed values agree with Theorems~\ref{thm:layout} and~\ref{thm:wide}. The cases of equality in these theorems account for $69$ of the $141$ floors.
 
 \section{How the results were checked}\label{sec:checks}
 
-\subsection{Lean}\label{sec:lean} The following statements have been proved in Lean~4~\cite{Lean} with the library Mathlib. In the statements about layouts the floor has $H$ rows and $2k+2$ columns, and a layout is called $k$-deep if every cell of the floor is at distance at most $k$ from the aisle. This is the condition of Lemma~\ref{lem:dist}.
+\subsection{Lean}\label{sec:lean} The following statements have been proved in Lean~4~\cite{Lean} with the library Mathlib. In the statements about layouts a layout is called $k$-deep if every cell of the floor is at distance at most $k$ from the aisle. This is the condition of Lemma~\ref{lem:dist}. We describe the results for $k\ge1$, as in the rest of the paper; some of the inequalities are proved in Lean also for $k=0$.
 \begin{itemize}
-\item \texttt{layout\_exists}: Proposition~\ref{prop:upper}, for all $k\ge1$ and $2k+2\le H\le4k+2$. There is a connected set of $H+\ce{H/2}+1$ cells on the floor that contains a cell on the edge, and every cell of the floor is at distance at most $k$ from the set.
-\item \texttt{lower\_bound}: Proposition~\ref{prop:lower}, for all $k\ge1$ and $H\ge2k+2$, in the form $2|S|\ge3H+2$.
-\item \texttt{layout\_lower\_bound}: every $k$-deep layout has at least $H+\ce{H/2}+1$ aisle cells, for all $k\ge1$ and $H\ge2k+2$. This is the first statement of Theorem~\ref{thm:layout}.
-\item \texttt{minimum}: for $k\ge1$ and $2k+2\le H\le4k+2$ the least number of aisle cells of a $k$-deep layout is $H+\ce{H/2}+1$. This is the second statement of Theorem~\ref{thm:layout}.
+\item \texttt{layout\_exists\_long}: Proposition~\ref{prop:upper}, for all $H\ge2k+2$.
+\item \texttt{lower\_bound\_long}: Proposition~\ref{prop:lower}, for all $H\ge2k+2$.
+\item \texttt{minimum\_long}: Theorem~\ref{thm:layout}. On the floor with $H\ge2k+2$ rows and $2k+2$ columns the least number of aisle cells of a $k$-deep layout is $\ce{(3k+2)H/(2k+1)}$. The form $H+\ce{H/2}+1$ for $H\le4k+2$ is stated separately (\texttt{minimum}).
 \item \texttt{six\_by\_eight}: for $k=2$ the largest number of items on the $6\times8$ floor is $35$.
-\item \texttt{far\_side} and \texttt{far\_side'}: the numbers of aisle cells of \FR{} in Theorem~\ref{thm:main}, for both orientations.
-\item \texttt{beaten}: for $k\ge2$ and $2k+4\le H\le4k$ there is a layout with fewer aisle cells than both results of \FR{}. The case $H=3k+2$ is also stated separately (\texttt{not\_optimal}).
+\item \texttt{far\_loss}: the two formulas in Theorem~\ref{thm:main}, for all $H\ge2k+2$ and both orientations. \texttt{far\_side} and \texttt{far\_side'} give the numbers of aisle cells for $H\le4k+2$.
+\item \texttt{beaten\_long}: for $3\le r\le2k-1$ there is a layout with fewer aisle cells than both results of \FR.
+\item \texttt{Cov.fold}: if two neighbouring rows are identified, the image of a cover is a cover with at least $V_r$ cells less. This implies Lemma~\ref{lem:fold}.\item \texttt{thin\_bound} and \texttt{thin\_bound'}: the two inequalities of Lemma~\ref{lem:thin}.
+\item \texttt{boundC}, \texttt{boundD} and \texttt{conjecture71}: the inequality in Theorem~\ref{thm:wide}(a), Proposition~\ref{prop:wide}, and Theorem~\ref{thm:wide}(c), for covers, so also without a cell on the edge.
+\item \texttt{minimumC} and \texttt{minimumE}: the exact minimum of $k$-deep layouts in Theorem~\ref{thm:wide}(a) if $n$ is a multiple of $2k+1$, and in Theorem~\ref{thm:wide}(b).
+\item \texttt{far\_comb}: \FR{} uses $q(m+k)$ aisle cells if the side at the bottom is $q(2k+1)$ with $q\ge1$ and the other side is $m\ge k+1$.
 \end{itemize}
-The proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading. The function gives only a number; that the algorithm produces a $k$-deep layout is not proved in Lean.
+The proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading. The function gives only a number; that the algorithm produces a $k$-deep layout (Lemma~\ref{lem:FRdeep}) is not proved in Lean.
 
-The Lean proof of the lower bound follows Section~\ref{sec:lower}, with the same two cases; some steps are arranged in a different way. No gap was found in the proof given there.
+The Lean proofs follow Sections~\ref{sec:lower} and~\ref{sec:open}; some steps are arranged in a different way. No gap was found in the proofs given there.
 
-Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items with the distance, the exchange of rows and columns, the statement in Corollary~\ref{cor:68} that no floor with fewer cells has the property named there, Remark~\ref{rem:parking}, Proposition~\ref{prop:k1} and Section~\ref{sec:open}. Some parts of Theorem~\ref{thm:main} and Corollary~\ref{cor:68} are not stated separately in Lean, but follow by short calculations from the statements above, together with the description of \FR{} in Section~\ref{sec:FR}: that \FR{} is optimal for $H\in\{2k+2,\,2k+3,\,4k+1,\,4k+2\}$, that the minimum for $H=3k+2$ is $5k+4-\fl{k/2}$ and the difference is largest there, and that \FR{} stores $34$ items on the $6\times8$ floor for $k=2$. For the answer to Gue's question for $k\ge2$ the lower bound is not needed.
+Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items with the distance, the exchange of rows and columns for layouts, the statement in Corollary~\ref{cor:68} that no floor with fewer cells has the property named there, Lemma~\ref{lem:FRdeep}, Remarks~\ref{rem:parking} and~\ref{rem:stop}, Proposition~\ref{prop:k1}, the conjecture for floors that are not covered by Theorem~\ref{thm:wide}(c), its consequence for \FR{} in Section~\ref{sec:conj}, and the computed values in Section~\ref{sec:values}. Some statements about \FR{} are not stated separately in Lean, but follow by short calculations from the statements above, together with the description of the algorithm in Section~\ref{sec:FR} and Lemma~\ref{lem:FRdeep}: for which $r$ it is optimal in Theorem~\ref{thm:main}, that the difference is at most $\fl{k/2}$, that it is optimal on the floors named at the end of Theorem~\ref{thm:wide}, and that it stores $34$ items on the $6\times8$ floor for $k=2$. For the answer to Gue's question for $k\ge2$ the lower bounds are not needed.
 
 \subsection{Programs} The proofs do not use the programs. They test the statements independently.
 \begin{itemize}
@@ -705,24 +1019,27 @@ Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items w
 \item \texttt{ex68.py} finds a layout with $13$ cells on the $6\times8$ floor for $k=2$ and shows in a different way, with the constraint solver CP-SAT~\cite{ORtools}, that $12$ are impossible (about one minute).
 \item \texttt{ineq.py} tests Lemma~\ref{lem:comp} on all components of at most $9$ cells in all half floors with $k\le5$ and $2k+2\le H\le12$ rows ($779\,408$ sets, less than a minute).
 \item \texttt{far.py} carries out \FR{} and checks the layout that it finds. With \texttt{table1.py} it reproduces the values in Gue's Table~1 for all $22$ floors with $m\ge4$ in both orientations, and for $k=1$ and $4\le m\le n\le120$ the better orientation agrees with the formula of~\cite{GK} (one minute).
-\item \texttt{family.py} checks the layouts of Proposition~\ref{prop:upper} and the numbers in Theorem~\ref{thm:main} for all $k\le40$ (one minute).
+\item \texttt{family.py} checks the layouts of Proposition~\ref{prop:upper} and the numbers of aisle cells of \FR{} for all $k\le40$ and $2k+2\le H\le4k+2$ (one minute).
+\item \texttt{larger.py} does the same for longer floors, for $k\le12$ and $2k+2\le H\le5(2k+1)$. It also checks the layouts~\eqref{eq:comb}, the example in Remark~\ref{rem:stop} for $k\le12$, and Theorem~\ref{thm:wide} against the exact values of \texttt{dp.cpp} (less than a minute).
 \item \texttt{dp.cpp} computes the exact minimum row by row. A state records, along the boundary between finished and unfinished cells, upper bounds for the distances to the aisle and whether they are already justified, which of the aisle cells there are connected, and whether the aisle has reached the edge. States that are too expensive are dropped by a rule that is explained in the file. All runs for Table~\ref{tab:lose} together take about a quarter of an hour. For $k=2$ and the floors $6\times6$ to $6\times10$, $7\times7$ and $7\times8$ the lower bounds were confirmed with \texttt{cover.cpp}. GPT-6.3 Astra wrote a separate program of this kind and reported the same values for all $141$ floors.
 \end{itemize}
 
 \section*{Acknowledgements}
-The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1} and the Lean proofs were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, which also acted as a critical reader.
+The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1}, the proofs in Section~\ref{sec:open} and the Lean proofs were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, except for the changed count at the end of Case~1, and so is the example in Remark~\ref{rem:stop}. GPT-6.3 Astra also acted as a critical reader, and found a second proof of the inequality in Theorem~\ref{thm:wide}(a), which is not given here.
 
 \section*{Use of AI tools}
 I initiated, directed and supervised this research project, establishing its scientific objectives, methodological framework and standards of mathematical verification. I approved the selection of the research problem, oversaw the development of the investigation, and determined the criteria for publication. I established a systematic verification protocol requiring formal proof in Lean where feasible, critical examination by a second AI system, and assessment of existing mathematical literature before advancing claims of novelty.
 
-The mathematical investigation was conducted through an AI-assisted research and formal verification framework under my direction. Claude (Anthropic) selected the problem, identified improved storage layouts, established their superiority over Gue's method, and generated the Lean formalisation, computational programs and manuscript drafts, including the initial draft of this disclosure. GPT-6.3 Astra (OpenAI) served as a critical mathematical referee and contributed the optimality proof for the class of floor dimensions considered, which was subsequently checked line by line using Claude.
+The mathematical investigation was conducted under my direction through a structured framework of AI-assisted mathematical discovery, critical review and formal verification. Claude (Anthropic) selected the problem from the research opportunities considered, identified improved storage layouts, established their superiority over Gue's method, developed the results for wider floors in Section 7, and produced the Lean formalisation, computational programs and manuscript drafts, including drafts of these disclosures. GPT-6.3 Astra (OpenAI) served as a critical mathematical referee and contributed the original lower-bound proof establishing optimality for floors with a side of $2k+2$, together with the counterexample presented in Remark 7.5. Claude subsequently developed the revised counting arguments extending the optimality result to floors of arbitrary admissible length. Astra's mathematical contributions were subjected to further examination using Claude as part of the verification methodology established for this project.
 
 I retain responsibility for the intellectual direction of the project, its methodological decisions, verification standards, presentation of the mathematical findings and the decision to make this research publicly available.
 
 \section*{What the author has checked}
-I have read the complete manuscript. With the assistance of Claude, I worked through Sections 2--5, including the mathematical model, the construction of improved layouts, the comparative analysis of Gue's method and the arguments establishing the lower bound.
+I have read the complete manuscript of version 1.2 and undertaken a detailed study of its mathematical framework, principal arguments and conclusions. With the assistance of Claude, I worked through Sections 2--5, examining the mathematical model, the construction of improved storage layouts, the comparative analysis of Gue's method and the arguments establishing the lower bound.
 
-In written question-and-answer sessions with Claude on 29 December 2026, I then argued Lemma 2.1 and each step of the lower bound in Section 5, including Lemma 5.2 and both cases, in my own answers. Claude set the questions, supplied definitions, intermediate statements and hints, and checked the answers. In the same way I explained the new layout and the two aisle counts on the $8\times12$ floor, and the main points of Sections 6 and 7. I also worked through the general counts in Sections 3 and 4 myself. I have not independently reproduced all cases in Section 6.
+For version 1.1, on 29 December 2026, I undertook structured AI-assisted question-and-answer exercises covering Lemma 2.1 and the successive stages of the lower-bound proof in Section 5, including Lemma 5.2 and both cases. Claude supplied the questions, definitions, intermediate statements and hints, and assessed the mathematical responses given by me. This process also covered the improved layout and comparative aisle counts for the $8\times12$ floor, the general counting arguments in Sections 3 and 4, and the principal results of Sections 6 and 7 as they then stood. I have not independently reproduced every case in Section 6.
+
+On 30 December 2026, I extended this review to the new mathematical results introduced in version 1.2 through a second structured AI-assisted question-and-answer session. This examination covered the constructions for longer floors, the validity of Fill-and-Rotate established in Lemma 4.2, the strengthened counting arguments in Section 5, the principal stages of the proofs for wider floors in Section 7, and the mathematical implications and limitations of Remark 7.5. Claude provided the proof outlines, formulated the questions and assessed my responses. Although I have not independently reconstructed the new proofs in full, I have examined their structure, underlying assumptions, principal conclusions and the distinction between formally verified results and arguments that remain outside the scope of the Lean formalisation.
 
 The Lean formalisation and computational programs were executed by the AI systems under my direction, rather than by me personally. For the parts not proved in Lean, listed in Section 8.1, I rely on the written proofs, computational checks and the critical review conducted by a second AI system. The case $k=1$ relies on the published preprint of Goto and Kobayashi, whose proof I have not independently verified.
 
@@ -736,6 +1053,8 @@ The Lean files, the programs and the source of this paper are at \url{https://gi
 \bibitem{Bogdanov} A.~I. Bogdanov, Use of Fill-and-Rotate algorithm for increasing the storage capacity, \emph{Journal Scientific and Applied Research} \textbf{8} (2015), no.~1, 21--25. \url{https://doi.org/10.46687/jsar.v8i1.174}.
 
 \bibitem{Vallibus} de Vallibus, A complete machine-checked Lean 4 formalization of the connected domination number of the $n\times n$ grid graph (OEIS A369692), preprint, 30 November 2026. \url{https://zenodo.org/records/24669022}. Not peer reviewed.
+
+\bibitem{FJ} G.~T. Fathima and G.~Jayalalitha, On the connected distance-$k$ domination numbers of standard graphs, \emph{Int. J. Comput. Inf. Syst. Ind. Manag. Appl.} \textbf{18} (2026), no.~9s, 1228--1238. \url{https://doi.org/10.70917/ijcisim-2026-3549}.
 
 \bibitem{Fujie} T.~Fujie, An exact algorithm for the maximum leaf spanning tree problem, \emph{Comput. Oper. Res.} \textbf{30} (2003), 1931--1944. \url{https://doi.org/10.1016/S0305-0548(02)00117-X}. Cited after \cite{Gue}.
 
@@ -751,9 +1070,13 @@ The Lean files, the programs and the source of this paper are at \url{https://gi
 
 \bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, pp.~625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
 
+\bibitem{LiT} P.~C. Li and M.~Toulouse, Maximum leaf spanning tree problem for grid graphs, \emph{J. Combin. Math. Combin. Comput.} \textbf{73} (2010), 181--193. \url{https://combinatorialpress.com/jcmcc-articles/volume-073/maximum-leaf-spanning-tree-problem-for-grid-graphs/}.
+
 \bibitem{ORtools} L.~Perron and F.~Didier, CP-SAT, part of Google OR-Tools. \url{https://developers.google.com/optimization/cp/cp_solver}.
 
 \bibitem{Redelmeier} D.~H. Redelmeier, Counting polyominoes: yet another attack, \emph{Discrete Math.} \textbf{36} (1981), 191--203. \url{https://doi.org/10.1016/0012-365X(81)90237-5}.
+
+\bibitem{SN} A.~Srinivasan and N.~S. Narayanaswamy, The connected domination number of grids, in \emph{Algorithms and Discrete Applied Mathematics (CALDAM 2021)}, Lecture Notes in Comput. Sci., Springer, 2021, pp.~247--258. \url{https://doi.org/10.1007/978-3-030-67899-9_19}. Read as \url{https://arxiv.org/abs/2011.11328}.
 
 \end{thebibliography}
 \end{document}

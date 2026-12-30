@@ -1,18 +1,28 @@
-Build record, 29 December 2026. Lean 4.38.0-rc2, Mathlib v4.38.0-rc2 as pinned in lake-manifest.json.
+Build record, 30 December 2026. Lean 4.38.0-rc2, Mathlib v4.38.0-rc2 as pinned in lake-manifest.json.
 The build was made in a copy of this folder with no build products of its own; Mathlib was taken from its build cache.
 
 $ lake build
-Gue.lean:245:0: 'Gue.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-Gue.lean:246:0: 'Gue.far_side' depends on axioms: [propext, Classical.choice, Quot.sound]
-Gue.lean:247:0: 'Gue.far_side'' depends on axioms: [propext, Classical.choice, Quot.sound]
-Gue.lean:248:0: 'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
-Gue.lean:249:0: 'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-Gue.lean:250:0: (14, 14, 39, 12, 12)
-LB/Main.lean:194:0: 'LB.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-LB/Main.lean:195:0: 'LB.layout_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-LB/Main.lean:196:0: 'LB.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-LB/Main.lean:197:0: 'LB.six_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-(Style warnings are left out; there were no errors.)
+Gue.lean:246:0: 'Gue.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:247:0: 'Gue.far_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:248:0: 'Gue.far_side'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:249:0: 'Gue.beaten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gue.lean:250:0: 'Gue.not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:195:0: 'LB.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:196:0: 'LB.layout_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:197:0: 'LB.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LB/Main.lean:198:0: 'LB.six_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Main.lean:140:0: 'LB.lower_bound_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Main.lean:141:0: 'LB.layout_exists_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Main.lean:142:0: 'LB.minimum_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Thin.lean:378:0: 'LB.boundC' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Thin.lean:379:0: 'LB.boundD' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Thin.lean:380:0: 'LB.conjecture71' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Comb.lean:123:0: 'LB.minimumC' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Comb.lean:124:0: 'LB.minimumE' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Far.lean:156:0: 'LB.far_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Far.lean:157:0: 'LB.beaten_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+AL/Far.lean:158:0: 'LB.far_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+(Style warnings and one #eval line are left out; there were no errors.)
 
 $ sh check-axioms.sh
 'Gue.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,6 +34,17 @@ $ sh check-axioms.sh
 'LB.layout_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LB.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LB.six_by_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.lower_bound_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.layout_exists_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.minimum_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.boundC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.boundD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.conjecture71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.minimumC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.minimumE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.far_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.beaten_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LB.far_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK: standard axioms only
 
 Second check: the proof terms with everything they depend on are exported and checked again from the start.
@@ -32,4 +53,7 @@ $ lake env leanchecker --from-export export1.txt
 Lean default kernel accepts the solution
 $ lake env leanexport LB.Main -- LB.lower_bound LB.layout_lower_bound LB.minimum LB.six_by_eight > export2.txt
 $ lake env leanchecker --from-export export2.txt
+Lean default kernel accepts the solution
+$ lake env leanexport AL.Far -- LB.lower_bound_long LB.layout_exists_long LB.minimum_long LB.boundC LB.boundD LB.conjecture71 LB.minimumC LB.minimumE LB.far_loss LB.beaten_long LB.far_comb > export3.txt
+$ lake env leanchecker --from-export export3.txt
 Lean default kernel accepts the solution

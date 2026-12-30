@@ -4,7 +4,8 @@ import Mathlib
 Cells are pairs (r, c) with 1 ≤ r ≤ H, 1 ≤ c ≤ W.
 Main statements: `layout_exists` (the new layouts), `far_side` and `far_side'` (aisle cells of
 Fill-and-Rotate, both orientations), `beaten` and `not_optimal` (the comparison).
-The lower bound (Section 5 of the paper) is in the folder `LB`, see `LB/Main.lean`. -/
+The lower bound (Section 5 of the paper) is in the folders `LB` and `AL`; longer and wider floors
+(Section 7) are in `AL`. -/
 
 namespace Gue
 
@@ -217,7 +218,7 @@ theorem layout_better (k H h : ℕ) (hk : 1 ≤ k) (h1 : k + 1 ≤ h) (h2 : h �
         · exact ⟨(h - k, h + 1), mem_bar rfl (by omega) (by omega), by simp only [dist]; omega⟩
         · exact ⟨(h - k, c), mem_bar rfl (by omega) (by omega), by simp only [dist]; omega⟩
 
-/-- Proposition 3.1 of the paper. -/
+/-- Proposition 3.1 of the paper for `H ≤ 4k+2`; longer floors: `layout_exists_long`. -/
 theorem layout_exists (k H : ℕ) (hk : 1 ≤ k) (h1 : 2 * k + 2 ≤ H) (h2 : H ≤ 4 * k + 2) :
     ∃ S, Layout k H (2 * k + 2) S ∧ S.card = H + (H + 1) / 2 + 1 :=
   ⟨better k H ((H + 1) / 2), layout_better k H _ hk (by omega) (by omega) (by omega) (by omega),

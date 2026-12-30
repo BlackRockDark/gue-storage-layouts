@@ -2,6 +2,20 @@
 
 Corrections and additions get a new version. Earlier versions stay available under their tags.
 
+## v1.2, 30 December 2026
+The results now cover floors of any length and somewhat wider floors.
+- Theorem 1.1: the exact minimum ⌈(3k + 2)H / (2k + 1)⌉ on floors with sides 2k + 2 and H for all H ≥ 2k + 2. Before, only H ≤ 4k + 2.
+  Proposition 3.1 has layouts for all these floors. In Section 5 the proof of the lower bound is the same except for the last count in Case 1, which is new, and the last line of Case 2.
+- Theorem 1.2: how many more aisle cells Fill-and-Rotate uses, for all H ≥ 2k + 2, with a new last part of the proof in Section 4. Before, only H ≤ 4k + 2.
+- Theorem 1.5 and Section 7 are new: a lower bound for floors with a shorter side up to 4k + 2, which is the conjectured one there (Conjecture 7.1); the exact minimum 2n + 2k on floors with a side 4k + 2,
+  where Fill-and-Rotate is optimal; and an example (Remark 7.5) that shows why the proof stops there.
+- Lemma 4.2 is new: Fill-and-Rotate gives a k-deep layout. The directions of filling and rotating are now stated, and Remark 4.1 names both places where Appendix A of Gue's manuscript differs from its Section 2.1.
+- Figure 2 is new. Section 7 of version 1.1, on what is not known, is now part of the new Section 7.
+- Related work: Li and Toulouse 2010, Srinivasan and Narayanaswamy 2021 (both for k = 1) and Fathima and Jayalalitha 2026 are cited. Versions 1 and 1.1 left them out.
+- New Lean files `lean/AL.lean` and `lean/AL/` for all of this. The proofs in `lean/Gue.lean` and `lean/LB/` are unchanged; some comments are new.
+- New program `checks/larger.py`.
+- "Use of AI tools" and "What the author has checked" are new texts, except for the paragraphs that did not need a change.
+
 ## v1.1, 29 December 2026
 The lower bound (Section 5) is now also proved in Lean 4, and with it the exact minimum in Theorem 1.1 and the maximum of 35 items on the 6 × 8 floor for k = 2.
 - New Lean files `lean/LB.lean` and `lean/LB/`. The build files, the axiom check, the build record and GitHub's own check now cover them.

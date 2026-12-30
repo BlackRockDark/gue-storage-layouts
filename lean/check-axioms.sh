@@ -1,6 +1,6 @@
 #!/bin/sh
-# Prints the axioms of the main theorems. Fails unless each of the nine theorems (five in Gue.lean,
-# four in LB/Main.lean) depends on no axioms except propext, Classical.choice and Quot.sound.
+# Prints the axioms of the main theorems. Fails unless each of the twenty theorems (five in Gue.lean,
+# four in LB/Main.lean, eleven in AL/) depends on no axioms except propext, Classical.choice and Quot.sound.
 # Run after `lake build`.
 cd "$(dirname "$0")" || exit 1
 check() { # file, number of theorems
@@ -13,4 +13,8 @@ check() { # file, number of theorems
 }
 check Gue.lean 5
 check LB/Main.lean 4
+check AL/Main.lean 3
+check AL/Thin.lean 3
+check AL/Comb.lean 2
+check AL/Far.lean 3
 echo "OK: standard axioms only"

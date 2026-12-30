@@ -1,6 +1,6 @@
 name: Lean proofs
 
-# Builds the Lean proofs (Gue and LB) from the pinned versions and fails if a main theorem
+# Builds the Lean proofs (Gue, LB and AL) from the pinned versions and fails if a main theorem
 # depends on anything but Lean's three standard axioms.
 on:
   push:

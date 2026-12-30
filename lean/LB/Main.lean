@@ -145,7 +145,8 @@ theorem case2 {k H : ℕ} {S : Finset Cell} (h : Net k H S) (hH : 2 * k + 2 ≤ 
       omega
   omega
 
-/-- **Proposition 5.1.** A connected set of cells on the floor with `H ≥ 2k+2` rows and `2k+2`
+/-- The lower bound in the form of versions 1 and 1.1 of the paper; `lower_bound_long` in
+`AL/Main.lean` is the sharper form of version 1.2. A connected set of cells on the floor with `H ≥ 2k+2` rows and `2k+2`
 columns that covers all cells on the edge of the floor has at least `3H/2 + 1` cells. -/
 theorem lower_bound {k H : ℕ} (hH : 2 * k + 2 ≤ H) {S : Finset Cell} (h : Net k H S) :
     3 * H + 2 ≤ 2 * S.card := by
@@ -158,13 +159,13 @@ theorem lower_bound {k H : ℕ} (hH : 2 * k + 2 ≤ H) {S : Finset Cell} (h : Ne
 theorem Net.of_layout {k H : ℕ} {S : Finset Cell} (h : Layout k H (2 * k + 2) S) : Net k H S :=
   ⟨h.sub, h.conn, fun p hp _ => h.cover p hp⟩
 
-/-- First half of Theorem 1.1. -/
+/-- The same bound for layouts, rounded up. -/
 theorem layout_lower_bound {k H : ℕ} (hH : 2 * k + 2 ≤ H) {S : Finset Cell}
     (h : Layout k H (2 * k + 2) S) : H + (H + 1) / 2 + 1 ≤ S.card := by
   have := lower_bound hH (Net.of_layout h)
   omega
 
-/-- **Theorem 1.1.** For `k ≥ 1` and `2k+2 ≤ H ≤ 4k+2` the least number of aisle cells of a
+/-- Theorem 1.1 for `H ≤ 4k+2`. For `k ≥ 1` and `2k+2 ≤ H ≤ 4k+2` the least number of aisle cells of a
 `k`-deep layout on the floor with `H` rows and `2k+2` columns is `H + ⌈H/2⌉ + 1`. -/
 theorem minimum {k H : ℕ} (hk : 1 ≤ k) (h1 : 2 * k + 2 ≤ H) (h2 : H ≤ 4 * k + 2) :
     IsLeast {n | ∃ S, Layout k H (2 * k + 2) S ∧ S.card = n} (H + (H + 1) / 2 + 1) := by
