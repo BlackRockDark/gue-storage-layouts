@@ -2,6 +2,14 @@
 
 Corrections and additions get a new version. Earlier versions stay available under their tags.
 
+## v1.3, 31 December 2026
+The conjectured lower bound (Conjecture 7.1) is now proved for wider floors.
+- Theorem 1.6 is new: for k ≥ 2 the bound (mn + k·min(m, n)) / (2k + 1) holds if both sides are at least 2k + 2 and the shorter side is at most 4k + 2 + ⌊k/2⌋. Before, only up to 4k + 2.
+  The proof is in the new Appendix A, with Figure 3. The numbers of all earlier sections, theorems and remarks are unchanged.
+- New Lean files `lean/WF.lean` and `lean/WF/` for this theorem. The files in `lean/Gue.lean`, `lean/LB/` and `lean/AL/` are unchanged.
+- New programs `wide_covers.cpp`, `wide_two_arches.py`, `wide_two_strands.py`, `wide_arith.cpp`, and their input `wide-covers.txt.gz`.
+- Abstract, Sections 1.2, 1.3, 1.4, 7.1, 7.4, 8 and acknowledgements say what is new and what is still open. Remark 7.5 has two more explaining sentences. No earlier theorem or proof is changed.
+
 ## v1.2, 30 December 2026
 The results now cover floors of any length and somewhat wider floors.
 - Theorem 1.1: the exact minimum ⌈(3k + 2)H / (2k + 1)⌉ on floors with sides 2k + 2 and H for all H ≥ 2k + 2. Before, only H ≤ 4k + 2.

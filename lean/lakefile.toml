@@ -1,6 +1,6 @@
 name = "gue"
 version = "0.1.0"
-defaultTargets = ["Gue", "LB", "AL"]
+defaultTargets = ["Gue", "LB", "AL", "WF"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -21,3 +21,6 @@ name = "LB"
 
 [[lean_lib]]
 name = "AL"
+
+[[lean_lib]]
+name = "WF"

@@ -6,7 +6,7 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage[margin=1.1in]{geometry}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{microtype}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -26,14 +26,14 @@
 \title[Storage layouts that beat Fill-and-Rotate]{Storage layouts that beat Fill-and-Rotate}
 \author{Piyush Kumar}
 \address{Independent}
-\dedicatory{Preprint, version 1.2, 30 December 2026. Not peer reviewed.}
+\dedicatory{Preprint, version 1.3, 31 December 2026. Not peer reviewed.}
 \subjclass[2020]{90B05 (primary); 05C69, 90B80, 68V20 (secondary)}
 \keywords{high density storage, storage layout, connected distance domination, grid graph, formal proof}
 
 \begin{document}
 
 \begin{abstract}
-A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that for every $k\ge2$ there are floors on which the algorithm, as it is described in Gue's manuscript of 2005, is not optimal. On floors with sides $2k+2$ and $H\ge2k+2$ the least number of aisle cells is $\lceil(3k+2)H/(2k+1)\rceil$. For $k\ge2$ \FR{} needs more, in both orientations, unless $H$ is congruent to $0$, $1$, $2$ or $2k$ modulo $2k+1$, and it gives away up to $\lfloor k/2\rfloor$ storage places. Among floors with both sides at least $2k+2$, $k\ge2$, the smallest one on which it is not optimal has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. On floors with sides $4k+2$ and $n\ge2k+2$, in contrast, \FR{} with the side $4k+2$ at the bottom is always optimal, with $2n+2k$ aisle cells. We conjecture that on an $m\times n$ floor with $m,n\ge2k+2$ at least $(mn+k\min(m,n))/(2k+1)$ aisle cells are needed, and prove this if the shorter side is at most $4k+2$. For $k=1$ and both sides at least $4$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi, which is available as a preprint. The two exact minima, the formulas for the excess of \FR{} on floors with a side $2k+2$, and the lower bounds have also been verified in Lean~4. There the algorithm is represented by a function that counts its aisle cells, and the condition on the moved items is replaced by a condition on distances; that the two conditions are equivalent is proved by hand. For general floors and $k\ge2$ the maximum remains open.
+A rectangular floor is divided into square cells. Some cells are aisle, and every other cell holds one item. The aisle is connected and reaches the edge of the floor, and every item can be fetched by moving at most $k-1$ other items. How many items fit? In 2006 K.~R.~Gue gave a simple algorithm for this problem, called \FR, and left open whether it is optimal. We show that for every $k\ge2$ there are floors on which the algorithm, as it is described in Gue's manuscript of 2005, is not optimal. On floors with sides $2k+2$ and $H\ge2k+2$ the least number of aisle cells is $\lceil(3k+2)H/(2k+1)\rceil$. For $k\ge2$ \FR{} needs more, in both orientations, unless $H$ is congruent to $0$, $1$, $2$ or $2k$ modulo $2k+1$, and it gives away up to $\lfloor k/2\rfloor$ storage places. Among floors with both sides at least $2k+2$, $k\ge2$, the smallest one on which it is not optimal has $6\times8$ cells, for $k=2$: the maximum is $35$ items, and \FR{} stores $34$. On floors with sides $4k+2$ and $n\ge2k+2$, in contrast, \FR{} with the side $4k+2$ at the bottom is always optimal, with $2n+2k$ aisle cells. We conjecture that on an $m\times n$ floor with $m,n\ge2k+2$ at least $(mn+k\min(m,n))/(2k+1)$ aisle cells are needed, and prove this if the shorter side is at most $4k+2+\lfloor k/2\rfloor$. For $k=1$ and both sides at least $4$ the better of the two orientations is always optimal, if one accepts a formula of Goto and Kobayashi, which is available as a preprint. The two exact minima, the formulas for the excess of \FR{} on floors with a side $2k+2$, and the lower bounds have also been verified in Lean~4. There the algorithm is represented by a function that counts its aisle cells, and the condition on the moved items is replaced by a condition on distances; that the two conditions are equivalent is proved by hand. For general floors and $k\ge2$ the maximum remains open.
 \end{abstract}
 
 \maketitle
@@ -92,7 +92,15 @@ Let $k\ge1$ and $m,n\ge2k+2$.
 If $n$ in \textup{(a)} is a multiple of $2k+1$, then \FR{} with the side $n$ at the bottom is optimal. On the floors in \textup{(b)} \FR{} with the side $4k+2$ at the bottom is optimal.
 \end{theorem}
 
-The inequality in (c) is conjectured for all $m,n\ge2k+2$ (Conjecture~\ref{con:general}). Part (b) fits an observation of Gue: long and narrow floors whose shorter side is $2(2k+1)$ or $3(2k+1)$ tend to give particularly dense layouts \cite[Section 2.1]{Gue}.
+The inequality in (c) is conjectured for all $m,n\ge2k+2$ (Conjecture~\ref{con:general}). For $k\ge2$ we can prove it also for somewhat wider floors, with a longer proof.
+
+\begin{theorem}\label{thm:wider}
+Let $k\ge2$ and $m,n\ge2k+2$, and let $\min(m,n)\le4k+2+\fl{k/2}$. Then $(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$.
+\end{theorem}
+
+The proof is in Appendix~\ref{sec:wider}. If the shorter side is larger than $4k+2$, we do not know a layout that reaches the bound of the theorem, rounded up to an integer. So the theorem gives us no further exact minimum and no further floors on which \FR{} is optimal.
+
+Part (b) of Theorem~\ref{thm:wide} fits an observation of Gue: long and narrow floors whose shorter side is $2(2k+1)$ or $3(2k+1)$ tend to give particularly dense layouts \cite[Section 2.1]{Gue}.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[x=0.31cm,y=0.31cm]
@@ -586,10 +594,10 @@ For $k=1$ the problem is that of a smallest connected dominating set, or, for $m
 
 Bogdanov~\cite{Bogdanov} describes \FR{} and its use, with an example. Geft, Bekris and Yu~\cite{Geft} use Gue's bound $2k/(2k+1)$ for floors that are open along a whole side. Guo and Yu~\cite{GuoYu} study a related form of the case $k=1$ on general graphs.
 
-On 29 and 30 December 2026 we searched the web, arXiv, OpenAlex, GitHub, Zenodo and Hexagon, and looked through the titles of the papers that OpenAlex lists as citing~\cite{Gue}. For $k\ge2$ we found, apart from versions~1 and~1.1 of this paper, no earlier answer to Gue's question and no earlier formula for the floors of Theorems~\ref{thm:layout} and~\ref{thm:wide}. This is a report on a search and not a claim that nothing exists.
+On 29, 30 and 31 December 2026 we searched the web, arXiv, OpenAlex, GitHub, Zenodo and Hexagon, and looked through the titles of the papers that OpenAlex lists as citing~\cite{Gue}. For $k\ge2$ we found, apart from versions~1, 1.1 and~1.2 of this paper, no earlier answer to Gue's question, no earlier formula for the floors of Theorems~\ref{thm:layout} and~\ref{thm:wide}, and no earlier proof of the inequality in Theorem~\ref{thm:wider}. This is a report on a search and not a claim that nothing exists.
 
 \subsection{The version of the algorithm}\label{sec:version}
-We could not read the journal version of~\cite{Gue}, and we found no free copy of it. Everything said here about \FR{} is taken from the author's manuscript of 14 March 2005, which is on Gue's web page: the description in six steps in its Section 2.1 and the formal statement in its Appendix~A. The two differ slightly in their stopping rules and at the end, see Remark~\ref{rem:gap}; for the floors with $H=3k+2$ and for those in the last two sentences of Theorem~\ref{thm:wide} they give the same number of aisle cells. If the algorithm was changed before it was printed, our statements about \FR{} have to be compared with the printed text again. Theorem~\ref{thm:layout} and the parts (a), (b) and (c) of Theorem~\ref{thm:wide} do not depend on this.
+We could not read the journal version of~\cite{Gue}, and we found no free copy of it. Everything said here about \FR{} is taken from the author's manuscript of 14 March 2005, which is on Gue's web page: the description in six steps in its Section 2.1 and the formal statement in its Appendix~A. The two differ slightly in their stopping rules and at the end, see Remark~\ref{rem:gap}; for the floors with $H=3k+2$ and for those in the last two sentences of Theorem~\ref{thm:wide} they give the same number of aisle cells. If the algorithm was changed before it was printed, our statements about \FR{} have to be compared with the printed text again. Theorem~\ref{thm:layout}, the parts (a), (b) and (c) of Theorem~\ref{thm:wide} and Theorem~\ref{thm:wider} do not depend on this.
 
 \section{The model}\label{sec:model}
 
@@ -706,7 +714,7 @@ For $k=2$ and $H=8$ the minimum is $8+4+1=13$ aisle cells by Theorem~\ref{thm:la
 
 \section{The lower bound}\label{sec:lower}
 
-In this section we prove the lower bound in Theorem~\ref{thm:layout}. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper. Versions~1 and~1.1 used it to show $|S|\ge\frac32H+1$, which gives the exact minimum for $H\le4k+2$. For this version the count at the end of Case~1 was changed with Claude, and now the bound gives the exact minimum for all $H$. It has also been proved in Lean~4, see Section~\ref{sec:lean}.
+In this section we prove the lower bound in Theorem~\ref{thm:layout}. The proof is due to GPT-6.3 Astra, which found it when it was asked to referee an earlier version of this paper. That version had only a conjecture here. The proof was then checked line by line with Claude and written out again for this paper. Versions~1 and~1.1 used it to show $|S|\ge\frac32H+1$, which gives the exact minimum for $H\le4k+2$. For version~1.2 the count at the end of Case~1 was changed with Claude, and since then the bound gives the exact minimum for all $H$. It has also been proved in Lean~4, see Section~\ref{sec:lean}.
 
 \begin{proposition}\label{prop:lower}
 Let $k\ge1$ and $H\ge2k+2$, and let $S$ be a connected set of cells on the floor with $H$ rows and $2k+2$ columns that covers all cells on the edge of the floor. Then $(2k+1)\,|S|\ge(3k+2)H$.
@@ -874,7 +882,7 @@ If one of the sides is a multiple of $3$, we put it at the bottom, and if both a
 $(2k+1)\,A_k(m,n)\ge mn+k\min(m,n)$ for all $m,n\ge2k+2$.
 \end{conjecture}
 
-In this section we prove Theorem~\ref{thm:wide}, which contains the conjecture for all floors whose shorter side is at most $4k+2$. For $k=1$ and $m,n\ge4$ the conjecture follows from the formula of~\cite{GK}. It also holds for the $141$ floors of Table~\ref{tab:lose}. Otherwise it is open.
+In this section we prove Theorem~\ref{thm:wide}, which contains the conjecture for all floors whose shorter side is at most $4k+2$. In Appendix~\ref{sec:wider} we prove it for $k\ge2$ and shorter sides up to $4k+2+\fl{k/2}$ (Theorem~\ref{thm:wider}). For $k=1$ and $m,n\ge4$ the conjecture follows from the formula of~\cite{GK}. It also holds for the $141$ floors of Table~\ref{tab:lose}. Otherwise it is open, so for $k\ge2$ and shorter sides from $4k+3+\fl{k/2}$ on.
 
 Let both sides be at least $2k+2$, and let the shorter side $n$ be a multiple of $2k+1$ and at the bottom. Then step (ii) of \FR{} ends with $\ell_1=k$, and there are $n+\frac n{2k+1}(m-k-1)=(mn+kn)/(2k+1)$ aisle cells. So the conjecture would imply that \FR{} is optimal on all these floors. Gue remarks that such side lengths are favourable~\cite[Section 2.1]{Gue}.
 
@@ -959,11 +967,11 @@ Both contradict the assumption.
 and since $n\ge m$ this is at least $(k-j)\,m+j(4k+2)-km=j(4k+2-m)\ge0$. This completes the proof of Theorem~\ref{thm:wide}.\qed
 
 \begin{remark}[Why the proof stops here]\label{rem:stop}
-Suppose that Conjecture~\ref{con:general} fails on a floor with $n$ rows and $m<n$ columns, but not on the floor with $n-1$ rows and $m$ columns. Let $S$ be a smallest $k$-deep layout on the first floor. The map $\varphi$ in the proof of Lemma~\ref{lem:fold} takes cells on the edge to cells on the edge, so $\varphi(S)$ is a $k$-deep layout too, and it follows that $V_r<m/(2k+1)$ for all $r$. For $m\le4k+2$ this means $V_r\le1$, and Lemma~\ref{lem:thin} applies. One could hope that $(2k+1)\,|S|\ge(m+k)\,n$ holds for every cover with $V_r<m/(2k+1)$ for all $r$. This is false for every $k\ge2$. The following example is due to GPT-6.3 Astra. Let $q$ be an integer with $q>(k+1)(2k+1)/(k-1)$, let $m=4k+4$ and $n=2kq$, so that $n>m$. Take the columns $k+1$ and $3k+4$ completely, and between them all of row $k+1$. In the rows $k+1+2ki$ with $0<i<q$ add $k+1$ cells next to one of the two columns, on the side of the other one, and change between the two columns from each such row to the next. This set is connected. The two complete columns cover all columns except $2k+2$ and $2k+3$. Each added row of $k+1$ cells ends in one of these two columns; there it covers $k$ rows up and down, and in the other one $k-1$ rows. The rows with added cells are $2k$ apart, and the sides alternate, so in both columns the $2k-1$ rows between two of them are covered. Row $k+1$ covers the first $2k+1$ rows of both columns, and below the last added row there are only $k-1$ rows. So the set is a cover. It has $V_r=2<m/(2k+1)$ for all $r$ and $2n+(q+1)(k+1)$ cells, and
+The proof just given does not go beyond a shorter side of $4k+2$, for the following reason. Suppose that Conjecture~\ref{con:general} fails on a floor with $n$ rows and $m<n$ columns, but not on the floor with $n-1$ rows and $m$ columns. Let $S$ be a smallest $k$-deep layout on the first floor. The map $\varphi$ in the proof of Lemma~\ref{lem:fold} takes cells on the edge to cells on the edge, so $\varphi(S)$ is a $k$-deep layout too, and it follows that $V_r<m/(2k+1)$ for all $r$. For $m\le4k+2$ this means $V_r\le1$, and Lemma~\ref{lem:thin} applies. One could hope that $(2k+1)\,|S|\ge(m+k)\,n$ holds for every cover with $V_r<m/(2k+1)$ for all $r$. This is false for every $k\ge2$. The following example is due to GPT-6.3 Astra. Let $q$ be an integer with $q>(k+1)(2k+1)/(k-1)$, let $m=4k+4$ and $n=2kq$, so that $n>m$. Take the columns $k+1$ and $3k+4$ completely, and between them all of row $k+1$. In the rows $k+1+2ki$ with $0<i<q$ add $k+1$ cells next to one of the two columns, on the side of the other one, and change between the two columns from each such row to the next. This set is connected. The two complete columns cover all columns except $2k+2$ and $2k+3$. Each added row of $k+1$ cells ends in one of these two columns; there it covers $k$ rows up and down, and in the other one $k-1$ rows. The rows with added cells are $2k$ apart, and the sides alternate, so in both columns the $2k-1$ rows between two of them are covered. Row $k+1$ covers the first $2k+1$ rows of both columns, and below the last added row there are only $k-1$ rows. So the set is a cover. It has $V_r=2<m/(2k+1)$ for all $r$ and $2n+(q+1)(k+1)$ cells, and
 \[
  (m+k)\,n-(2k+1)\,|S|=(k-1)\,q-(k+1)(2k+1) ,
 \]
-which is positive by the choice of $q$. For $k=2$ and $q=16$ this is a cover of the $12\times64$ floor with $179$ cells, and $5\cdot179=895<896=14\cdot64$. The conjecture itself asks only for $5\,|S|\ge792$ here.
+which is positive by the choice of $q$. For $k=2$ and $q=16$ this is a cover of the $12\times64$ floor with $179$ cells, and $5\cdot179=895<896=14\cdot64$. The conjecture itself asks only for $5\,|S|\ge792$ here. This floor is outside the range of Theorem~\ref{thm:wider}. For the floors of that theorem, covers with up to two crossings between neighbouring rows are treated in a different way in Appendix~\ref{sec:wider}.
 \end{remark}
 
 \subsection{Computed values}\label{sec:values}
@@ -990,7 +998,7 @@ $k$&$m$&range of $n$&values of $n$ for which \FR{} is not optimal\\\midrule
 \caption{Floors with $m\le n$ for which the exact minimum was computed. For the values of $n$ in the last column the difference between \FR{} (better orientation) and the minimum is $1$, or $2$ if $n$ is printed in bold; for all others it is $0$.}\label{tab:lose}
 \end{table}
 
-The computed values agree with Theorems~\ref{thm:layout} and~\ref{thm:wide}. The cases of equality in these theorems account for $69$ of the $141$ floors.
+The computed values agree with Theorems~\ref{thm:layout}, \ref{thm:wide} and~\ref{thm:wider}. The cases of equality in the first two account for $69$ of the $141$ floors. The $11\times n$ floors for $k=2$ and $11\le n\le26$ are the only ones in the table that need Theorem~\ref{thm:wider}. On them the minimum is larger than the bound of this theorem, rounded up, by at least $1$ (for $n=15$) and at most $8$ (for $n=26$).
 
 \section{How the results were checked}\label{sec:checks}
 
@@ -1002,16 +1010,18 @@ The computed values agree with Theorems~\ref{thm:layout} and~\ref{thm:wide}. The
 \item \texttt{six\_by\_eight}: for $k=2$ the largest number of items on the $6\times8$ floor is $35$.
 \item \texttt{far\_loss}: the two formulas in Theorem~\ref{thm:main}, for all $H\ge2k+2$ and both orientations. \texttt{far\_side} and \texttt{far\_side'} give the numbers of aisle cells for $H\le4k+2$.
 \item \texttt{beaten\_long}: for $3\le r\le2k-1$ there is a layout with fewer aisle cells than both results of \FR.
-\item \texttt{Cov.fold}: if two neighbouring rows are identified, the image of a cover is a cover with at least $V_r$ cells less. This implies Lemma~\ref{lem:fold}.\item \texttt{thin\_bound} and \texttt{thin\_bound'}: the two inequalities of Lemma~\ref{lem:thin}.
+\item \texttt{Cov.fold}: if two neighbouring rows are identified, the image of a cover is a cover with at least $V_r$ cells less. This implies Lemma~\ref{lem:fold}.
+\item \texttt{thin\_bound} and \texttt{thin\_bound'}: the two inequalities of Lemma~\ref{lem:thin}.
 \item \texttt{boundC}, \texttt{boundD} and \texttt{conjecture71}: the inequality in Theorem~\ref{thm:wide}(a), Proposition~\ref{prop:wide}, and Theorem~\ref{thm:wide}(c), for covers, so also without a cell on the edge.
+\item \texttt{layout\_wider}: Theorem~\ref{thm:wider}, for $k$-deep layouts and in both orientations. The same inequality for covers, that is,~\eqref{eq:Acover}, is \texttt{conjecture\_wider}.
 \item \texttt{minimumC} and \texttt{minimumE}: the exact minimum of $k$-deep layouts in Theorem~\ref{thm:wide}(a) if $n$ is a multiple of $2k+1$, and in Theorem~\ref{thm:wide}(b).
 \item \texttt{far\_comb}: \FR{} uses $q(m+k)$ aisle cells if the side at the bottom is $q(2k+1)$ with $q\ge1$ and the other side is $m\ge k+1$.
 \end{itemize}
 The proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean \FR{} is represented by a function that counts its aisle cells, following the steps (i) to (v) of Section~\ref{sec:FR}. That this function agrees with Gue's text has to be checked by reading. The function gives only a number; that the algorithm produces a $k$-deep layout (Lemma~\ref{lem:FRdeep}) is not proved in Lean.
 
-The Lean proofs follow Sections~\ref{sec:lower} and~\ref{sec:open}; some steps are arranged in a different way. No gap was found in the proofs given there.
+The Lean proofs follow Sections~\ref{sec:lower} and~\ref{sec:open} and Appendix~\ref{sec:wider}; some steps are arranged in a different way. For the appendix this is so in more places: the Lean proof works with sets of edges that join two cells instead of paths, and it proves~\eqref{F11} and~\eqref{F13} by counting the edges cut by cut. So Lean confirms the theorems, but not the text of the proofs line by line.
 
-Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items with the distance, the exchange of rows and columns for layouts, the statement in Corollary~\ref{cor:68} that no floor with fewer cells has the property named there, Lemma~\ref{lem:FRdeep}, Remarks~\ref{rem:parking} and~\ref{rem:stop}, Proposition~\ref{prop:k1}, the conjecture for floors that are not covered by Theorem~\ref{thm:wide}(c), its consequence for \FR{} in Section~\ref{sec:conj}, and the computed values in Section~\ref{sec:values}. Some statements about \FR{} are not stated separately in Lean, but follow by short calculations from the statements above, together with the description of the algorithm in Section~\ref{sec:FR} and Lemma~\ref{lem:FRdeep}: for which $r$ it is optimal in Theorem~\ref{thm:main}, that the difference is at most $\fl{k/2}$, that it is optimal on the floors named at the end of Theorem~\ref{thm:wide}, and that it stores $34$ items on the $6\times8$ floor for $k=2$. For the answer to Gue's question for $k\ge2$ the lower bounds are not needed.
+Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items with the distance, the exchange of rows and columns for layouts (except in \texttt{layout\_wider}), the statement in Corollary~\ref{cor:68} that no floor with fewer cells has the property named there, Lemma~\ref{lem:FRdeep}, Remarks~\ref{rem:parking} and~\ref{rem:stop}, Proposition~\ref{prop:k1}, the conjecture for floors that are not covered by Theorems~\ref{thm:wide}(c) and~\ref{thm:wider}, its consequence for \FR{} in Section~\ref{sec:conj}, and the computed values in Section~\ref{sec:values}. Some statements about \FR{} are not stated separately in Lean, but follow by short calculations from the statements above, together with the description of the algorithm in Section~\ref{sec:FR} and Lemma~\ref{lem:FRdeep}: for which $r$ it is optimal in Theorem~\ref{thm:main}, that the difference is at most $\fl{k/2}$, that it is optimal on the floors named at the end of Theorem~\ref{thm:wide}, and that it stores $34$ items on the $6\times8$ floor for $k=2$. For the answer to Gue's question for $k\ge2$ the lower bounds are not needed.
 
 \subsection{Programs} The proofs do not use the programs. They test the statements independently.
 \begin{itemize}
@@ -1021,29 +1031,494 @@ Not in Lean are Lemma~\ref{lem:dist}, which connects the number of moved items w
 \item \texttt{far.py} carries out \FR{} and checks the layout that it finds. With \texttt{table1.py} it reproduces the values in Gue's Table~1 for all $22$ floors with $m\ge4$ in both orientations, and for $k=1$ and $4\le m\le n\le120$ the better orientation agrees with the formula of~\cite{GK} (one minute).
 \item \texttt{family.py} checks the layouts of Proposition~\ref{prop:upper} and the numbers of aisle cells of \FR{} for all $k\le40$ and $2k+2\le H\le4k+2$ (one minute).
 \item \texttt{larger.py} does the same for longer floors, for $k\le12$ and $2k+2\le H\le5(2k+1)$. It also checks the layouts~\eqref{eq:comb}, the example in Remark~\ref{rem:stop} for $k\le12$, and Theorem~\ref{thm:wide} against the exact values of \texttt{dp.cpp} (less than a minute).
-\item \texttt{dp.cpp} computes the exact minimum row by row. A state records, along the boundary between finished and unfinished cells, upper bounds for the distances to the aisle and whether they are already justified, which of the aisle cells there are connected, and whether the aisle has reached the edge. States that are too expensive are dropped by a rule that is explained in the file. All runs for Table~\ref{tab:lose} together take about a quarter of an hour. For $k=2$ and the floors $6\times6$ to $6\times10$, $7\times7$ and $7\times8$ the lower bounds were confirmed with \texttt{cover.cpp}. GPT-6.3 Astra wrote a separate program of this kind and reported the same values for all $141$ floors.
+\item \texttt{dp.cpp} computes the exact minimum row by row. A state records, along the boundary between finished and unfinished cells, upper bounds for the distances to the aisle and whether they are already justified, which of the aisle cells there are connected, and whether the aisle has reached the edge. States that are too expensive are dropped by a rule that is explained in the file. All runs for Table~\ref{tab:lose} together take about a quarter of an hour. For $k=2$ and the floors $6\times6$ to $6\times10$, $7\times7$ and $7\times8$ the lower bounds were confirmed with \texttt{cover.cpp}. GPT-6.3 Astra wrote a separate program of this kind and reported the same values for all $141$ floors. For version~1.3 it wrote another one and reported the same values for $k=2$ and the floors $11\times11$ to $11\times20$.
+\item \texttt{wide\_covers.cpp} makes random covers with at most two crossings between neighbouring rows. \texttt{wide\_two\_arches.py} and \texttt{wide\_two\_strands.py} choose random trees and witnesses in them and test the estimates of Appendix~\ref{sec:wider}, among them \eqref{F1} to~\eqref{F13} and Lemma~\ref{lem:claim}. \texttt{wide\_arith.cpp} tests the arithmetic of Lemma~\ref{lem:claim} and of~\eqref{eq:goal} with integers. The two Python programs were run on $2881$ different covers of eight floors, namely $11\times11$ and $11\times14$ for $k=2$, $15\times15$ for $k=3$, $19\times19$, $20\times21$ and $20\times27$ for $k=4$, $24\times26$ for $k=5$, and $29\times33$ for $k=6$. The $550\,000$ random choices gave $317\,529$ cases with two arches and $31\,138$ cases of Section~\ref{sec:Alr}, and no estimate failed. Not everything occurred in these runs: the two arches never reached the same rows ($a\ge b$ in Section~\ref{sec:Aarch}), and a long and a short end with $\delta<z-j-k$ in Section~\ref{sec:Anear} did not occur. The inequality that comes from counting row $r$ there was tested in all cases in which no edge of $\mathcal B$ reaches the rows from $r-k$ on; its proof uses no more than that.
 \end{itemize}
+
+\appendix
+\section{Proof of Theorem~\ref{thm:wider}}\label{sec:wider}
+
+This proof was found by GPT-6.3 Astra and Claude together; who found which part is said in the acknowledgements. A formal proof of the theorem in Lean~4, which goes along the same lines, is described in Section~\ref{sec:lean}.
+
+\subsection{Overview and conventions}\label{sec:Aover}
+We prove more than Theorem~\ref{thm:wider} says, namely the inequality for all covers, with or without a cell on the edge:
+\begin{equation}\label{eq:Acover}
+ (2k+1)\,B_k(m,n)\ge mn+km\qquad\text{if }k\ge2\text{ and }2k+2\le m\le4k+2+\fl{k/2},\ m\le n .
+\end{equation}
+For $m\le4k+2$ this was shown in the proof of Theorem~\ref{thm:wide}(c). In a first counterexample with $m>4k+2$ there are at most two crossings between any two neighbouring rows. We join cells that cover the four corners in pairs by two paths. If each path leads from an upper to a lower corner, then two strands run down the whole floor, and every row that they pass forces horizontal steps in its neighbourhood. If one path joins the upper corners and the other one the lower corners, we have two arches and a connection between them, see Figure~\ref{fig:pairings}. High arches have to pay for the walls that they pass. A long gap between the arches has to be covered by the connection and its branches alone, and near the ends of the gap a part of what they cover is wasted. In all cases this is more than a counterexample can afford.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.36cm,y=0.36cm,line cap=round]
+\draw[line width=0.7pt] (0,0) rectangle (11,16);
+\draw[line width=1.6pt] (2,14.5)--(2,11)--(3.2,11)--(3.2,6.5)--(2.2,6.5)--(2.2,1.5);
+\draw[line width=1.6pt] (9,14.6)--(9,12.4)--(8,12.4)--(8,5)--(9.2,5)--(9.2,1.3);
+\draw[line width=1pt] (3.2,8.5)--(8,8.5);
+\node[below] at (5.5,-0.2) {\scriptsize two strands, joined in one row};
+\begin{scope}[xshift=6.6cm]
+\draw[line width=0.7pt] (0,0) rectangle (11,16);
+\draw[line width=1.6pt] (1.6,14.7)--(1.6,12)--(9.4,12)--(9.4,14.6);
+\draw[line width=1.6pt] (1.8,1.2)--(1.8,4)--(9.2,4)--(9.2,1.4);
+\draw[line width=1pt] (4,12)--(4,8)--(6.5,8)--(6.5,4);
+\draw[line width=1pt] (6.5,6.2)--(8.8,6.2) (8,12)--(8,9.4)--(9.4,9.4);
+\draw[densely dotted] (-0.6,12)--(11,12) (-0.6,4)--(11,4);
+\node[left] at (-0.5,12) {\scriptsize row $a$}; \node[left] at (-0.5,4) {\scriptsize row $b$};
+\node at (5.6,13) {\scriptsize $U$}; \node at (5.6,2.9) {\scriptsize $W$}; \node at (5.3,8.7) {\scriptsize $C$}; \node[right] at (9.3,9.4) {\scriptsize $D_1$};
+\node[below] at (5.5,-0.2) {\scriptsize two arches and a connection};
+\end{scope}
+\end{tikzpicture}
+\caption{The two kinds of pairs in which cells that cover the corners can be joined (schematic). Left: two strands, each from an upper to a lower corner; the corners of a pair can also lie on opposite sides. Right: two arches and their connection.}\label{fig:pairings}
+\end{figure}
+
+\step{Conventions.} In this appendix
+\[
+ K=2k+1,\quad m=2K+e,\quad n=2K+d,\quad 1\le e\le k/2,\quad d\ge e,\quad L=K+e=m-1-2k .
+\]
+So $K\ge4e+1$. We number the columns by $0,\dots,m-1$ and the rows by $0,\dots,n-1$ from top to bottom. The \emph{cut} $r$ lies between the rows $r$ and $r+1$. For a cell $v$ let $y(v)$ be its row and $N(v)$ the set of all cells of the infinite grid at distance at most $k$ from $v$. For a set $F$ let $N(F)$ be the union of the $N(v)$ with $v\in F$. In the row at distance $i\le k$ from the row of $v$ the set $N(v)$ has $K-2i$ cells. So $|N(v)|=K+2k^2$, and $k^2$ of these cells lie above the row of $v$. A \emph{witness} of a cell $z$ is a cell of $S$ at distance at most $k$ from $z$. We write $x^+=\max(x,0)$. An interval of rows whose last row would come before the first one is empty. By trees we mean subtrees of the grid graph, with \emph{horizontal} and \emph{vertical} edges.
+
+If $v'$ is a neighbour of $v$, then
+\begin{equation}\label{eq:new}
+ |N(v')\setminus N(v)|=K .
+\end{equation}
+In a single row, $N(v')$ has at most one cell that is not in $N(v)$ if $v'$ is beside $v$, and at most two if $v'$ is above or below $v$. We say that the edge from $v$ to $v'$ \emph{adds} at most one or two cells in this row. If a tree has $j$ horizontal edges and all its cells are at least $i\le k$ rows away from a row, then it covers at most $j+K-2i$ cells of this row, because its cells lie in at most $j+1$ consecutive columns. If all its cells are at most $k$ rows away from the row, then the cells of the row that it covers form an interval; without this condition they need not.
+
+\subsection{A first counterexample}\label{sec:Afirst}
+Suppose that~\eqref{eq:Acover} fails. Fix $k$, and among the floors on which it fails take one with the fewest cells. Then $m>4k+2$, so $m$ and $n$ are as above. Let $S$ be a smallest cover of this floor, and define $p$ by $|S|=2n+2k+2e+p$. A calculation gives $K\,|S|-m(n+k)=Kp-e(d+k)$. So
+\begin{equation}\label{eq:fail}
+ Kp<e(d+k),
+\end{equation}
+and we look for a contradiction. Let $V_r$ be the number of crossings of $S$ at the cut $r$.
+
+\step{At most two crossings.} The floor with one row less has the sides $m$ and $n-1$, both at least $4k+2$, and~\eqref{eq:Acover} holds for it. By Lemma~\ref{lem:fold}, $K\,V_r\le K\,|S|-K\,B_k(m,n-1)$. If $n>m$, this is less than $m(n+k)-m(n-1+k)=m$. If $n=m$, the shorter side becomes $m-1$, and it is less than $m(m+k)-(m-1)(m+k)=m+k$. Both numbers are less than $3K$. So $V_r\le2$ for all $r$.
+
+\begin{lemma}\label{lem:sample}
+$2\,|S|\ge5n-K+2e$. In other words, $2p\ge d-2k+1-2e$.
+\end{lemma}
+
+\begin{proof}
+We look at the $3n$ cells in the columns $0$, $K$ and $m-1$. Any two of these columns are at least $K>2k$ apart, so one cell covers cells of at most one of them. Cells that cover something in column $0$ are in the columns up to $k$, and those that cover something in column $m-1$ are in the columns from $m-1-k>K$ on. So $S$, being connected, has a cell in column $K$. Take a spanning tree of $S$ with such a cell as its root, and direct all edges away from it. For an edge from $v$ to $v'$ let $c$ be the number of cells of $N(v')\setminus N(v)$ in the three columns, and call $2-c$ its \emph{weight}. A vertical edge has $c\le1$ and a horizontal edge $c\le2$. So no weight is negative. The root covers at most $K$ of the $3n$ cells, and therefore
+\[
+ 3n\le K+2(|S|-1)-(\text{sum of all weights}).
+\]
+Remove the cells of column $K$ from the tree, and let $Q$ be a component of the rest that has a cell in one of the columns $0,\dots,k$. Together with the edge that leads into $Q$, the path from column $K$ to the first cell of $Q$ in column $k$ enters each of the columns $2k,\dots,k$ for a first time by a step to the left. For the $k$ columns $2k,\dots,k+1$ this step has weight $2$, because the new cells are to the left of column $K$ and do not reach column $0$. For column $k$ it has weight at least $1$. Together this is at least $2k+1=K$. In addition every vertical edge of $Q$ has weight at least $1$. If there are $v$ of them, then $Q$ has cells in at most $v+1$ rows and covers at most $v+1+2k=v+K$ cells of column $0$. So the weights that belong to $Q$ add up to at least the number of cells of column $0$ that $Q$ covers. Since column $0$ is covered by such components only, these weights add up to at least $n$. On the right side the way from column $K$ to column $m-1$ is by $e-1$ longer. So there each component has $e-1$ more steps of weight $2$, and we get at least $n+2(e-1)$. Hence $2\,|S|\ge3n-K+2+2n+2(e-1)$.
+\end{proof}
+
+\step{$p<K$.} Suppose $p\ge K$. By~\eqref{eq:fail}, $e(d+k)>K^2$. By Lemma~\ref{lem:sample}, $d+k\le2p+3k-1+2e$, and with~\eqref{eq:fail} we get $K(d+k)<2e(d+k)+K(3k-1+2e)$. So $(K-2e)K^2/e<K(3k-1+2e)$, that is, $K^2-2eK<e(3k-1)+2e^2$. If $e$ grows, the left side falls and the right side grows. But for $e=k/2$ they are $2k^2+3k+1$ and $2k^2-k/2$. This is a contradiction.
+
+\step{The tree and the two paths.} Let $T$ be a spanning tree of $S$ that contains all vertical adjacencies of $S$; these form a forest, so there is such a tree. From now on edges are edges of $T$. So every cut has at most two edges. Choose a witness for each corner of the floor. The four witnesses are different, because the corners are more than $2k$ apart. They can be joined in pairs by two paths in $T$ that have no edge in common: take the pairing for which the two paths have the smallest total length. If the two paths, say from $w_1$ to $w_2$ and from $w_3$ to $w_4$, had a common edge, then this edge separates $w_1$ from $w_2$ and $w_3$ from $w_4$; if $w_1$ and $w_3$ are on the same side of it, the paths from $w_1$ to $w_3$ and from $w_2$ to $w_4$ do not use it, and together they are shorter. The witnesses of the upper corners are in the rows $0,\dots,k$, those of the lower corners in the rows $n-1-k,\dots,n-1$.
+
+\subsection{Two tools}
+The first tool is a counting lemma. One can think of $h(r)$ jobs that arrive in row $r$, while in every row at most one job is done.
+
+\begin{lemma}\label{lem:queue}
+Let $h(r)\ge0$ be integers for the rows $r$ of an interval $[\lambda,\lambda']$. Put $\omega(\lambda-1)=0$ and $\omega(r)=(\omega(r-1)+h(r)-1)^+$. Call the row $r$ \emph{busy} if $\omega(r-1)+h(r)\ge1$, and let $M$ be the number of busy rows. A \emph{window} of $r$ is an interval $[r-i,r]$ or $[r,r+i]$ with $0\le i\le k$ inside $[\lambda,\lambda']$ on which the sum of $h$ is at least $i+1$. If every row of an interval $J\subseteq[\lambda,\lambda'-k]$ has a window, then $2M\ge|J|$. The same is true with top and bottom exchanged, that is, for $J\subseteq[\lambda+k,\lambda']$, if $\omega$ and $M$ are computed from the last row upwards.
+\end{lemma}
+
+\begin{proof}
+In a busy row $\omega$ changes by $h(r)-1$; in the other rows $h(r)=\omega(r)=\omega(r-1)=0$. If $r$ has a window $[r-i,r]$ and were not busy, at most $i$ rows of the window would be busy, and we would get $\omega(r)\ge(i+1)-i>0$, a contradiction. So the rows with a window of the first kind are busy, and there are at most $M$ of them. We show that there are also at most $M$ rows in $J$ with a window $[r,r+i]$.
+
+If $\omega(\lambda')=0$, then the sum of all $h(r)$ is $M$. The rows in question are busy if we go through the rows from bottom to top, and then the number of busy rows is at most the sum of all $h(r)$ again. If $\omega(\lambda')>0$, let $[g,\lambda']$ be the last interval of busy rows; it ends with $\lambda'$, and $\omega(g-1)=0$. The number of busy rows before $g$, which is $M-(\lambda'-g+1)$, is the sum of $h$ over these rows. As before, it bounds the number of those rows in question whose windows end before $g$, and in particular of all those with $r<g-k$. The others are in $[g-k,\lambda'-k]$, and these are $\lambda'-g+1$ rows.
+\end{proof}
+
+The number of busy rows in any interval that begins with $\lambda$ is at most the sum of $h$ over it. We shall use this often. It follows that for each row $v$
+\begin{equation}\label{eq:busy}
+ M\le(\text{sum of }h(r)\text{ over the rows }r<v)+(\lambda'-v+1)\qquad(\lambda\le v\le\lambda'+1).
+\end{equation}
+
+From now on $h(r)$ is the number of horizontal edges of $T$ in row $r$. By \emph{two strands} in the rows $[\lambda,\lambda']$ we mean that the part of $T$ in these rows, or the part of a subtree of $T$ that is named, consists of two disjoint trees, each of which has exactly one edge at every cut between two of these rows. A path in a strand between two of its cells stays in the rows between them, because otherwise it would use a cut twice. If the interval $[\lambda,\lambda']$ is empty, we say nothing about strands, and its number of busy rows is $0$; every lower bound for this number that we use is then $0$ or negative.
+
+\begin{lemma}\label{lem:window}
+Suppose that $T$ has two strands in the rows $[\lambda,\lambda']$, and that $\lambda+k\le r\le\lambda'-k$. Then $r$ has a window. So $2M\ge\lambda'-\lambda+1-2k$.
+\end{lemma}
+
+\begin{proof}
+Choose a cell of each strand in row $r$. There are at most $2K<m$ columns at distance at most $k$ from one of these two cells. So there is a cell $z$ in row $r$ that is at least $k+1$ columns away from both. Let $w$ be a witness of $z$, in row $r\pm i$. It belongs to one of the strands, and it is at most $k-i$ columns away from $z$. So it is at least $i+1$ columns away from the chosen cell of this strand. The path between the two stays in the rows between $r$ and $r\pm i$ and has at least $i+1$ horizontal edges. The last sentence is Lemma~\ref{lem:queue} for $J=[\lambda+k,\lambda'-k]$.
+\end{proof}
+
+The second tool says that a tree that goes far in both directions covers many cells more than once. For a tree $F$ with $j$ edges, \eqref{eq:new} implies $|N(F)|\le K(j+1)+2k^2$. We call the difference
+\[
+ \operatorname{ex}(F)=K(j+1)+2k^2-|N(F)|\ge0
+\]
+the \emph{excess} of $F$.
+
+\begin{lemma}\label{lem:excess}
+Let $X$ and $Y$ be the differences between the largest and the smallest row, and between the largest and the smallest column, of a tree $F$. Then $\operatorname{ex}(F)\ge\frac{k+1}2\min(k,X,Y)$.
+\end{lemma}
+
+\begin{proof}
+For a cell in row $y$ and column $x$ put $f=x+y$ and $g=y-x$. Every edge changes both $f$ and $g$ by $1$. The distance of two cells is the larger one of the differences of their values of $f$ and of $g$. Let $\rho_f$ and $\rho_g$ be the differences between the largest and the smallest value of $f$ and of $g$ on $F$, and let $\delta_f=j-\rho_f\ge0$ and $\delta_g=j-\rho_g\ge0$, where $j$ is the number of edges.
+
+\step{$\operatorname{ex}(F)\ge\sum_{i=1}^{r}(k+1-i)=r(K-r)/2$ for $r=\min(k,\delta_f+\delta_g)$.} We let $F$ grow, one cell after the other, each new cell $v$ being a neighbour of an earlier cell $u$. By~\eqref{eq:new} the excess grows by the number of cells of $N(v)\setminus N(u)$ that were covered before. The set $N(v)\setminus N(u)$ consists of two sides of $N(v)$ with $k+1$ cells each, one with the extreme value $f(v)\pm k$ of $f$ and one with the extreme value of $g$, and they have one cell in common. The number $\delta_f$ grows by $1$ exactly if $f(v)$ is the value $f(w)$ of an earlier cell $w$. In this case the path from $w$ to $v$ has $2h$ edges, $h$ on which $f$ rises and $h$ on which it falls. So $f$ takes values in an interval of length at most $h$ on it, and on the whole tree in an interval of length at most $h+(j-2h)$, where $j$ is the present number of edges. Hence $h\le\delta_f$ with the new value of $\delta_f$. The values $g(v)$ and $g(w)$ differ by at most $2h\le2\delta_f$, and by an even number. So at least $k+1-\delta_f$ cells of the first side belong to $N(w)$ too. For $\delta_g$ and the second side the same is true. Now let $\delta_f+\delta_g$ grow from $i-1$ to $i\le k$ in a step. Then $\delta_f,\delta_g\le i$, and the excess grows by at least $k+1-i$. If both numbers grow in one step, from the sum $i-1$ to $i+1$, both are at least $1$, so they are at most $i$. If $i\le k$, the excess then grows by at least $k+1-i$, because one of the two sides alone gives this, and if $i+1\le k$, it grows by at least $(k+1-\delta_f)+(k+1-\delta_g)-1=2k-i\ge(k+1-i)+(k-i)$. Adding up, we get the claim.
+
+\step{$\delta_f+\delta_g\ge\min(X,Y)$.} Let $R_f$ be the path in $F$ from a cell with the smallest to one with the largest value of $f$, and $R_g$ the same for $g$. The common edges of the two paths form a path $R$; let $j_0$ be their number. If there is none, then $j_0=0$, and we put $D=0$ below. The two paths together have at most $j$ edges. An edge that belongs to only one of them contributes at most $1$ to $\rho_f+\rho_g$. On $R$ the two contributions add up to the difference of $f+g=2y$ or of $f-g=2x$ between the ends of $R$, up to the sign. So they give at most $2D$, where $D$ is the distance of the ends of $R$ in one of the two directions, and $D\le j_0$, $D\le\max(X,Y)$. Hence
+\[
+ \rho_f+\rho_g\le(j-j_0)+2D\le j+\max(X,Y),
+\]
+so $\delta_f+\delta_g\ge j-\max(X,Y)$. Since $j\ge X+Y$, this is at least $\min(X,Y)$.
+
+Because $r(K-r)/2\ge r(k+1)/2$ for $0\le r\le k$ and the left side does not fall there, the lemma follows.
+\end{proof}
+
+\subsection{Each path joins an upper and a lower corner}\label{sec:Alr}
+Let $\pi_1$ and $\pi_2$ be the two paths, and suppose that each of them joins the witnesses of an upper and a lower corner, on the same side or crosswise. Each of them has an edge at each of the cuts $k,\dots,n-2-k$. So at these cuts each has exactly one edge, and there are no others.
+
+\step{The upper end.} Every component of the part of $T$ in the rows $0,\dots,k$ has an edge at the cut $k$. So there are one or two components. We say that the upper end is \emph{joined} if there is one, and \emph{separate} if there are two. If it is separate, each component has exactly one edge at the cut $k$, and since $\pi_1$ and $\pi_2$ reach the cut $k$ inside the components of their upper ends, each component contains one of the two upper witnesses. The next lemma is used again in Section~\ref{sec:Aends}.
+
+\begin{lemma}\label{lem:end}
+Suppose that the part of $T$ in the rows $0,\dots,k$ consists of two components $c_1$ and $c_2$, each of which contains the witness of one upper corner and has exactly one edge at the cut $k$. Then there is a number $G$ with $0\le G\le k$ such that
+\begin{equation}
+ \text{at least $e+3G$ edges are in the rows $0,\dots,G$,}\tag{F2}\label{F2}
+\end{equation}
+each of the cuts $G,\dots,k$ has exactly two edges, one from $c_1$ and one from $c_2$, and the parts of $c_1$ and $c_2$ in the rows $0,\dots,G$ are connected and not empty.
+\end{lemma}
+
+\begin{proof}
+Row $0$ is covered by $c_1$ and $c_2$ alone, and each of them covers an interval of it, because its cells are at most $k$ rows away. One interval contains column $0$, the other one column $m-1$. So their numbers of cells satisfy $l_1+l_2\ge m$. For $i=1,2$ take witnesses in $c_i$ for the first and the last cell of its interval, and let $a_i$ and $b_i$ be their rows. Let $G\le k$ be the largest of the four numbers $a_1,b_1,a_2,b_2$. The two witnesses in $c_i$ are at least $l_i-1-(k-a_i)-(k-b_i)=l_i-K+a_i+b_i$ columns apart. For $G\le r\le k$ each component has a cell in a row up to $G$ and an edge at the cut $k$, so it has an edge at the cut $r$, and exactly one, because there are at most two in all. Therefore the path between the two witnesses in $c_i$ stays in the rows up to $G$. So in the rows $0,\dots,G$ there are at least $\sum_i(l_i-K+a_i+b_i)\ge e+\sum_i(a_i+b_i)$ horizontal edges. And $c_i$ has cells in the rows $\min(a_i,b_i)$ and $G$, so it has at least $G-\min(a_i,b_i)$ vertical edges there. Together these are at least
+\[
+ e+2G+\max(a_1,b_1)+\max(a_2,b_2)\ge e+3G
+\]
+edges. The last statement holds because $c_i$ is connected and has only one edge at the cut $G$.
+\end{proof}
+
+If the upper end is joined, let $y_1,y_2\le k$ be the rows of the two upper witnesses. The path between them stays in the rows up to $k$ and has at least $m-1-(k-y_1)-(k-y_2)=L+y_1+y_2$ horizontal edges, and $\pi_1$ and $\pi_2$ have at least $(k-y_1)+(k-y_2)$ vertical edges in these rows. So there are at least $L+2k$ edges in the rows $0,\dots,k$.
+
+For the lower end we use the same words. The two ends cannot both be joined. Otherwise one could remove the edge of $\pi_1$ at the cut $k$, and its ends would still be connected, through the joined ends and $\pi_2$; but $T$ is a tree.
+
+\step{Both ends separate.} Let $G_1$ and $G_2$ be the numbers of Lemma~\ref{lem:end} for the upper and the lower end. Let $T^*$ be the part of $T$ in the rows $G_1+1,\dots,n-2-G_2$ and $h^*$ its number of horizontal edges. Each of the $n-1-G_1-G_2$ cuts $G_1,\dots,n-2-G_2$ has two edges. So
+\[
+ |S|\ge1+(e+3G_1)+(e+3G_2)+2(n-1-G_1-G_2)+h^* ,\qquad\text{that is,}\qquad p\ge h^*-K+G_1+G_2 .
+\]
+If the four edges at the cuts $G_1$ and $n-2-G_2$ are removed, $T$ has five components. Four of them are the pieces in the outer rows named at the end of Lemma~\ref{lem:end}. So $T^*$ is the fifth, and it is connected.
+
+The paths $\pi_1$ and $\pi_2$ are joined in $T$ by a path that has no edge in common with them and possibly no edge at all. It uses no cut from $k$ to $n-2-k$, since the edges there belong to $\pi_1$ and $\pi_2$. And it does not lie in the rows up to $k$, because the upper end is separate, or in the last $k+1$ rows. So it lies in one row $y$ with $k+1\le y\le n-2-k$. The part of $T$ in the rows up to $y-1$ has a component for each of its two edges at the cut $y-1$, for otherwise there would be a cycle as above. One component contains the upper end of $\pi_1$, the other one that of $\pi_2$, and with it $c_1$ or $c_2$. So both have edges at all cuts from $G_1$ to $y-1$, and in the rows $G_1+1,\dots,y-1$ there are two strands, and in the same way in the rows $y+1,\dots,n-2-G_2$. It follows that a path in $T^*$ between two cells does not leave the rows between the highest and the lowest one of these two cells and row $y$.
+
+Let $r$ be the row of the interval $[G_1+k+1,\,n-2-G_2-k]$ that is nearest to $y$; this interval has $2k+d-G_1-G_2\ge1$ rows. The witnesses $z_1$ and $z_2$ of the cells of row $r$ in the columns $0$ and $m-1$ belong to $T^*$. The path between them has at least $L+|y(z_1)-r|+|y(z_2)-r|$ horizontal edges.
+
+First let $r=y$. Let $v$ and $v'$ be the smallest and the largest of the numbers $y,y(z_1),y(z_2)$. The path lies in the rows $v,\dots,v'$. So $h^*$ is at least the number of horizontal edges in the rows of $T^*$ before $v$ and after $v'$, plus $L+(y-v)+(v'-y)$. By~\eqref{eq:busy} this gives $h^*\ge L+M+M'$, where $M$ is the number of busy rows in $[G_1+1,y-1]$ and $M'$ the one in $[y+1,n-2-G_2]$, there counted from bottom to top. By Lemma~\ref{lem:window}
+\[
+ 2(M+M')\ge(y-1-G_1-2k)+(n-2-G_2-y-2k)=d-1-G_1-G_2 .
+\]
+Now let $r\ne y$, say $r>y$. Then $r=G_1+k+1$. The path lies in the rows up to $v'=\max(r,y(z_1),y(z_2))$, and in the same way $h^*\ge L+M'$, where $M'$ belongs to $[r+1,n-2-G_2]$ and $2M'\ge n-2-G_2-r-2k=k+d-1-G_1-G_2$. For $r<y$ this is true with top and bottom exchanged. So in all cases
+\[
+ p\ge e+G_1+G_2+\tfrac12(d-1-G_1-G_2)^+\ge e+\tfrac{d-1}2 .
+\]
+But $K\bigl(e+\frac{d-1}2\bigr)-e(d+k)=e(k+1)+\bigl(\frac K2-e\bigr)d-\frac K2\ge ek>0$, since $d\ge1$. This contradicts~\eqref{eq:fail}.
+
+\step{One end joined.} Let the upper end be joined and the lower one separate, with the number $G$ of Lemma~\ref{lem:end}. As above, there are two strands in the rows $k+1,\dots,n-2-G$. Let $h^*$ be the number of horizontal edges there. The $n-1-k-G$ cuts $k,\dots,n-2-G$ have two edges each. So
+\[
+ |S|\ge1+(L+2k)+(e+3G)+2(n-1-k-G)+h^*,\qquad\text{that is,}\qquad p\ge G+h^* .
+\]
+By Lemma~\ref{lem:window} and because the number of busy rows is at most $h^*$, we have $2h^*\ge n-2-G-k-2k=k+d-G$. So $p\ge(k+d)/2$ and $Kp\ge e(d+k)$, which contradicts~\eqref{eq:fail}.
+
+\subsection{Two arches}\label{sec:Aarch}
+In the rest of the proof $\pi$ joins the witnesses of the two upper corners and $\pi'$ those of the two lower corners. Let $a$ be the lowest row that $\pi$ reaches, and $b$ the highest row that $\pi'$ reaches. If the upper witnesses are in the rows $y_1$ and $y_2$, then $\pi$ has at least $L+y_1+y_2$ horizontal and at least $2a-y_1-y_2$ vertical edges, so at least $L+2a$ edges. In the same way $\pi'$ has at least $L+2(n-1-b)$ edges. If $a\ge b$, then
+\[
+ |S|\ge1+2L+2(n-1)+2(a-b)\ge2n+4k+2e+1,
+\]
+so $p\ge K$, which was excluded. So $a<b$.
+
+Let $U$ be the component of the part of $T$ in the rows up to $a$ that contains $\pi$, and $W$ the component of the part in the rows from $b$ on that contains $\pi'$. Let $\alpha,\beta\ge0$ be defined by saying that $U$ has $2a+L+\alpha$ edges and $W$ has $2(n-1-b)+L+\beta$ edges. An edge that leaves $U$ belongs to the cut $a$ and starts in row $a$. So there are at most two such edges. The path $\Pi$ in $T$ from $U$ to $W$ starts with one of them, at a cell $r_a$ in row $a$, and ends at a cell $r_b$ in row $b$. Let $C$ consist of $\Pi$ and of all branches of $T$ at the inner cells of $\Pi$. The rest of $T$ hangs on $U$ or on $W$. So there is at most one more branch $D_1$ at a cell $r_1$ of $U$ in row $a$, and at most one more branch $D_2$ at a cell $r_2$ of $W$ in row $b$. We count $r_1$ as a cell of $D_1$ and $r_2$ as a cell of $D_2$. If there is no such branch, we put $r_1=r_a$ and $D_1=\{r_1\}$, or $r_2=r_b$ and $D_2=\{r_2\}$. Let $h_1$ and $h_2$ be the numbers of edges of $D_1$ and $D_2$. If $h_1>0$, the two edges at the cut $a$ are used, so all cells of $D_1$ except $r_1$ are below row $a$. The same is true for $D_2$ and the rows above $b$.
+
+Put $z=b-a\ge1$. The path $\Pi$ uses each of the cuts $a,\dots,b-1$ an odd number of times and at most twice, so exactly once. It cannot leave the rows $a,\dots,b$, because it would have to use the cut $a$ or the cut $b-1$ again. So $\Pi$ is \emph{monotone}: it goes only downwards and sideways, and has exactly $z$ vertical edges. The branches of $C$ may leave the rows $a,\dots,b$. We write $z+X$ for the number of edges of $C$. So
+\[
+ X=(\text{horizontal edges of }C)+(\text{vertical edges of }C\text{ that are not in }\Pi)\ge0 .
+\]
+Finally put $s=a-k$ and $t=n-1-b-k$. Then $s+t+z=K+d$, and counting all edges we get
+\begin{equation}
+ p=K-z+P\qquad\text{with}\qquad P=\alpha+\beta+X+h_1+h_2 .\tag{F1}\label{F1}
+\end{equation}
+
+\subsection{The ends of the arches}\label{sec:Aends}
+In this subsection let $s>0$, that is, $a>k$. Everything holds for the lower end, if $t>0$, with top and bottom exchanged. We write $G_1$ and $G_2$ for the number $G$ below at the upper and the lower end. If $s\le0$ we put $G_1=0$, and if $t\le0$ we put $G_2=0$; nothing else of this subsection is used at such an end.
+
+The path $\pi$ has two edges at each of the cuts $k,\dots,a-1$, and there are no others. So every cell of $T$ in a row up to $a-1$ belongs to $U$, because its path to a cell of row $a$ reaches one of these edges before it leaves the rows up to $a$. The part of $T$ in the rows $0,\dots,k$ has exactly two components, each with one edge at the cut $k$ and one of the two upper witnesses. For each component has an edge at the cut $k$, and if one component contained both witnesses, it would contain a second path between them. So Lemma~\ref{lem:end} applies and gives a number $G$. By this lemma the cuts $G,\dots,a-1$ have two edges each, all in $U$. Let $U'$ be the part of $U$ in the rows from $G+1$ to $a$. We take away the edges in the rows up to $G$ and those at the $a-G$ cuts $G,\dots,a-1$. This gives
+\begin{equation}
+ U'\text{ is connected and has at most }K-G+\alpha\text{ horizontal edges.}\tag{F3}\label{F3}
+\end{equation}
+It is connected, because removing the two edges at the cut $G$ leaves three components of $U$, and two of them are the pieces in the rows $0,\dots,G$. In the rows $G+1,\dots,a-1$ we have two strands of $U'$, for otherwise there would again be a second path between the upper witnesses. They are connected in row $a$. So a path in $U'$ between two cells in the rows from $y$ on, where $y>G$, does not go above row $y$.
+
+\begin{lemma}\label{lem:wallrow}
+Let $s>G$. Suppose that the cells of row $a$ in the columns $0$ and $m-1$ have witnesses $z_1$ and $z_2$ in $U\cup C\cup D_1$. Let $A$ be the number of horizontal edges of $C$ and $D_1$ on the path from $z_1$ to $z_2$, and let $\mathrm{off}=(y(z_1)-a)^++(y(z_2)-a)^+$. Then
+\begin{equation}
+ \alpha+A\ge c_s+\mathrm{off},\qquad c_s=e+G+\Bigl\lceil\frac{(s-k-G-1)^+}2\Bigr\rceil,\qquad\text{and}\qquad K\,c_s\ge e(s+k).\tag{F4}\label{F4}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The witnesses are in rows from $a-k=s>G$ on. So the path between them is in $U'\cup C\cup D_1$, and its part in $U'$ is in the rows from $v=\min(a,y(z_1),y(z_2))$ on. It has at least $L+|y(z_1)-a|+|y(z_2)-a|\ge L+(a-v)+\mathrm{off}$ horizontal edges, and at least $L+(a-v)+\mathrm{off}-A$ of them are in $U'$. Let $M$ be the number of busy rows in $[G+1,a-1]$. By~\eqref{F3} and~\eqref{eq:busy}
+\[
+ K-G+\alpha\ge M+L+\mathrm{off}-A ,
+\]
+and $2M\ge a-1-G-2k=s-k-G-1$ by Lemma~\ref{lem:window}. This is the first inequality. For the other one let first $s\le k+G+1$. Then $K(e+G)-e(s+k)\ge K(e+G)-e(K+G)=(K-e)G\ge0$. If $s=k+G+1+j$ with $j\ge1$, the left side of the inequality in question grows by $K\ce{j/2}$ and the right side by $ej$, and $K>2e$.
+\end{proof}
+
+\begin{lemma}\label{lem:longend}
+Let $s\ge k+G+2$. Then
+\begin{equation}
+ \alpha\ge e+G+\Bigl\lceil\frac{(s-2k-G-2)^+}2\Bigr\rceil .\tag{F5}\label{F5}
+\end{equation}
+So $K\alpha\ge es$, except possibly for $G=0$ and $s=2k+2$, where $K\alpha\ge es-e$.
+\end{lemma}
+
+\begin{proof}
+We argue as in the proof of Lemma~\ref{lem:wallrow} with row $a-k-1$ in place of row $a$. The witnesses of its two outer cells are in the rows from $s-k-1\ge G+1$ to $a-1$, so in $U'$. Now $A=0$, and the busy rows are counted in $[G+1,a-k-2]$. This gives the inequality. For the second statement let first $s\le2k+G+2$. Then $K(e+G)-es\ge(K-e)G-e$. This is at least $0$ if $G\ge1$. If $G=0$, then $Ke-es\ge0$ for $s\le2k+1$, and it is $-e$ for $s=2k+2$. Now let $s=2k+G+2+j$ with $j\ge1$. Then the difference is at least $-e+K\ce{j/2}-ej$. For $j=1$ and $j=2$ this is $K-2e$ and $K-3e$, which are not negative, and it does not fall if $j$ grows by $2$.
+\end{proof}
+
+\subsection{A long gap between the arches}\label{sec:Afar}
+In this subsection let $z>K$. The $w=z-K$ rows from $a+k+1$ to $b-k-1$ are covered by $C$, $D_1$ and $D_2$ alone. We have $w+s+t=d$.
+
+\step{Counting cells.} For a row $y$ with $a\le y\le a+k$ let $\mu(y)$ be the sum of the three numbers
+\[
+ |N(C)\text{ in row }y|-K,\qquad|N(D_1)\setminus N(r_1)\text{ in row }y|,\qquad|N(D_2)\setminus N(r_2)\text{ in row }y| .
+\]
+None of them is negative, because $\Pi$ has a cell in row $y$. Let $M_1$ be the sum of $\mu(y)$ over these $k+1$ rows. For the rows $b-k,\dots,b$ we define $\mu(y)$ in the same way, and $M_2$ is the sum over them. Now $N(C)$ has $K(z+X+1)+2k^2-\operatorname{ex}(C)$ cells. At least $k^2$ of them are above row $a$, because $r_a\in C$, and at least $k^2$ are below row $b$. By~\eqref{eq:new} the set $N(D_i)\setminus N(r_i)$ has at most $Kh_i$ cells, and $N(r_i)$ has no cell in the $w$ rows. So the number $mw$ of cells of the floor in the $w$ rows satisfies
+\begin{align*}
+ mw&\le K(z+X+1)-\operatorname{ex}(C)-2K(k+1)+Kh_1+Kh_2-M_1-M_2\\
+ &=K(w+X+h_1+h_2)-\operatorname{ex}(C)-M_1-M_2 .
+\end{align*}
+Since $m=2K+e$ and $p=P-w$ by~\eqref{F1}, this says
+\begin{equation}
+ Kp\ge ew+\operatorname{ex}(C)+(K\alpha+M_1)+(K\beta+M_2) .\tag{F6}\label{F6}
+\end{equation}
+Fix one of the $w$ rows. Let $\ell_i$ be the number of cells that $D_i$ covers in this row of the infinite grid, and let $Y$ be the difference between the largest and the smallest column of $C$. The tree $C$ covers at most $K+Y$ cells of a row. So
+\begin{equation}
+ Y+\ell_1+\ell_2\ge m-K=K+e .\tag{F7}\label{F7}
+\end{equation}
+
+\begin{lemma}\label{lem:margins}
+Let $0\le i\le k$. If $i\ge1$ and $\ell_1\ge1$, then
+\begin{equation}
+ \mu(a+i)\ge g_i:=\min(2i,\ell_1+1).\tag{F8}\label{F8}
+\end{equation}
+If $s>0$ and $i>G_1-s$, then
+\begin{equation}
+ \mu(a+i)\ge e+G_1-\alpha+\Bigl\lceil\frac{(s+i-2k-1-G_1)^+}2\Bigr\rceil .\tag{F9}\label{F9}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\eqref{F8}: In row $a+i$ the set $N(r_1)$ has $K-2i$ cells. If $D_1$ has a cell in this row, $N(D_1)$ has at least $K$ cells there, and we get at least $2i$ new ones. If not, all cells of $D_1$ are above row $a+i$. Let $I$ be the set of the columns of the $\ell_1$ cells that $D_1$ covers in the fixed row. The fixed row is at least $q:=k+1-i$ rows below row $a+i$. So if a cell of $D_1$ covers the cell of column $x$ in the fixed row, then it covers the cells of the columns $x-q,\dots,x+q$ in row $a+i$. Hence in row $a+i$ the tree $D_1$ covers all columns in $I$, the $q$ columns to the left of $\min I$ and the $q$ columns to the right of $\max I$, which are at least $\ell_1+2q$ cells. The number of new cells is at least $\ell_1+2(k+1-i)-(K-2i)=\ell_1+1$.
+
+\eqref{F9}: Put $G=G_1$ and $r=a+i-k=s+i>G$. Cells above row $r$ do not cover anything in row $a+i$. Let $U''$ be the part of $U'$ in the rows from $r$ on. It is connected. In the rows $G+1,\dots,r-1$ there are two strands, and by Lemma~\ref{lem:window} at least $\ce{(r-1-G-2k)^+/2}$ rows are busy, so there are at least as many horizontal edges. So $U''$ has at most $K-G+\alpha-\ce{(s+i-2k-1-G)^+/2}$ horizontal edges. All its cells are at least $i$ rows away from row $a+i$. Hence it covers at most this many cells plus $K-2i$ there. Among them are the cells of $N(r_a)$ and of $N(r_1)$ in this row. The first are $K-2i$ cells that belong to $N(C)$ too. Since $z>K$, neither $W$ nor $r_2$ covers anything in row $a+i$. But all $m=2K+e$ cells of the row are covered. So
+\[
+ 2K+e\le\Bigl(K-G+\alpha-\Bigl\lceil\frac{(s+i-2k-1-G)^+}2\Bigr\rceil+K-2i\Bigr)+(\mu(a+i)+K)-(K-2i) .\qedhere
+\]
+\end{proof}
+
+Put $g_0=0$, and $g_i=0$ for all $i$ if $\ell_1=0$. Let $\Sigma_1=g_0+\dots+g_k$. For $1\le\ell_1\le2k$ we have
+\begin{equation}\label{eq:sigma}
+ \Sigma_1=k(\ell_1+1)-\fl{\ell_1^2/4},
+\end{equation}
+and for $\ell_1\ge2k$ we have $\Sigma_1=k(k+1)$. Let $Q_1=K\alpha+M_1-es$.
+
+\begin{lemma}\label{lem:claim}
+\textup{(a)} $Q_1\ge\Sigma_1-e(k+1)$. \textup{(b)} $Q_1\ge0$. \textup{(c)} If $\ell_1\ge1$ and $e\le\ell_1+1\le2e$, then $Q_1\ge(\ell_1+1-e)^2/4$.
+\end{lemma}
+
+\begin{proof}
+We write $\ell=\ell_1$, $G=G_1$, $\Sigma=\Sigma_1$. In (c) we have $\ell+1\le2e\le k$, and by~\eqref{eq:sigma}
+\begin{equation}\label{eq:sigmac}
+ \Sigma\ge k(\ell+1)-\tfrac{\ell^2}4\ge(\ell+1)\bigl(k-\tfrac\ell4\bigr)\ge\tfrac{3k}4(\ell+1).
+\end{equation}
+
+\step{$s\le0$.} Then $Q_1\ge M_1\ge\Sigma$. This gives (a) and (b), and also (c), because $\frac{3k}4(\ell+1)\ge\frac{(\ell+1)^2}4$.
+
+\step{$s\ge k+G+2$.} If $K\alpha\ge es$, then again $Q_1\ge M_1\ge\Sigma$. By Lemma~\ref{lem:longend} the only other case is $G=0$, $s=2k+2$ and $\alpha=e$, since for $\alpha\ge e+1$ we have $K\alpha\ge Ke+K\ge e(2k+2)$. Then $Q_1=M_1-e$, and (a) is clear. By~\eqref{F9}, $\mu(a+i)\ge\ce{(i+1)/2}$ for $0\le i\le k$. So $M_1\ge(k+1)(k+2)/4\ge k/2\ge e$, which is (b). For (c) we have $Q_1\ge\Sigma-e\ge\frac{3k}4(\ell+1)-e$ by~\eqref{eq:sigmac}. Since $\frac{(\ell+1)^2}4\le\frac k4(\ell+1)$ and $\frac k2(\ell+1)\ge k>e$, this is enough.
+
+\step{$0<s\le k+G+1$.} By Lemma~\ref{lem:margins}, $M_1$ is at least the sum of the numbers $\max(g_i,\,e+G-\alpha)$ over the $i$ with $i>G-s$ and of the $g_i$ over the other $i$. If $\alpha$ grows by $1$, this sum falls by at most $k+1<K$. So it is enough to prove the estimates for $K\alpha$ plus this sum with $\alpha=0$. Put $c=e+G\le\frac{3k}2$.
+
+Let first $s\le G$. Then $Q_1\ge\Sigma-es\ge\Sigma-ek$, which gives (a). There are $k+s-G$ rows with $i>G-s$, so $Q_1\ge(k+s-G)(e+G)-es=(k-G)(e+G)+sG\ge s^2$, which gives (b). For (c) let $j=\ell+1-e$, so $0\le j\le e$. If $s\le k/2$, then $Q_1\ge k(e+j)-\frac{(2e)^2}4-\frac{ek}2=kj+e\bigl(\frac k2-e\bigr)\ge\frac{j^2}4$. If $s>k/2$, then $Q_1\ge s^2>e^2\ge\frac{j^2}4$.
+
+Now let $s>G$. Then all $k+1$ rows count, and since $s\le k+G+1$,
+\begin{equation}\label{eq:Qmid}
+ Q_1\ge\sum_{i=0}^k\max(g_i,c)-e(k+1+G) .
+\end{equation}
+This is at least $(k+1)(e+G)-e(k+1+G)=(k+1-e)G\ge0$, which is (b). Since $g_i\le2i$ and $c/2\le k$, the sum in~\eqref{eq:Qmid} is at least
+\[
+ \Sigma+\sum_{0\le i\le c/2}(c-2i)=\Sigma+\Bigl\lfloor\frac{(c+1)^2}4\Bigr\rfloor\ge\Sigma+\frac{c(c+2)}4 ,
+\]
+and $\frac{c^2}4\ge eG$. This gives (a). For (c) put $q=\ell+1$, so $e\le q\le2e$. If $c\ge q$, then $G\ge q-e$, and $Q_1\ge(k+1-e)G\ge(q-e)^2/4$. If $c<q$, we have
+\[
+ Q_1\ge\phi(G):=\Sigma+\tfrac{c(c+2)}4-e(k+1)-eG,\qquad c=e+G .
+\]
+As a function of a real variable $G$, $\phi$ has the derivative $\frac{c+1}2-e$, and this is not positive for $c\le q-1\le2e-1$. So we may put $c=q-1$, and with $\Sigma\ge kq-\frac{(q-1)^2}4$ we get
+\[
+ Q_1\ge kq-\tfrac{(q-1)^2}4+\tfrac{(q-1)(q+1)}4-e(k+1)-e(q-1-e)=(q-e)(k-e)+\tfrac{q-1}2\ge\tfrac{(q-e)^2}4 .\qedhere
+\]
+\end{proof}
+
+Let $Q_2$ and $\Sigma_2$ be the numbers $K\beta+M_2-et$ and the sum of the $g_i$ for the other end, with $\ell_2$ in place of $\ell_1$. Lemma~\ref{lem:claim} holds for them too.
+
+\step{End of the case $z>K$.} We show that
+\begin{equation}\label{eq:goal}
+ \operatorname{ex}(C)+Q_1+Q_2\ge ek .
+\end{equation}
+With~\eqref{F6} it follows that $Kp\ge ew+es+et+ek=e(d+k)$, which contradicts~\eqref{eq:fail}. Since $C$ contains $\Pi$, it has cells in at least $z+1>k$ rows, and $\operatorname{ex}(C)\ge\frac{k+1}2\min(k,Y)$ by Lemma~\ref{lem:excess}. We use $(k+1)(k-e)\ge ek$, which holds because $(2k+1)e\le k(k+1)$. We may assume $\ell_1\le\ell_2$.
+
+If $Y\ge k$, then $\operatorname{ex}(C)\ge\frac{k(k+1)}2\ge ek$. If $\ell_2\ge2k$, then $Q_2\ge k(k+1)-e(k+1)\ge ek$.
+
+Let $Y\le k-1$ and $\ell_2\le2k-1$, and put $j_i=2k-\ell_i\ge1$. If $\ell_i\ge1$, then by~\eqref{eq:sigma}, $\Sigma_i\ge k(k+1)-\frac{j_i^2}4$, and by Lemma~\ref{lem:claim}(a)
+\begin{equation}\label{eq:Qj}
+ Q_i\ge(k+1)(k-e)-\frac{j_i^2}4 .
+\end{equation}
+By~\eqref{F7}, $\ell_1+\ell_2\ge K+e-Y>0$, so $\ell_2\ge1$. Let $q=\ell_1+1-e$. By~\eqref{F7} again, $1\le j_2\le Y+q-2$.
+
+\emph{Let $\ell_1+1\le2e$.} Then $q^+\le e$, and $Q_1\ge\frac{(q^+)^2}4$: for $q\ge1$ this is Lemma~\ref{lem:claim}(c), which applies because $\ell_1\ge e\ge1$, and for $q\le0$ it is (b). With~\eqref{eq:Qj} for $i=2$ and $j_2\le Y+q^+$
+\[
+ \operatorname{ex}(C)+Q_1+Q_2-ek\ge\frac{(k+1)Y}2+\frac{(q^+)^2}4-\frac{(Y+q^+)^2}4=\frac Y2\Bigl(k+1-q^+-\frac Y2\Bigr)\ge0 .
+\]
+
+\emph{Let $\ell_1\ge2e$.} Then $1\le j_1,j_2\le2k-2e$, and $j_1+j_2\le2k-1-e+Y$ by~\eqref{F7}. We use~\eqref{eq:Qj} for both ends. Put $\nu=2k-2e$ and $\nu'=Y+e-1\ge0$. So $0\le j_1,j_2\le\nu$ and $j_1+j_2\le\nu+\nu'$. If $\nu'\le\nu$, then $j_1^2+j_2^2\le\nu^2+(\nu')^2$: if we raise the larger number and lower the smaller one by the same amount, the sum of the squares does not fall, and we can go on until the larger one is $\nu$ or the smaller one is $0$. For the number $\nu$ in place of $j_i$ the right side of~\eqref{eq:Qj} is $(k+1)(k-e)-(k-e)^2=(e+1)(k-e)$. So in this case
+\begin{align*}
+ \operatorname{ex}(C)+Q_1+Q_2-ek&\ge\frac{(k+1)Y}2+(e+1)(k-e)+(k+1)(k-e)-ek-\frac{(Y+e)^2}4\\
+ &\ge\frac Y2\Bigl(k+1-e-\frac Y2\Bigr)+(e+1)(k-e)-\frac{e^2}4\ge0 .
+\end{align*}
+If $\nu'>\nu$, we use $j_1,j_2\le\nu$ and get $Q_1+Q_2\ge2(e+1)(k-e)\ge(e+1)k>ek$. This proves~\eqref{eq:goal}.
+
+\subsection{A short gap between the arches}\label{sec:Anear}
+Now let $z\le K$, and put $u=K-z\ge0$. Then $p=u+P$ and $d=s+t-u$. To get a contradiction to~\eqref{eq:fail} we have to show
+\begin{equation}\label{eq:near}
+ Kp\ge e(s+t-u+k) .
+\end{equation}
+
+\step{The case $u\ge k+1$.} We have $K\alpha\ge es-eK$. This is clear for $s\le K$, and for $s>K\ge k+G_1+1$ it follows from Lemma~\ref{lem:longend}. In the same way $K\beta\ge et-eK$. So $Kp\ge K(k+1)+es+et-2eK$, and~\eqref{eq:near} holds because $K(k+1)\ge e(2K-1)\ge e(2K+k-u)$. From now on let $u\le k$, so $z\ge k+1$.
+
+We call the upper end \emph{empty} if $s\le0$, \emph{short} if $0<s\le G_1$, and \emph{long} if $s>G_1$. For the lower end we use the same words with $t$ and $G_2$. In a row $y$ the tree $C$ covers at most $K+2X$ cells: $\Pi$ covers at most $K$ cells and one more for each of its horizontal edges, and every other edge of $C$ adds at most two. The branches $D_1$ and $D_2$ cover at most $2h_1$ and $2h_2$ cells there that are not covered by $r_1$ and $r_2$.
+
+\begin{lemma}\label{lem:short}
+If the upper end is short, then
+\begin{equation}
+ u\ge k-G_1+s\qquad\text{or}\qquad\alpha+2(X+h_1+h_2)\ge e+G_1 .\tag{F10}\label{F10}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $u<k-G_1+s$. Put $j=G_1+1-s$, so $1\le j\le k$, and $r=a+j$. Then $b-r=K-u-j>k$, so $W$ and $r_2$ do not cover anything in row $r$. Since $r-k=G_1+1$, the only cells of $U$ that can cover something there are those of $U'$. By~\eqref{F3} they cover at most $K-G_1+\alpha+K-2j$ cells of row $r$, among them those covered by $r_a$, which are $K-2j$ cells, and by $r_1$. Row $r$ has $m$ cells, and all are covered. So
+\[
+ 2K+e\le(2K-G_1+\alpha-2j)+(K+2X)-(K-2j)+2h_1+2h_2 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}
+If $s>0$ and $t>0$, then
+\begin{equation}
+ P\ge e-K+G_1+G_2 .\tag{F11}\label{F11}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+There are $n-2-2k-G_1-G_2=2k+d-G_1-G_2\ge1$ rows $r$ with $r-k>G_1$ and $r+k<n-1-G_2$. The witnesses of the two outer cells of such a row belong to $U'\cup C\cup D_1\cup D_2\cup W'$, where $W'$ is the part of $W$ that corresponds to $U'$. This is a tree with at most $(K-G_1+\alpha)+(K-G_2+\beta)+X+h_1+h_2$ horizontal edges, and at least $L=K+e$ are needed.
+\end{proof}
+
+\begin{lemma}\label{lem:notfar}
+Let the upper end be long. If a cell of row $a$ in column $0$ or $m-1$ has no witness in $U\cup C\cup D_1$, then~\eqref{eq:near} holds.
+\end{lemma}
+
+\begin{proof}
+Since $z>k$, no cell of $W$ covers anything in row $a$. So the witness is in $D_2$, and $D_2$ has a cell in row $a+k$ or above. It starts in row $b=a+k+(k+1-u)$. So $h_2\ge k+1-u$. We let $D_2$ grow from $r_2$, first along the path to the witness. Its first $k-u$ new cells cover nothing in row $a$, the next one at most one cell, and each further edge adds at most two cells. So $D_2$ covers at most $2h_2-2(k-u)-1$ cells of row $a$. The cells of $U$ that cover something in this row are in the rows from $a-k=s>G_1$ on, so in $U'$. We count the cells of row $a$ as in the proof of Lemma~\ref{lem:short}, with $j=0$:
+\[
+ 2K+e\le(2K-G_1+\alpha)+(K+2X)-K+2h_1+2h_2-2(k-u)-1 .
+\]
+It follows that
+\begin{equation}
+ e+G_1+1+2(k-u)\le\alpha+2(X+h_1+h_2)\le2P,\qquad\text{so}\qquad p=u+P\ge k+\tfrac{e+G_1+1}2 .\tag{F12}\label{F12}
+\end{equation}
+
+If $s\le k+G_1+1$ and $t\le K$, the right side of~\eqref{eq:near} is at most $e(2K+G_1)$, and $K\bigl(k+\frac{e+G_1+1}2\bigr)\ge2eK+eG_1$, because $k+\frac12\ge\frac{3e}2$ and $K\ge2e$.
+
+Otherwise $s\ge k+G_1+2$ or $t>K\ge k+G_2+1$. For such an end Lemma~\ref{lem:longend} gives $K\alpha\ge es-e$ or $K\beta\ge et-e$, and for the other end we have $K\beta\ge et-eK$ or $K\alpha\ge es-eK$ as above. Since $p\ge u+h_2+\alpha+\beta\ge k+1+\alpha+\beta$, we get $Kp\ge K(k+1)+es+et-e-eK$. This is enough, because $K(k+1)\ge e(K+1+k)$.
+\end{proof}
+
+So we may assume that at every long end the hypothesis of Lemma~\ref{lem:wallrow} holds. Let the upper end be long, let $z_1$, $z_2$, $A$ and $\mathrm{off}$ be as in this lemma, and let $\mathcal B$ be the set of the $A$ horizontal edges of $C$ and $D_1$ on the path from $z_1$ to $z_2$. Put
+\[
+ \delta=P-c_s .
+\]
+
+\begin{lemma}\label{lem:delta}
+If $\mathcal B$ contains an edge in row $y$, then
+\begin{equation}
+ \mathrm{off}+(\text{vertical edges of $C$ that are not in $\Pi$})+(\text{vertical edges of }D_1)\ge y-a .\tag{F13}\label{F13}
+\end{equation}
+Moreover $\delta\ge\beta+h_2+(X+h_1-A)\ge0$, and $\delta\ge\beta+(y-a)^+$ for every such $y$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the edge. If it belongs to $D_1$, the path from $r_1$ to $f$ has at least $y-a$ vertical edges in $D_1$. Let $f$ belong to $C$. Then it lies on the path from $r_a$ to $z_1$ or on the path from $r_a$ to $z_2$, say to $z_1$. If $y(z_1)\ge y$, then $\mathrm{off}\ge y-a$. Otherwise this path goes up by at least $y-y(z_1)$ rows after $f$. It follows $\Pi$ at first, and once it has left $\Pi$ it does not return. Since $\Pi$ is monotone, the steps upwards are not in $\Pi$. So there are at least $y-y(z_1)$ vertical edges of $C$ outside $\Pi$, and $\mathrm{off}\ge y(z_1)-a$.
+
+By~\eqref{F4}, $P=(\alpha+A)+\beta+h_2+(X+h_1-A)\ge c_s+\mathrm{off}+\beta+h_2+(X+h_1-A)$. The number $X+h_1-A$ counts all edges of $C$ and $D_1$ except the vertical edges of $\Pi$ and those in $\mathcal B$. So it is at least the number of vertical edges in~\eqref{F13}, and the other statements follow.
+\end{proof}
+
+\step{The six cases.} We now go through all pairs of ends, up to an exchange of top and bottom.
+
+\emph{Both ends are empty.} Then $d=s+t-u\le0$, which is impossible.
+
+\emph{The upper end is long, the lower one empty.} By Lemma~\ref{lem:delta} and~\eqref{F4}, $Kp\ge K\,c_s\ge e(s+k)\ge e(s+t-u+k)$.
+
+\emph{The upper end is short, the lower one empty.} Since $d\ge1$ and $t\le0$, we have $s>u$. So the first alternative in~\eqref{F10} is impossible, and the second one gives $P\ge\frac{e+G_1}2\ge\frac{e+s}2$. Hence $Kp\ge\frac K2(e+s)\ge e(k+s)$.
+
+\emph{Both ends are short.} If the first alternative in~\eqref{F10} holds at both ends, then $G_1+G_2\ge2k+s+t-2u$, and by~\eqref{F11}
+\[
+ p=u+P\ge u+e-K+2k+s+t-2u=e-1+d .
+\]
+But $K(e-1+d)-e(d+k)=e(k+1)-K+(K-e)d\ge ek>0$, which contradicts~\eqref{eq:fail}. If the second alternative holds at both ends, put $g=\max(G_1,G_2)$. Then $P\ge\frac{e+g}2$ and $s+t\le2g$, and $\frac K2(e+g)\ge e(k+2g)$ because $K\ge4e$. If one alternative holds at each end, say $u\ge k-G_2+t\ge t$ and $P\ge\frac{e+G_1}2\ge\frac{e+s}2$, the right side of~\eqref{eq:near} is at most $e(s+k)$, and we finish as in the case before.
+
+\emph{Both ends are long.} Let $\mathcal B$ and $\mathcal B'$ be the sets of edges for the two ends. If they have no edge in common, then $P\ge c_s+c_t$ by~\eqref{F4}, and $Kp\ge e(s+k)+e(t+k)$. Suppose that they have a common edge. It belongs to $C$; let it be in row $y$. One of the numbers $y-a$ and $b-y$ is at least $\ce{z/2}$, say the first one. By Lemma~\ref{lem:delta}, $\delta\ge\beta+\ce{z/2}$. So
+\[
+ p=u+P\ge u+\Bigl\lceil\frac{K-u}2\Bigr\rceil+c_s+\beta\ge k+1+c_s+\beta ,
+\]
+and with $K\beta\ge et-eK$ we get $Kp\ge K(k+1)+e(s+k)+et-eK\ge e(s+t+k)$.
+
+\emph{The upper end is long, the lower one short.} By~\eqref{F4} it is enough to show $K(u+\delta)\ge e(t-u)$. If $u\ge k-G_2+t$, then $u\ge t$, and we are done. Otherwise put $j=G_2+1-t\ge1$ and $r=b-j$. Then $r-a=K-u-j\ge k+1$. If $\delta\ge z-j-k=k-u-G_2+t$, then $u+\delta\ge t$, and we are done again. So let $\delta<z-j-k$. By Lemma~\ref{lem:delta} all edges in $\mathcal B$ are in rows up to $a+\delta<r-k$, and their ends cover nothing in row $r$. We count the cells of row $r$ as in the proof of Lemma~\ref{lem:short}, with top and bottom exchanged, but now without the edges in $\mathcal B$. Neither $U$ nor $r_1$ covers anything in row $r$. The part $W'$ of $W$ covers at most $K-G_2+\beta+K-2j$ cells, among them those covered by $r_b$, which are $K-2j$ cells, and by $r_2$. Since $\Pi$ is monotone, its cells in the rows from $r-k$ on form one path. This path contains no edge of $\mathcal B$, so $\Pi$ covers at most $K$ cells of row $r$ and one more for each of its horizontal edges that are not in $\mathcal B$. Every other edge of $C$, $D_1$ and $D_2$ adds at most two cells, and none if it is in $\mathcal B$. So
+\[
+ 2K+e\le(2K-G_2+\beta-2j)+K-(K-2j)+2(X+h_1-A)+2h_2 .
+\]
+It follows that $e+G_2\le\beta+2(h_2+X+h_1-A)\le2\delta$ by Lemma~\ref{lem:delta}, and $K\delta\ge\frac K2G_2\ge et$.
+
+In all cases we have a contradiction. This proves~\eqref{eq:Acover} and, because $A_k(m,n)\ge B_k(m,n)$, Theorem~\ref{thm:wider}.\qed
+
+\begin{remark}\label{rem:beyond}
+Section~\ref{sec:Alr} works for all $e\le k$. The condition $e\le k/2$ is used for $p<K$, in Lemmas~\ref{lem:longend} and~\ref{lem:claim}, at the end of Section~\ref{sec:Afar}, and in Section~\ref{sec:Anear} in the case $u\ge k+1$, in Lemma~\ref{lem:notfar} and for two short ends. We do not know whether it can be removed. A first question is whether the conjecture holds for all floors with a shorter side up to $5k+2$, that is, for $e\le k$.
+\end{remark}
+
 
 \section*{Acknowledgements}
 The question is due to K.~R.~Gue. The language models Claude (Anthropic) and GPT-6.3 Astra (OpenAI) were used in this work. The new layouts, the counts for \FR{}, Proposition~\ref{prop:k1}, the proofs in Section~\ref{sec:open} and the Lean proofs were made with Claude. The proof of the lower bound in Section~\ref{sec:lower} is due to GPT-6.3 Astra, except for the changed count at the end of Case~1, and so is the example in Remark~\ref{rem:stop}. GPT-6.3 Astra also acted as a critical reader, and found a second proof of the inequality in Theorem~\ref{thm:wide}(a), which is not given here.
 
+The proof of Theorem~\ref{thm:wider} in Appendix~\ref{sec:wider} was found by both systems. GPT-6.3 Astra found Lemmas~\ref{lem:sample}, \ref{lem:queue}, \ref{lem:window}, \ref{lem:excess} and~\ref{lem:end}, Section~\ref{sec:Alr}, the decomposition in Section~\ref{sec:Aarch}, Lemma~\ref{lem:longend}, the inequality~\eqref{F6} and first forms of~\eqref{F8} and~\eqref{F9}. In its version two cases with two arches remained open. Claude closed them, with Lemma~\ref{lem:claim} for a long gap, and with \eqref{F10} to~\eqref{F13} and the six cases for a short gap, and made the Lean proof. GPT-6.3 Astra then examined the whole proof as a critical reader. It found small gaps in the text, which were closed, and compiled the Lean files itself.
+
+
 \section*{Use of AI tools}
-I initiated, directed and supervised this research project, establishing its scientific objectives, methodological framework and standards of mathematical verification. I approved the selection of the research problem, oversaw the development of the investigation, and determined the criteria for publication. I established a systematic verification protocol requiring formal proof in Lean where feasible, critical examination by a second AI system, and assessment of existing mathematical literature before advancing claims of novelty.
+I initiated, directed and supervised this research project, establishing its scientific objectives, methodological framework, scope of investigation and standards of mathematical verification. My contribution encompasses the intellectual direction of the research programme, approval of the problem selection, determination of research priorities, supervision of successive mathematical developments, establishment of verification requirements, and decisions concerning the interpretation, presentation and publication of the results.
 
-The mathematical investigation was conducted under my direction through a structured framework of AI-assisted mathematical discovery, critical review and formal verification. Claude (Anthropic) selected the problem from the research opportunities considered, identified improved storage layouts, established their superiority over Gue's method, developed the results for wider floors in Section 7, and produced the Lean formalisation, computational programs and manuscript drafts, including drafts of these disclosures. GPT-6.3 Astra (OpenAI) served as a critical mathematical referee and contributed the original lower-bound proof establishing optimality for floors with a side of $2k+2$, together with the counterexample presented in Remark 7.5. Claude subsequently developed the revised counting arguments extending the optimality result to floors of arbitrary admissible length. Astra's mathematical contributions were subjected to further examination using Claude as part of the verification methodology established for this project.
+Throughout the investigation, I maintained a structured research methodology integrating AI-assisted mathematical discovery, adversarial mathematical review, computational cross-verification, formal proof in Lean 4 and examination of the existing literature. I established these requirements to ensure that the mathematical conclusions were supported by rigorous proofs and independent verification mechanisms wherever feasible, rather than relying solely on the outputs of an individual AI system.
 
-I retain responsibility for the intellectual direction of the project, its methodological decisions, verification standards, presentation of the mathematical findings and the decision to make this research publicly available.
+The mathematical investigation was conducted under my direction using Claude (Anthropic) and GPT-6.3 Astra (OpenAI) in complementary research and verification roles. Claude selected the problem from the research opportunities considered, identified improved storage layouts, established their superiority over Gue's method, developed the results for wider floors in Section 7, and produced the Lean formalisation, computational programs and manuscript drafts, including drafts of these disclosures.
+
+GPT-6.3 Astra served as a critical mathematical referee and contributed the original lower-bound proof establishing optimality for floors with a side of $2k+2$, together with the counterexample presented in Remark 7.5. Claude subsequently developed the revised counting arguments extending the optimality result to floors of arbitrary admissible length.
+
+The further mathematical extension established in Theorem 1.6 and Appendix A was developed through the complementary contributions of both systems within the research framework established under my direction. Astra contributed the principal counting tools, the analysis of the two-strand configuration and the decomposition of the two-arch configuration. Claude resolved the remaining cases and completed the formal proof of the theorem in Lean 4, as detailed in the acknowledgements. These mathematical contributions underwent successive rounds of critical examination, correction and verification.
+
+My authorship reflects my role as the human initiator and director of the research programme and my responsibility for its scientific objectives, methodological decisions, verification standards and scholarly presentation. It does not constitute a claim that I independently discovered every mathematical result, constructed every proof or implemented the formal verification and computational programs.
+
+As the sole named human author, I accept responsibility for the integrity of the research, the accuracy of its disclosures, the mathematical claims advanced in the manuscript, and the identification and correction of any errors subsequently brought to my attention.
 
 \section*{What the author has checked}
-I have read the complete manuscript of version 1.2 and undertaken a detailed study of its mathematical framework, principal arguments and conclusions. With the assistance of Claude, I worked through Sections 2--5, examining the mathematical model, the construction of improved storage layouts, the comparative analysis of Gue's method and the arguments establishing the lower bound.
+I have read the complete manuscript of version 1.3 and undertaken a structured study of its mathematical framework, principal arguments, successive theoretical developments, verification methodology and conclusions.
 
-For version 1.1, on 29 December 2026, I undertook structured AI-assisted question-and-answer exercises covering Lemma 2.1 and the successive stages of the lower-bound proof in Section 5, including Lemma 5.2 and both cases. Claude supplied the questions, definitions, intermediate statements and hints, and assessed the mathematical responses given by me. This process also covered the improved layout and comparative aisle counts for the $8\times12$ floor, the general counting arguments in Sections 3 and 4, and the principal results of Sections 6 and 7 as they then stood. I have not independently reproduced every case in Section 6.
+My examination of the research has progressed alongside the development of the manuscript, through successive AI-assisted mathematical review sessions designed to examine the reasoning underlying the principal results, identify the assumptions on which they depend, and distinguish established mathematical conclusions from conjectures and unresolved questions.
 
-On 30 December 2026, I extended this review to the new mathematical results introduced in version 1.2 through a second structured AI-assisted question-and-answer session. This examination covered the constructions for longer floors, the validity of Fill-and-Rotate established in Lemma 4.2, the strengthened counting arguments in Section 5, the principal stages of the proofs for wider floors in Section 7, and the mathematical implications and limitations of Remark 7.5. Claude provided the proof outlines, formulated the questions and assessed my responses. Although I have not independently reconstructed the new proofs in full, I have examined their structure, underlying assumptions, principal conclusions and the distinction between formally verified results and arguments that remain outside the scope of the Lean formalisation.
+For version 1.1, on 29 December 2026, I undertook structured AI-assisted question-and-answer exercises covering Lemma 2.1 and the successive stages of the lower-bound proof in Section 5, including Lemma 5.2 and both cases. This examination also covered the improved storage layouts and comparative aisle counts for the $8\times12$ floor, the general counting arguments in Sections 3 and 4, and the principal results of Sections 6 and 7 as they then stood. Claude supplied the questions, definitions, intermediate statements and hints, and assessed the responses given by me. I have not independently reproduced every case in Section 6.
 
-The Lean formalisation and computational programs were executed by the AI systems under my direction, rather than by me personally. For the parts not proved in Lean, listed in Section 8.1, I rely on the written proofs, computational checks and the critical review conducted by a second AI system. The case $k=1$ relies on the published preprint of Goto and Kobayashi, whose proof I have not independently verified.
+On 30 December 2026, I extended this examination to the mathematical developments introduced in version 1.2. The review covered the constructions for longer floors, the validity of Fill-and-Rotate established in Lemma 4.2, the strengthened counting arguments in Section 5, the principal stages of the proofs for wider floors in Section 7, and the mathematical implications and limitations of Remark 7.5.
 
-I retain responsibility for the research direction, methodological decisions, standards of verification, interpretation of the mathematical findings and the decision to make this work publicly available.
+On 31 December 2026, I continued this examination with a further structured AI-assisted review devoted to Theorem 1.6 and Appendix A. This review addressed five principal stages of the proof: the reduction to a smallest counterexample with at most two crossings, the principal counting tools, the analysis of the two-strand configuration, and the treatment of two arches separated by either a long or a short gap.
+
+Claude provided the mathematical outlines, formulated targeted questions for each stage and assessed the responses given by me. This process examined the logical architecture of the extended proof, the relationships between its principal lemmas, the mechanisms by which hypothetical counterexamples are excluded, and the mathematical limitations governing the range of Theorem 1.6.
+
+The review did not encompass the complete proofs of Lemmas A.1 and A.9 or every subcase of the short-gap argument. These sessions constituted a structured AI-assisted examination of the mathematical reasoning.
+
+The Lean formalisation and computational programs were developed and executed by the AI systems under my direction. The principal mathematical results, including Theorem 1.6, are supported by the formal verification described in Section 8.1. For arguments outside the scope of that formalisation, I rely on the written mathematical proofs, computational cross-checks and successive rounds of critical AI-assisted review. Proposition 1.4 additionally relies on the preprint of Goto and Kobayashi, whose proof I have not independently verified.
+
+My responsibility as author extends beyond the coordination of mathematical work. It encompasses the intellectual direction of the research programme, the establishment and oversight of its verification methodology, the evaluation and presentation of its findings, transparency concerning the origins and limitations of its mathematical contributions, and accountability for the published scientific record.
 
 \section*{Files}
 The Lean files, the programs and the source of this paper are at \url{https://github.com/BlackRockDark/gue-storage-layouts}. The Lean files and the programs are under the Apache License 2.0. The paper itself is not: \copyright{} 2026 Piyush Kumar, all rights reserved.

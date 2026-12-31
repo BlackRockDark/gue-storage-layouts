@@ -1,4 +1,4 @@
-Build record, 30 December 2026. Lean 4.38.0-rc2, Mathlib v4.38.0-rc2 as pinned in lake-manifest.json.
+Build record, 31 December 2026. Lean 4.38.0-rc2, Mathlib v4.38.0-rc2 as pinned in lake-manifest.json.
 The build was made in a copy of this folder with no build products of its own; Mathlib was taken from its build cache.
 
 $ lake build
@@ -22,6 +22,8 @@ AL/Comb.lean:124:0: 'LB.minimumE' depends on axioms: [propext, Classical.choice,
 AL/Far.lean:156:0: 'LB.far_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 AL/Far.lean:157:0: 'LB.beaten_long' depends on axioms: [propext, Classical.choice, Quot.sound]
 AL/Far.lean:158:0: 'LB.far_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+WF/Main.lean:200:0: 'WF.conjecture_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+WF/Main.lean:201:0: 'WF.layout_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
 (Style warnings and one #eval line are left out; there were no errors.)
 
 $ sh check-axioms.sh
@@ -45,6 +47,8 @@ $ sh check-axioms.sh
 'LB.far_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LB.beaten_long' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LB.far_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WF.conjecture_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WF.layout_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK: standard axioms only
 
 Second check: the proof terms with everything they depend on are exported and checked again from the start.
@@ -56,4 +60,7 @@ $ lake env leanchecker --from-export export2.txt
 Lean default kernel accepts the solution
 $ lake env leanexport AL.Far -- LB.lower_bound_long LB.layout_exists_long LB.minimum_long LB.boundC LB.boundD LB.conjecture71 LB.minimumC LB.minimumE LB.far_loss LB.beaten_long LB.far_comb > export3.txt
 $ lake env leanchecker --from-export export3.txt
+Lean default kernel accepts the solution
+$ lake env leanexport WF.Main -- WF.conjecture_wider WF.layout_wider > export4.txt
+$ lake env leanchecker --from-export export4.txt
 Lean default kernel accepts the solution
